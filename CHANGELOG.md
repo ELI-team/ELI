@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+### 독스 파비콘
+
+- Figma의 Logo/Symbol 원본을 독스 전체 경로의 SVG 파비콘으로 사용하고, 호환용 ICO를 함께 제공해요. UI·CLI·MCP API와 버전은 변경하지 않아요.
+
 ### 모바일 독스 표시 보완
 
 - 좁은 화면의 Typography 단위와 Alert·TextField 상태 비교가 페이지 밖으로 넘치지 않도록 웹 전용 배치를 수정해요. 낮은 가로 화면에서도 필터 바텀시트의 닫기 버튼과 내용을 조작할 수 있게 해요. 공개 UI·CLI·MCP API와 버전은 변경하지 않아요.
