@@ -19,6 +19,10 @@
 - `add fab`로 FabMenu·FabMenuSegment를, `add drawer`로 Category·Menu·Item을 함께 받을 수 있도록 조립 관계를 명시했어요. 직접 부품을 요청하는 기존 설치·짧은 진입 파일·파일 소유권은 유지하고 무관한 UI나 하네스는 포함하지 않아요.
 - CLI는 서로를 참조하는 설치 항목도 검증 후 한 번씩만 내려받아요. 자기 참조·무결성·버전·경로·파일 충돌 검증과 쓰기 전 전체 검증은 유지해요. 기존 게시 CLI는 이 설치 관계를 거부하므로 보완한 CLI를 먼저 게시하고 새 UI 콘텐츠·기본 주소를 함께 맞춰야 해요. 현재 공개 `@latest`·기존 Release·버전 번호는 변경하지 않았어요.
 
+### 공통 설치·폰트 가이드
+
+- 원격 MCP의 기존 get_guide·검색에서 읽을 install·font 원본을 추가해요. 선택 소스 설치·실제 import·CSS 자동 연결과 도구 버전별 설치 기록을 구분하고 Pretendard Variable의 전역 연결·실제 로딩 확인을 안내해요. 공개 응답 반영은 병합·배포 후 별도로 확인해요. 도구 계약·UI·CLI·하네스 구현과 npm 버전은 변경하지 않아요.
+
 ### Modal Positive 기본 닫힘
 
 - Positive 버튼도 콜백 실행 후 자동으로 닫혀요. Secondary와 같이 event.preventDefault()로 취소할 수 있어요. 제어 상태는 onOpenChange(false)를 부모가 반영해요.
