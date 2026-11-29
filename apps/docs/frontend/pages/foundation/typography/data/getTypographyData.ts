@@ -21,19 +21,24 @@ export function getTypographyData() {
     { name: 'Body Medium', key: 'body-01', className: 'body-medium', group: 'body', weight: 'regular', spacing: '0%' },
     { name: 'Body Small', key: 'body-02', className: 'body-small', group: 'body', weight: 'regular', spacing: '0%' },
     { name: 'Label Large', key: 'label-01', className: 'label-large', group: 'label', weight: 'semibold', spacing: '0%' },
-    { name: 'Label Medium', key: 'label-02', className: 'label-medium', group: 'label', weight: 'medium', spacing: '0%' },
-    { name: 'Label Small', key: 'label-03', className: 'label-small', group: 'label', weight: 'medium', spacing: '0%' },
+    { name: 'Label Medium', key: 'label-02', className: 'label-medium', group: 'label', weight: 'semibold', spacing: '0%' },
+    { name: 'Label Small', key: 'label-03', className: 'label-small', group: 'label', weight: 'semibold', spacing: '0%' },
   ];
   return definitions.map(definition => {
     const key = `--eli-font-size-${definition.key}`;
     const desktopSize = resolveSize(base[key]);
     const mobileSize = resolveSize(mobile[key] ?? base[key]);
-    const sizeLabel = (size: number) => `${size}px (${size / 16}rem)`;
+    const sizes = mobileSize === desktopSize
+      ? [{ device: null, pixels: desktopSize, rem: desktopSize / 16 }]
+      : [
+        { device: 'Mobile', pixels: mobileSize, rem: mobileSize / 16 },
+        { device: 'Desktop', pixels: desktopSize, rem: desktopSize / 16 },
+      ];
     return {
       ...definition, className: `eli-typo-${definition.className}`, weightLabel: title(definition.weight),
       weightValue: base[`--eli-font-weight-${definition.weight}`],
       lineHeight: definition.group === 'body' ? '150%' : '120%',
-      size: mobileSize === desktopSize ? sizeLabel(desktopSize) : `${sizeLabel(mobileSize)} / ${sizeLabel(desktopSize)}`,
+      sizes,
     };
   });
 }

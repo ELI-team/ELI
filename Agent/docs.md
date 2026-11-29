@@ -1,6 +1,6 @@
 # 문서 앱 구조
 
-`apps/docs`는 하나의 Next.js App Router 앱에서 사람용 문서 페이지, GET API, 원격 MCP를 함께 제공할 구조예요. 세 출력은 검토한 같은 컴포넌트 JSON을 읽도록 해요. 이를 통해 페이지와 에이전트가 보는 내용이 어긋나지 않아요.
+`apps/docs`는 하나의 Next.js App Router 앱에서 사람용 문서 페이지와 원격 MCP를 제공해요. 후속 GET API도 검토한 같은 컴포넌트 JSON과 조회 계층을 사용해요. 페이지·MCP의 로컬 구현과 실제 공개 배포 범위는 구분해요.
 
 목표는 Claude Code 같은 에이전트가 문서 HTML 전체를 읽지 않고, 필요한 컴포넌트의 필요한 섹션만 조회하게 하는 것이에요.
 
@@ -15,7 +15,7 @@ flowchart LR
   Build --> Data["생성 TS 데이터"]
   Data --> Query["조회 계층 (필터)"]
   Query --> Pages["사람용 페이지"]
-  Query --> Api["GET API /api/v1/*"]
+  Query -.-> Api["GET API /api/v1/* (예정)"]
   Query --> Mcp["원격 MCP /mcp"]
 ```
 
@@ -29,11 +29,11 @@ JSON은 검토하며 Git으로 관리하는 자료예요. 자동 Markdown 변환
 apps/docs/
 ├── app/                      # Next.js 라우팅 진입점
 │   ├── layout.tsx, page.tsx  # 프론트 라우트
-│   ├── api/v1/               # 백엔드 라우트: GET Route Handler
+│   ├── api/v1/               # 예정: GET Route Handler
 │   └── mcp/                  # 백엔드 라우트: 원격 MCP 엔드포인트
 ├── frontend/                 # 프론트 영역: 사람용 페이지 UI
 ├── backend/                  # 백엔드 영역
-│   ├── api/                  # GET API 파라미터 검증·응답 구성
+│   ├── api/                  # 예정: GET API 파라미터 검증·응답 구성
 │   └── mcp/                  # MCP 서버와 도구 정의
 ├── content/                  # 공용 영역: 문서 데이터
 │   ├── source/
