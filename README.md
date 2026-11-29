@@ -240,7 +240,8 @@ Storybook은 `http://localhost:6006`에서 열려요. Node.js와 pnpm 버전은 
 | `pnpm typecheck` | TypeScript 타입을 확인해요 |
 | `pnpm lint` | 코드 규칙을 확인해요 |
 | `pnpm test:harness` | 하네스의 훅 출력과 스킬 형식을 확인해요 |
-| `pnpm test:docs` | 원격 MCP의 문서 데이터 생성과 조회·오류 응답을 확인해요 |
+| `pnpm test:docs` | 공통 문서 데이터·조회·오류 응답과 웹 예시 타입을 확인해요 |
+| `pnpm test:docs:mobile` | 프로덕션 독스 전체 경로의 모바일 배치·짧은 가로 화면·주요 열기와 닫기를 확인해요 |
 | `pnpm test:packaging` | tarball의 공개 경로·SSR·CSS 연결을 확인해요 |
 | `pnpm test:browser` | Chromium에서 상호작용·접근성·계산 스타일을 확인해요 |
 | `pnpm test:browsers` | 브라우저 엔진과 모바일 기기 조건을 함께 확인해요 |
@@ -265,7 +266,7 @@ Storybook은 `http://localhost:6006`에서 열려요. Node.js와 pnpm 버전은 
 ELI/
 ├── Agent/              # 개발·검증·배포 규칙
 ├── handbook/           # 협업 가이드와 점검 기록
-├── apps/docs/          # 문서·랜딩 페이지와 원격 MCP를 제공할 Next.js 앱
+├── apps/docs/          # Foundation·컴포넌트 문서와 원격 MCP의 Next.js 앱
 ├── apps/storybook/     # 컴포넌트 개발·디자인 확인 앱
 ├── packages/ui/        # 선택 설치·기존 전체 패키지가 공유하는 UI 원본
 ├── packages/registry/  # 선택 설치 데이터의 생성 정책·JSON 규격
@@ -287,7 +288,7 @@ ELI/
 
 - npm 게시 자동화
 - 원격 MCP의 버전별 문서 조회
-- 사용자용 문서 사이트와 한글 가이드
+- 문서 사이트의 홈 디자인·데스크톱 검색과 공개 웹페이지 배포 확인
 - 버전을 올릴 때 바뀐 API를 찾아 주는 업그레이드 안내
 
 예정된 기능을 현재 사용할 수 있는 기능처럼 안내하지 않아요. 논의 중인 개선안은 [개선 제안](handbook/improvements.md)에서 확인할 수 있어요.

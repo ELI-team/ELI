@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registry": "../../.artifacts/registry/registry.json",
-  "registrySha256": "771b4993da7db1a4f158ae287acce30d0d7145024e7ecb19c7bb94920e785369",
+  "registrySha256": "5dcb2c790eeac0b2d808c994d2a2d50a9f08f9981affd27c67805b0c3ff9e01f",
   "version": "0.3.0",
   "directory": "frontend/shared/ui"
 }

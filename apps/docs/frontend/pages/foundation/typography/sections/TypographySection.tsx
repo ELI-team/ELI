@@ -11,8 +11,16 @@ export function TypographySection({ group, styles }: { group: keyof typeof typog
         <figcaption><strong>{style.name}</strong><code>{style.className}</code></figcaption>
         <div aria-label={`${style.name} 미리보기`} className="foundation-type-sample" role="group"><p className={style.className} data-style={style.name}>{sample}</p></div>
         <dl className="foundation-type-metrics">
-          <div><dt>font-size <span>Mobile / Desktop</span></dt><dd>{style.size}</dd></div>
-          <div><dt>font-weight</dt><dd>{style.weightLabel} · {style.weightValue}</dd></div>
+          <div>
+            <dt>font-size</dt>
+            <dd className="foundation-type-sizes">
+              {style.sizes.map(size => <div className="foundation-type-size" key={size.device ?? 'shared'}>
+                {size.device && <span className="foundation-type-size__device">{size.device}</span>}
+                <span className="foundation-type-size__value">{size.pixels}px <small>{size.rem}rem</small></span>
+              </div>)}
+            </dd>
+          </div>
+          <div><dt>font-weight</dt><dd>{style.weightLabel} <small>{style.weightValue}</small></dd></div>
           <div><dt>line-height</dt><dd>{style.lineHeight}</dd></div>
           <div><dt>letter-spacing</dt><dd>{style.spacing}</dd></div>
         </dl>
