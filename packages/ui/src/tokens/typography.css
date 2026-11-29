@@ -124,11 +124,11 @@
 
 .eli-typo-label-medium {
   font-size: var(--eli-font-size-label-02, 14px);
-  font-weight: var(--eli-font-weight-medium, 500);
+  font-weight: var(--eli-font-weight-semibold, 600);
 }
 
 .eli-typo-label-small {
   font-size: var(--eli-font-size-label-03, 12px);
-  font-weight: var(--eli-font-weight-medium, 500);
+  font-weight: var(--eli-font-weight-semibold, 600);
 }
 }

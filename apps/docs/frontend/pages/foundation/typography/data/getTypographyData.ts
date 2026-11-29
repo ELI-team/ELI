@@ -21,8 +21,8 @@ export function getTypographyData() {
     { name: 'Body Medium', key: 'body-01', className: 'body-medium', group: 'body', weight: 'regular', spacing: '0%' },
     { name: 'Body Small', key: 'body-02', className: 'body-small', group: 'body', weight: 'regular', spacing: '0%' },
     { name: 'Label Large', key: 'label-01', className: 'label-large', group: 'label', weight: 'semibold', spacing: '0%' },
-    { name: 'Label Medium', key: 'label-02', className: 'label-medium', group: 'label', weight: 'medium', spacing: '0%' },
-    { name: 'Label Small', key: 'label-03', className: 'label-small', group: 'label', weight: 'medium', spacing: '0%' },
+    { name: 'Label Medium', key: 'label-02', className: 'label-medium', group: 'label', weight: 'semibold', spacing: '0%' },
+    { name: 'Label Small', key: 'label-03', className: 'label-small', group: 'label', weight: 'semibold', spacing: '0%' },
   ];
   return definitions.map(definition => {
     const key = `--eli-font-size-${definition.key}`;
