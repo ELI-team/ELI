@@ -112,9 +112,9 @@ flowchart TB
 | 문구 다듬기, 커스텀 아이콘 만들기 | 돼요 |
 | 직접 쓴 색상 값을 고칠 때마다 알려주기 (Claude Code) | 돼요 |
 | 버전을 확인한 지 오래되면 알려주기 | 돼요 |
-| 새 버전 확인하기 (`/eli-update`) | 원격 MCP로 최신 버전을 확인해요. 설치된 소스·하네스를 새 버전으로 올리는 명령은 아직 없어요 |
+| 새 버전 확인하고 올리기 (`/eli-update`) | 하네스·UI 콘텐츠·설치 도구의 버전을 각각 확인하고 하네스를 `harness --update`로 올려요. 설치된 UI 소스를 새 버전으로 옮기는 명령은 아직 없어요 |
 | 필요한 컴포넌트 소스 추가 | `eli-design add`로 하나·여러 개·전체를 선택해요 |
-| 컴포넌트 문서와 토큰 조회 (원격 MCP) | `https://eli-design.dev/mcp`에서 돼요. 승인한 컴포넌트 가이드 34개를 제공해요. 설치·폰트 공통 가이드 원본도 추가했으며 공개 응답 반영은 배포 후 확인해요 |
+| 컴포넌트 문서와 토큰 조회 (원격 MCP) | `https://eli-design.dev/mcp`에서 돼요. 현재 소스는 Chip의 세 역할을 한 문서로 통합한 컴포넌트 가이드 32개와 install·font 공통 가이드를 제공하며, 공개 응답 반영은 배포 후 확인해요 |
 | 디자인 토큰 만들기, 디자인 시스템 페이지, 코드 점검, 기존 화면 옮기기 | 원격 MCP의 문서·토큰으로 진행해요. 공통 가이드가 없는 단계는 원격 기준 없이 진행했다고 알려줘요. 실제 에이전트에서의 전체 흐름은 아직 확인하지 않았어요 |
 
 준비 중인 단계를 만나면 엘리는 추측해서 진행하지 않고, 할 수 있는 데까지 한 뒤 무엇이 남았는지 알려줘요. 스킬과 훅이 실제 프로젝트에서 처음부터 끝까지 동작하는지는 아직 충분히 확인하지 못했어요.
@@ -129,11 +129,11 @@ flowchart TB
 4. 하네스를 설치했다면 새 세션을 열지 않고 같은 세션에서 `eli-setup` 스킬을 읽어 서비스 기획 질문과 디자인 시스템 만들기까지 이어가요. `--agent claude`는 `.mcp.json`에 문서 서버를 등록해요. 방금 등록한 MCP 도구는 그 세션에 보이지 않으므로 설치 안내의 조회 스크립트로 같은 문서를 읽어요.
 5. `status --json`과 실제 파일을 대조하고 설치한 것·건너뛴 단계·확인하지 못한 것을 알려요.
 
-기존 `@eli-design/ui` 전체 패키지는 종료 예정이에요. 신규 설치는 소스 방식으로 안내하고, 기존 프로젝트는 실제 import와 수정 파일을 확인한 뒤 이전해요. 기존 의존성을 임의로 제거하지 않아요.
+기존 `@eli-design/ui` 전체 패키지는 npm에서 삭제됐어요. 신규 설치는 소스 방식으로 안내하고, 기존 프로젝트는 실제 import와 수정 파일을 확인한 뒤 이전해요. 기존 의존성을 임의로 제거하지 않아요.
 
 ## 컴포넌트 사용하기
 
-아래는 npm `latest`인 CLI 0.5.0과 공개된 UI 콘텐츠 0.3.0의 사용 예시예요. 기존 설치 파일은 자동으로 바뀌지 않아요. [릴리스 기록](handbook/releases/0.5.0.md)과 [변경 내역](CHANGELOG.md)을 확인해요.
+아래는 npm `latest`인 CLI 0.6.0과 공개된 UI 콘텐츠 0.3.0의 사용 예시예요. 기존 UI 소스는 자동으로 바뀌지 않아요. 하네스는 `harness --update`로 올려요. [릴리스 기록](handbook/releases/0.5.0.md)과 [변경 내역](CHANGELOG.md)을 확인해요.
 
 엘리 없이 직접 사용할 수도 있어요. 기존 React `^19.3.0` 프로젝트에서 실행해요.
 
@@ -175,11 +175,11 @@ npx eli-design@latest harness --agent codex
 
 둘 다 사용하면 `--agent all`을 선택해요. 기존 설정을 보존해 훅을 등록하고 `.eli/harness.json`에 버전과 설치 파일을 기록해요. Codex는 `/hooks`에서 사용자가 훅을 확인·신뢰해야 해요. 실제 에이전트의 스킬 사용과 원격 MCP 동작은 파일 설치 검사와 별도로 확인해요.
 
-CLI 0.2.0은 저장소 이전 뒤로 콘텐츠를 받지 못하고, 하네스만 설치한 프로젝트의 일반 `status` 출력에도 오류가 있어요. 두 문제는 CLI 0.3.1에서 고쳤어요. 지금 npm `latest`는 하네스 설치에서 문서 서버까지 등록하고 설치 기록을 `.eli/` 폴더에 모으는 [CLI 0.5.0](handbook/releases/0.5.0.md)이에요. `npx eli-design@latest`로 실행해요.
+CLI 0.2.0은 저장소 이전 뒤로 콘텐츠를 받지 못하고, 하네스만 설치한 프로젝트의 일반 `status` 출력에도 오류가 있어요. 두 문제는 CLI 0.3.1에서 고쳤어요. 지금 npm `latest`는 CLI 0.6.0이에요. 하네스 설치에서 문서 서버까지 등록하고, 설치 기록을 `.eli/` 폴더에 모으고, `harness --update`로 설치한 하네스를 최신으로 옮겨요. `npx eli-design@latest`로 실행해요.
 
 ### 기존 전체 패키지에서 이전하기
 
-`@eli-design/ui`는 종료 예정이에요. 필요한 소스를 CLI로 추가하고 import를 설치된 로컬 파일로 변경해요. 기존 스타일 수정·기능·하네스 설정을 확인한 뒤 의존성을 정리해요. 단순 문서 수정만으로 기존 앱을 자동 전환하거나 npm 패키지를 삭제하지 않아요. [컴포넌트 예시](packages/ui/README.md)는 소스 설치 기준으로 제공해요.
+`@eli-design/ui`는 npm에서 삭제됐어요. 필요한 소스를 CLI로 추가하고 import를 설치된 로컬 파일로 변경해요. 기존 스타일 수정·기능·하네스 설정을 확인한 뒤 의존성을 정리해요. 기존 앱을 자동 전환하거나 수정 소스를 삭제하지 않아요. [컴포넌트 예시](packages/ui/README.md)는 소스 설치 기준으로 제공해요.
 
 ### 폰트
 
@@ -275,7 +275,9 @@ ELI/
 └── tests/              # 소비 환경·브라우저·성능·하네스 검사
 ```
 
-사용자 배포는 CLI를 통한 소스 설치로 통일하며 기존 전체 UI 패키지는 종료 예정이에요. UI 원본과 현재 내부 workspace 연결은 유지하고 하네스는 독립 콘텐츠로 선택 설치해요. Storybook과 테스트 도구는 배포 패키지에 포함하지 않아요. 엘리의 스킬과 훅은 [하네스 지침](Agent/harness.md), 원격 MCP는 [원격 MCP 규격](Agent/mcp-spec.md), 전체 구조는 [프로젝트 구조 지침](Agent/architecture.md)에서 확인해요.
+사용자 배포는 CLI를 통한 소스 설치로 통일하며 기존 전체 UI 패키지는 npm에서 삭제됐어요. UI 원본과 현재 내부 workspace 연결은 유지하고 하네스는 독립 콘텐츠로 선택 설치해요. Storybook과 테스트 도구는 배포 패키지에 포함하지 않아요. 엘리의 스킬과 훅은 [하네스 지침](Agent/harness.md), 원격 MCP는 [원격 MCP 규격](Agent/mcp-spec.md), 전체 구조는 [프로젝트 구조 지침](Agent/architecture.md)에서 확인해요.
+
+문서 웹사이트는 [프론트엔드 안내](apps/docs/frontend/README.md)에 따라 ELI 소스를 선택 설치해 공통 UI·Foundation·컴포넌트 상세 페이지 25개를 구현했어요. `pnpm dev:docs`로 로컬 상세 페이지를 확인하고 공통 UI는 Storybook의 `문서 웹사이트` 그룹에서 검수해요. 모바일 메뉴·검색과 필터 오버레이를 연결했으며 홈페이지·데스크톱 검색·공개 웹사이트 배포는 준비 중이에요.
 
 디자이너 문서는 원문을 보존하고 코드와 대조한 가이드 JSON으로 관리해요. MCP의 데이터 생성·조회 도구는 구현되어 있으며 승인한 가이드의 내용만 응답에 제공해요. 새 문서의 검토 상태와 검증 범위는 [컴포넌트 가이드·검토 현황](handbook/component-guide-json.md)에서 확인해요. 사용자용 문서 사이트와 하네스의 실제 사용 흐름 검증은 별도로 진행해요.
 
@@ -299,7 +301,7 @@ ELI/
 
 세부 절차는 [Git 규칙](Agent/branch.md), 컴포넌트 구현은 [컴포넌트 지침](Agent/components.md), 디자인 전달은 [디자이너 협업 가이드](handbook/designer-guide.md)를 참고해요.
 
-미배포 변경은 [CHANGELOG](CHANGELOG.md)의 `Unreleased`에 기록하고 릴리스 준비 때 대상별 구역으로 옮겨요. npm `latest`인 CLI 0.5.0의 고정 파일·검증 범위는 [릴리스 기록](handbook/releases/0.5.0.md), 이전 CLI는 [0.2.0](handbook/releases/0.2.0.md)·[0.3.0 후보](handbook/releases/0.3.0.md)·[0.3.1](handbook/releases/0.3.1.md)·[0.4.0](handbook/releases/0.4.0.md)에서 확인해요. UI 콘텐츠 0.3.0과 하네스 0.4.0의 공개 기록은 CHANGELOG와 각 GitHub Release에 있어요. 버전 증가 정책은 [버전 규칙](Agent/versioning.md), 실제 게시·확인·복구 순서는 [릴리스 절차](handbook/releasing.md)에서 관리해요. npm 담당자는 [게시 안내](handbook/npm-publishing.md)에 따라 검증된 파일의 게시와 태그 변경만 맡아요. 일반 PR 병합으로 npm 버전이 자동 갱신되지는 않아요.
+미배포 변경은 [CHANGELOG](CHANGELOG.md)의 `Unreleased`에 기록하고 릴리스 준비 때 대상별 구역으로 옮겨요. npm `latest`인 CLI 0.6.0의 고정 파일과 확인 범위는 [변경 내역](CHANGELOG.md)에 있어요. 이전 CLI는 [0.5.0](handbook/releases/0.5.0.md)· [0.2.0](handbook/releases/0.2.0.md)·[0.3.0 후보](handbook/releases/0.3.0.md)·[0.3.1](handbook/releases/0.3.1.md)·[0.4.0](handbook/releases/0.4.0.md)에서 확인해요. UI 콘텐츠 0.3.0과 하네스 0.6.0의 공개 기록은 CHANGELOG와 각 GitHub Release에 있어요. 버전 증가 정책은 [버전 규칙](Agent/versioning.md), 실제 게시·확인·복구 순서는 [릴리스 절차](handbook/releasing.md)에서 관리해요. npm 담당자는 [게시 안내](handbook/npm-publishing.md)에 따라 검증된 파일의 게시와 태그 변경만 맡아요. 일반 PR 병합으로 npm 버전이 자동 갱신되지는 않아요.
 
 ## 라이선스
 
