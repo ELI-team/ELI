@@ -20,10 +20,17 @@
       "fab-menu",
       "fab-menu-segment"
     ],
-    "navigation-drawer": [
+    "drawer": [
       "navigation-drawer-category",
       "navigation-drawer-menu",
       "navigation-drawer-item"
     ]
+  },
+  "componentIds": {
+    "TextArea": "textarea",
+    "SnackBar": "snackbar",
+    "ProgressIndicator": "indicator",
+    "LoadingIndicator": "spinner",
+    "NavigationDrawer": "drawer"
   }
 }

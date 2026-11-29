@@ -318,7 +318,7 @@ test('이전 콘텐츠와 기존 설치 경로·기록은 새 배치로 자동 �
 test('기본 조립 항목만 요청해도 부품을 모두 설치하고 재요청은 파일을 바꾸지 않아요', async () => {
   for (const [id, parts] of [
     ['fab', ['fab', 'fab-menu', 'fab-menu-segment']],
-    ['navigation-drawer', ['navigation-drawer', 'navigation-drawer-category', 'navigation-drawer-menu', 'navigation-drawer-item']],
+    ['drawer', ['drawer', 'navigation-drawer-category', 'navigation-drawer-menu', 'navigation-drawer-item']],
   ]) {
     const path = await fixture();
     await init(path);
