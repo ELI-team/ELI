@@ -1,5 +1,6 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Logo/Symbol">
-<path id="Exclude" d="M100 0C44.7715 0 0 44.7715 0 100H100V0ZM75 62C82.1797 62 88 67.8203 88 75C88 82.1797 82.1797 88 75 88C67.8203 88 62 82.1797 62 75C62 67.8203 67.8203 62 75 62Z" fill="#020812"/>
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="148" height="148" viewBox="0 0 148 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 2117908741">
+<rect width="148" height="148" rx="24" fill="#EAF0F9"/>
+<path id="Exclude" d="M124 24C68.7715 24 24 68.7715 24 124H124V24ZM99 86C106.18 86 112 91.8203 112 99C112 106.18 106.18 112 99 112C91.8203 112 86 106.18 86 99C86 91.8203 91.8203 86 99 86Z" fill="#020812"/>
 </g>
 </svg>
