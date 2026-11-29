@@ -28,12 +28,17 @@ export function getTypographyData() {
     const key = `--eli-font-size-${definition.key}`;
     const desktopSize = resolveSize(base[key]);
     const mobileSize = resolveSize(mobile[key] ?? base[key]);
-    const sizeLabel = (size: number) => `${size}px (${size / 16}rem)`;
+    const sizes = mobileSize === desktopSize
+      ? [{ device: null, pixels: desktopSize, rem: desktopSize / 16 }]
+      : [
+        { device: 'Mobile', pixels: mobileSize, rem: mobileSize / 16 },
+        { device: 'Desktop', pixels: desktopSize, rem: desktopSize / 16 },
+      ];
     return {
       ...definition, className: `eli-typo-${definition.className}`, weightLabel: title(definition.weight),
       weightValue: base[`--eli-font-weight-${definition.weight}`],
       lineHeight: definition.group === 'body' ? '150%' : '120%',
-      size: mobileSize === desktopSize ? sizeLabel(desktopSize) : `${sizeLabel(mobileSize)} / ${sizeLabel(desktopSize)}`,
+      sizes,
     };
   });
 }

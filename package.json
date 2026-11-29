@@ -33,6 +33,7 @@
     "test:docs:frontend": "pnpm build:storybook && node tests/docs/frontend.mjs",
     "test:docs:foundation": "pnpm build:docs && node tests/docs/foundation.mjs",
     "test:docs:components": "pnpm build:docs && node tests/docs/components.mjs",
+    "test:docs:mobile": "pnpm build:docs && node tests/docs/mobile.mjs",
     "test:docs:pages": "pnpm build:docs && node tests/docs/pages.mjs",
     "test:harness": "node --test tests/harness/check.test.mjs",
     "test:next": "pnpm build && node tests/next/check.mjs",

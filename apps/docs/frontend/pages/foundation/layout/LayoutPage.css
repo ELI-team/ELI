@@ -17,5 +17,9 @@
 .foundation-radius__shape { width: 64px; height: 64px; background: var(--eli-foreground-default); }
 @media (max-width: 767px) {
   .foundation-scale__row { grid-template-columns: 80px minmax(0, 1fr) 48px; gap: var(--eli-layout-scale-6); }
+  .foundation-spacing { justify-content: center; }
+  .foundation-spacing figcaption { text-align: center; }
+  .foundation-spacing__gap { justify-content: center; }
+  .foundation-page--layout .docs-table { min-width: 0; }
   .foundation-radius { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

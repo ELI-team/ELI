@@ -114,7 +114,9 @@ try {
         }
         for (const group of document.exampleGroups) for (const example of group.examples) {
           const heading = page.locator(`#example-${example.id}`);
-          await expect(heading).toHaveText(example.title);
+          await expect(heading).toHaveText(`${example.title}${example.propertyInfo?.required ? ' 필수' : ''}`);
+          await expect(heading.locator('.doc-api__requirement')).toHaveCount(example.propertyInfo?.required ? 1 : 0);
+          await expect(heading.locator('..').locator('..').locator('.doc-property__meta .doc-api__requirement')).toHaveCount(0);
           if (group.id !== 'examples') await expect(heading).toHaveCSS('font-size', '20px');
         }
         const basic = page.locator('section[aria-labelledby="usage"]');
