@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+### 공통 설치·폰트 가이드
+
+- 원격 MCP의 기존 get_guide·검색에서 읽을 install·font 원본을 추가해요. 선택 소스 설치·실제 import·CSS 자동 연결과 도구 버전별 설치 기록을 구분하고 Pretendard Variable의 전역 연결·실제 로딩 확인을 안내해요. 공개 응답 반영은 병합·배포 후 별도로 확인해요. 도구 계약·UI·CLI·하네스 구현과 npm 버전은 변경하지 않아요.
+
 ### Modal Positive 기본 닫힘
 
 - Positive 버튼도 콜백 실행 후 자동으로 닫혀요. Secondary와 같이 event.preventDefault()로 취소할 수 있어요. 제어 상태는 onOpenChange(false)를 부모가 반영해요.
