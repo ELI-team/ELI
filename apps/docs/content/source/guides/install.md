@@ -66,7 +66,7 @@ props는 get_props에서 필요한 이름만 조회해요. 이 도구는 직접 
 
 ## CSS·파일 상태를 확인해요
 
-컴포넌트를 import하면 기본 CSS·공통 토큰이 자동 연결돼요. 별도 ELI CSS import나 Tailwind 플러그인은 필요하지 않아요. Pretendard는 소비 앱에서 직접 연결하므로 `font` 가이드를 읽어요.
+컴포넌트를 import하면 기본 CSS·공통 토큰이 자동 연결돼요. 별도 ELI CSS import나 Tailwind 플러그인은 필요하지 않아요. 폰트가 없는 공개 v1과 기본 제공하는 미게시 v2 후보를 구분해 `font` 가이드를 읽어요. 실제 설치에 동봉 폰트가 연결됐다면 별도 패키지나 CDN을 중복 추가하지 않아요.
 
 - `status --json`으로 unchanged·modified·missing과 실제 진입 경로를 확인해요. 상태 조회의 성공은 누락 복구나 수정 파일 승인이라는 뜻이 아니에요.
 - modified는 파일 해시가 다르다는 뜻이에요. 사용자 수정 자체를 디자인 위반으로 보거나 원본으로 자동 복구하지 않아요.

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "source",
   "registry": "../../.artifacts/registry/registry.json",
-  "registrySha256": "5f51e3f671ddefb19b9aec61a2280b33d8f24db72e02aea1722cddd46d0fc646",
+  "registrySha256": "771b4993da7db1a4f158ae287acce30d0d7145024e7ecb19c7bb94920e785369",
   "version": "0.3.0",
   "directory": "frontend/shared/ui",
   "requested": [
@@ -61,6 +61,7 @@
     "_file-loading-loading-types-ts",
     "_file-loading-normalize-progress-ts",
     "_file-shared-use-selection-ts",
+    "_font-pretendard",
     "alert",
     "badge",
     "button",
@@ -467,6 +468,21 @@
       "path": "frontend/shared/ui/fab/Fab.types.ts",
       "sha256": "9dfa956580662762310d867144bd5f6d2d756d4beaec13c2f55c666b9a587f03",
       "owner": "fab"
+    },
+    {
+      "path": "frontend/shared/ui/font/index.css",
+      "sha256": "75a13a53880ce8cc80bf8bc4d748f711cd08a85a55c47b6b760db3291cadfd6e",
+      "owner": "_font-pretendard"
+    },
+    {
+      "path": "frontend/shared/ui/font/OFL.txt",
+      "sha256": "d31ddd9f2bed32fd7e302a205cf2380ba0de6529152d239ef99cfb6f261bfc04",
+      "owner": "_font-pretendard"
+    },
+    {
+      "path": "frontend/shared/ui/font/PretendardVariable.woff2",
+      "sha256": "9599f12fd42fc0bce1cd50b47a0c022e108d7aa64dd0d1bb0ed44f3282d900b4",
+      "owner": "_font-pretendard"
     },
     {
       "path": "frontend/shared/ui/icon-button.tsx",
@@ -950,7 +966,7 @@
     },
     {
       "path": "frontend/shared/ui/tokens/index.css",
-      "sha256": "1fc50f2554e0e4c51e1f5fda9377025385eb5451392ef8b8b647d38b56333816",
+      "sha256": "23bbc5b785f5a2501ccbe9becc412b97f2e3e317b77ceba87f23296872ff1b47",
       "owner": "tokens"
     },
     {
@@ -965,7 +981,7 @@
     },
     {
       "path": "frontend/shared/ui/tokens/typography.css",
-      "sha256": "008bcc706de7a5da21c57a94e0ca35788123a03a9730feae24adda830f962f84",
+      "sha256": "85674d98c74abf2ddebd4d54c30e098c4dc233e7bc7a44e64bf3ac2050910233",
       "owner": "tokens"
     },
     {
@@ -982,6 +998,34 @@
       "path": "frontend/shared/ui/tooltip/Tooltip.types.ts",
       "sha256": "e6706f835059afb9428a24af97d5caafea8543389fdba27a2a839acbafdd7b89",
       "owner": "tooltip"
+    }
+  ],
+  "assetItems": [
+    {
+      "schemaVersion": 2,
+      "version": "0.3.0",
+      "id": "_font-pretendard",
+      "kind": "shared",
+      "name": "_font-pretendard",
+      "description": "Pretendard Variable 1.3.9 원본과 OFL-1.1 라이선스예요.",
+      "entry": null,
+      "dependencies": [],
+      "peerDependencies": {},
+      "files": [
+        {
+          "path": "font/index.css",
+          "sha256": "75a13a53880ce8cc80bf8bc4d748f711cd08a85a55c47b6b760db3291cadfd6e"
+        },
+        {
+          "path": "font/OFL.txt",
+          "sha256": "d31ddd9f2bed32fd7e302a205cf2380ba0de6529152d239ef99cfb6f261bfc04"
+        },
+        {
+          "path": "font/PretendardVariable.woff2",
+          "encoding": "base64",
+          "sha256": "9599f12fd42fc0bce1cd50b47a0c022e108d7aa64dd0d1bb0ed44f3282d900b4"
+        }
+      ]
     }
   ]
 }

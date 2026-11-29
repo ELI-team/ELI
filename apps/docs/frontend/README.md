@@ -236,3 +236,8 @@ Modal은 사용자 요청에 따라 Positive도 콜백 실행 후 기본으로 �
 
 
 Modal 기본 닫힘 변경은 독립 PR로 분리했고, 독스의 기본·문구·작업 예시가 수동 setOpen(false) 없이 동작하도록 맞췄어요. 커밋 전 Chromium·WebKit에서 Positive·Secondary 닫힘·작업 콜백·포커스 복귀를 최신 프로덕션 화면으로 확인했어요. 독스 PR은 Chip·설치 이름·Modal 선행 PR이 병합된 뒤 main을 동기화할 때까지 Draft로 유지해요. 기존 구성 요소·폰트 후보와 npm 게시를 이 PR에 포함하지 않아요.
+
+
+### 2026-11-29 구성 설치·폰트 후보 통합
+
+현재 로컬 후보에서 `add fab`·`add drawer` 하나로 공식 예시에 필요한 부품을 모두 제공해요. 위 과거 기록의 예정 상태·누락·소비 검사 TODO는 이번 통합에서 해제했어요. UI 원본의 Pretendard Variable 기본 제공과 CLI의 v2 소비를 함께 검증하며 기존 앱 폰트 패키지는 보존해요. 공개 npm·기존 Release는 그대로이고 호환 CLI와 새 콘텐츠 배포는 별도예요.

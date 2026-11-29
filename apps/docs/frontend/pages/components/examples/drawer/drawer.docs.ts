@@ -14,7 +14,6 @@ export const navigationDrawerDocExamples = [
   ]} />
 </NavigationDrawer>`,
     install: ["drawer"],
-    installStatus: 'planned',
     imports: ["import { NavigationDrawerCategory } from './components/ui/navigation-drawer-category';", "import { NavigationDrawerMenu } from './components/ui/navigation-drawer-menu';"],
   },
   {

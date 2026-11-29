@@ -6,7 +6,6 @@ export const fabDocExamples = [
     title: "기본 사용",
     description: "하나의 주요 행동을 라벨과 함께 표시해요.",
     install: ["fab"],
-    installStatus: 'planned',
     code: `<Fab label="새 글 작성" />`,
   },
   {

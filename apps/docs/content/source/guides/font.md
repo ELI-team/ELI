@@ -1,13 +1,22 @@
 ---
 title: 글꼴 연결
-description: Pretendard Variable 가변 다이나믹 서브셋을 전역에 한 번 연결하고 실제 로딩을 확인해요.
+description: 설치한 콘텐츠의 폰트 포함 여부를 확인하고 기존 Pretendard를 보존하며 실제 로딩을 검증해요.
 ---
 
 # Pretendard Variable을 연결해요
 
-ELI 하네스의 기본 글꼴은 Pretendard Variable이에요. 컴포넌트 소스는 글꼴 파일이나 CDN을 자동으로 불러오지 않아요. 기본 CSS·토큰 연결과 실제 글꼴 다운로드를 구분해요.
+ELI의 기본 글꼴은 Pretendard Variable이에요. 먼저 실제 설치 기록·토큰 CSS와 font 폴더를 확인해요. CLI 버전만으로 폰트 포함 여부를 판단하지 않아요.
 
-ELI에서는 공식 배포 방식 중 가변 다이나믹 서브셋을 사용해요. font-family는 `"Pretendard Variable"`이며 브라우저가 필요한 문자 구간의 글꼴 파일을 받아요. 아래 예시는 2026-11-25에 확인한 공식 패키지 1.3.9로 고정했어요. 글꼴 버전은 CLI·UI 콘텐츠·하네스 버전과 독립적이에요.
+## 콘텐츠별 연결을 구분해요
+
+- 현재 공개 UI 콘텐츠 0.3.0(v1)은 폰트를 포함하지 않아요. 아래 수동 연결 절차를 사용해요.
+- 다음 미게시 v2 후보는 Pretendard Variable 1.3.9 원본 WOFF2·OFL 라이선스와 CSS 로딩을 함께 제공해요. UI import로 연결되므로 별도 pretendard 패키지·CDN·CSS import를 추가하지 않아요. 폰트 파일은 여러 UI에서 한 번만 설치해요.
+- v2는 기존 "Pretendard Variable"·Pretendard를 우선하고 없으면 동봉 원본을 사용해요. `_eli-pretendard-variable`은 기존 웹폰트 등록을 덮어쓰지 않기 위한 CSS 내부 이름이며 다른 글꼴이 아니에요. 기존 앱 설정을 제거하거나 바꾸지 않아요.
+- v2 기본 제공은 호환 CLI와 새 콘텐츠를 릴리스한 뒤 적용돼요. 기존 v1 파일이나 공개 Release가 자동으로 변경되지는 않아요.
+
+아래 패키지·CDN 연결은 폰트가 없는 v1 또는 별도로 폰트를 관리하는 앱을 위한 안내예요. 이미 동봉 폰트가 연결됐다면 중복 적용하지 않아요.
+
+v1을 수동 연결할 때는 공식 배포 방식 중 가변 다이나믹 서브셋을 사용해요. font-family는 `"Pretendard Variable"`이며 브라우저가 필요한 문자 구간의 글꼴 파일을 받아요. 아래 예시는 2026-11-25에 확인한 공식 패키지 1.3.9로 고정했어요. 글꼴 버전은 CLI·UI 콘텐츠·하네스 버전과 독립적이에요.
 
 ## 기존 연결부터 확인해요
 
@@ -63,7 +72,7 @@ ELI 컴포넌트는 해당 토큰을 사용해요. 프로젝트가 직접 만든
 
 ## Next.js에서 CSS 연결을 기본으로 해요
 
-Pretendard 자체는 공식 안내처럼 next/font/local로 사용할 수도 있어요. 그러나 ELI 하네스의 기본 연결 방식은 위 패키지 CSS import예요. next/font가 생성한 글꼴 클래스만 body에 지정하면, `"Pretendard Variable"`을 명시한 ELI 토큰과 다른 글꼴 이름을 참조할 수 있어요. 추가 연결 설정 없이 두 방식을 섞지 않으며 기본 안내에서는 next/font/local을 사용하지 않아요.
+Pretendard 자체는 공식 안내처럼 next/font/local로 사용할 수도 있어요. 폰트가 없는 v1의 기본 안내는 위 패키지 CSS import예요. v2 동봉 폰트에는 이 import가 필요하지 않아요. next/font가 생성한 글꼴 클래스만 body에 지정하면, `"Pretendard Variable"`을 명시한 ELI 토큰과 다른 글꼴 이름을 참조할 수 있어요. 기존 next/font 설정이 있다면 제거하지 않고 해당 CSS 변수를 --eli-font-family-sans에 연결할 수 있어요. 글꼴을 중복 요청하지 않는지 확인해요.
 
 ## 브라우저에서 확인해요
 
@@ -76,7 +85,7 @@ await document.fonts.load('400 16px "Pretendard Variable"', '가나다 ABC');
 ```
 
 - 실패를 시스템 글꼴로 조용히 대체해 완료했다고 보고하지 않아요. 중복 연결과 네트워크 오류를 확인해요.
-- DESIGN.md에 사용한 글꼴 버전·연결 방법·진입 파일과 확인 날짜를 기록해요. CLI가 폰트 설치·연결을 자동 처리했다고 안내하지 않아요.
+- DESIGN.md에 사용한 글꼴 버전·연결 방법·진입 파일과 확인 날짜를 기록해요. 실제 v2 설치가 확인된 경우에만 동봉 폰트가 자동 연결됐다고 안내해요.
 
 ## 근거
 

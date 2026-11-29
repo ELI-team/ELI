@@ -75,14 +75,10 @@ test('예시는 프레임워크 선언 없이 제공하고 필요한 별도 소�
   assert.deepEqual(getDocPage('fab').installationIds, ['fab']);
   assert.equal(getDocPage('fab').examples.find(item => item.id === 'menu').install, undefined);
   assert.deepEqual(getDocPage('drawer').installationIds, ['drawer']);
-  for (const id of ['fab', 'drawer']) assert.equal(getDocPage(id).installationStatus, 'planned');
+  for (const id of ['fab', 'drawer']) assert.notEqual(getDocPage(id).installationStatus, 'planned');
 });
 
-test('현재 설치로 해결되는 import와 명시적으로 선반영한 설치의 미완료 범위를 구분해요', () => {
-  const plannedGaps = {
-    fab: { menu: ['fab-menu.tsx'] },
-    'drawer': { basic: ['navigation-drawer-category.tsx', 'navigation-drawer-menu.tsx'], controlled: ['navigation-drawer-category.tsx', 'navigation-drawer-menu.tsx'] },
-  };
+test('안내한 설치 항목만으로 모든 예시의 로컬 import를 해결해요', () => {
   const { artifacts } = generateRegistry();
   const collect = (ids, seen = new Set()) => {
     for (const id of ids) {
@@ -109,13 +105,11 @@ test('현재 설치로 해결되는 import와 명시적으로 선반영한 설�
       }
       if (missing[example.id]) missing[example.id].sort();
     }
-    assert.equal(page.installationStatus === 'planned', id in plannedGaps);
-    assert.deepEqual(missing, plannedGaps[id] ?? {}, `${id}: 현재 의존성과 기록한 선반영 범위가 달라요. 설치 구현 후 예정 상태와 이 기록도 해제해주세요.`);
+    assert.notEqual(page.installationStatus, 'planned');
+    assert.deepEqual(missing, {}, `${id}: 안내한 설치만으로 예시 import를 해결해야 해요.`);
   }
 });
 
-test.todo('add fab 하나로 FabMenu·FabMenuSegment까지 설치되는지 실제 소비 검사로 확인해요');
-test.todo('add drawer 하나로 Category·Menu·Item까지 설치되는지 실제 소비 검사로 확인해요');
 
 test('선택 기준은 승인된 사용 상황과 속성 조합을 누락 없이 구분해요', () => {
   for (const [id, count] of [['button', 8], ['badge', 4], ['modal', 0]]) {
