@@ -65,7 +65,7 @@ CLI는 실행 도구를 받은 방식보다 소비 프로젝트의 `packageManag
 
 `pnpm test:cli:package-managers`는 위에 고정한 여섯 환경에 같은 CLI tarball과 레지스트리 스냅샷을 전달해요. 앱은 저장소 밖 임시 폴더에서 각 도구로 실제 설치하고, CLI는 앱 의존성으로 추가하지 않고 임시 실행 경로로 호출해요. tarball의 SHA-256을 모든 행에서 확인하고 결과는 `.artifacts/cli-package-managers/reports`에 남겨요.
 
-- 초기 설정·개별 추가·조합 컴포넌트 의존성·공유 파일 재사용·상태·미리보기와 JSON 결과를 확인해요.
+- 명시적 초기 설정과 최초 add의 자동 초기화·설정 없는 미리보기·개별 추가·조합 의존성·공유 파일 재사용·상태·JSON 결과를 확인해요. 자동 초기화 계약은 [레지스트리 기준](registry.md#최초-add는-설정도-함께-만들어요)을 따라요.
 - CLI 실행 전후에 package.json·lockfile·PnP 설정과 설치 상태 파일의 해시를 비교해요. 다른 도구의 lockfile이 새로 생겨도 실패해요.
 - 복사한 로컬 소스의 타입 검사·Vite 빌드·CSS 자동 연결·일반 SSR을 확인해요. Next.js 소비 검사는 `pnpm test:cli:consumer`에서 따로 확인해요.
 - strict PnP는 Yarn dlx뿐 아니라 npm exec에서 CLI를 실행해도 소비 앱의 React를 해석하는지 확인해요.

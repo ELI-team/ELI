@@ -71,6 +71,159 @@ async function run(path, args, code = 0) {
 
 const init = (path, source = base) => run(path, ['init', '--registry', source]);
 
+test('최초 add는 src 유무에 맞춰 설정·선택 소스·폰트를 함께 설치하고 기존 설정은 재사용해요', async () => {
+  for (const withSource of [true, false]) {
+    const path = await fixture();
+    if (!withSource) await rm(join(path, 'src'), { recursive: true });
+    const before = await readFile(join(path, 'package.json'));
+    const directory = withSource ? 'src/components/ui' : 'components/ui';
+    const added = await run(path, ['add', 'button', '--registry', base]);
+    assert.equal(added.initialization.path, '.eli/config.json');
+    assert.equal(added.initialization.config.directory, directory);
+    assert.ok(added.resolved.includes('_font-pretendard'));
+    assert.ok(!added.resolved.includes('modal') && !added.resolved.includes('icon-button'));
+    assert.equal(added.entries.find(item => item.id === 'button').path, `${directory}/button.tsx`);
+    const config = await readFile(join(path, '.eli/config.json'));
+    assert.equal(JSON.parse(config).registrySha256, digest(await readFile(join(registry, 'registry.json'))));
+    const repeated = await run(path, ['add', 'button']);
+    assert.ok(!('initialization' in repeated));
+    assert.ok(repeated.files.every(file => file.action === 'reuse'));
+    assert.deepEqual(await readFile(join(path, '.eli/config.json')), config);
+    assert.deepEqual(await readFile(join(path, 'package.json')), before);
+    assert.ok((await run(path, ['status'])).files.every(file => file.state === 'unchanged'));
+  }
+});
+
+test('최초 add 미리보기와 사용자 지정 경로는 설정·소스·별칭을 미리 쓰지 않아요', async () => {
+  const path = await fixture();
+  const before = (await readdir(path)).sort();
+  const args = ['add', 'fab', '--registry', base, '--dir', 'src/shared/ui'];
+  const preview = await run(path, [...args, '--dry-run']);
+  assert.equal(preview.initialization.config.directory, 'src/shared/ui');
+  assert.deepEqual(preview.entries.map(item => item.id).sort(), ['fab', 'fab-menu', 'fab-menu-segment']);
+  assert.deepEqual((await readdir(path)).sort(), before);
+  assert.deepEqual(await readdir(join(path, 'src')), []);
+  const installed = await run(path, args);
+  assert.deepEqual(installed.entries, preview.entries);
+  assert.equal(installed.initialization.config.directory, 'src/shared/ui');
+  await assert.rejects(readFile(join(path, 'tsconfig.json')), { code: 'ENOENT' });
+});
+
+test('레지스트리를 생략한 최초 add와 콘텐츠 버전 지정도 공개 Release 조회 규칙을 사용해요', async () => {
+  const version = JSON.parse(await readFile(join(registry, 'registry.json'), 'utf8')).version;
+  for (const args of [[], ['--content-version', version]]) {
+    const path = await fixture();
+    const preload = join(path, 'registry-fixture.mjs');
+    await writeFile(preload, `import { readFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+globalThis.fetch = async url => {
+  if (url === 'https://api.github.com/repos/ELI-team/ELI/releases?per_page=100') return new Response(JSON.stringify([{ tag_name: 'v${version}', assets: [{ name: 'registry.json' }] }]));
+  assert.ok(String(url).startsWith('https://github.com/ELI-team/ELI/releases/download/v${version}/'));
+  const file = new URL(url).pathname.split('/').pop();
+  assert.match(file, /^[_a-z0-9-]+\\.json$/);
+  return new Response(await readFile(${JSON.stringify(registry)} + '/' + file));
+};
+`);
+    const { stdout } = await execFile(process.execPath, ['--import', preload, cli, 'add', 'button', ...args, '--cwd', path, '--json']);
+    const result = JSON.parse(stdout);
+    assert.equal(result.ok, true);
+    assert.equal(result.initialization.config.registry, `https://github.com/ELI-team/ELI/releases/download/v${version}/registry.json`);
+    assert.equal(result.downloads.some(item => item.url.startsWith('https://api.github.com/')), args.length === 0);
+  }
+});
+
+test('설정 없는 다중 선택·전체 설치에도 같은 의존성 검증과 조립 설치를 적용해요', async () => {
+  for (const ids of [['drawer', 'select'], ['--all']]) {
+    const path = await fixture();
+    const result = await run(path, ['add', ...ids, '--registry', base]);
+    assert.ok(result.initialization);
+    assert.ok(result.resolved.includes('navigation-drawer-item') && result.resolved.includes('menu-item'));
+    assert.equal(result.files.filter(file => file.path.endsWith('.woff2')).length, 1);
+    assert.ok(!result.files.some(file => file.path.includes('/harness/')));
+  }
+});
+
+test('잘못된 최초 선택·소스 무결성·경로 오류는 설정만 남기지 않아요', async () => {
+  const corrupt = await changedRegistry((_, item) => { item.files[0].content += 'tampered'; });
+  for (const [args, expected] of [
+    [['add', '--registry', base], 'INVALID_ARGUMENT'],
+    [['add', '--all', 'button', '--registry', base], 'INVALID_ARGUMENT'],
+    [['add', 'missing', '--registry', base], 'UNKNOWN_ITEM'],
+    [['add', 'button', '--registry', corrupt], 'INTEGRITY_MISMATCH'],
+    [['add', 'button', '--registry', base, '--dir', '../escape'], 'UNSAFE_PATH'],
+    [['add', 'button', '--registry', base, '--dir', '.eli/ui'], 'UNSAFE_PATH'],
+  ]) {
+    const path = await fixture();
+    assert.equal((await run(path, args, 1)).error.code, expected);
+    await assert.rejects(readFile(join(path, '.eli/config.json')), { code: 'ENOENT' });
+    assert.deepEqual(await readdir(join(path, 'src')), []);
+  }
+});
+
+test('기존 UI와 충돌하거나 React·패키지 매니저가 잘못되면 자동 초기화도 중단해요', async () => {
+  for (const failure of ['ui-conflict', 'missing-react', 'incompatible-react', 'manager-conflict']) {
+    const path = await fixture();
+    let expected;
+    if (failure === 'ui-conflict') {
+      await mkdir(join(path, 'src/components/ui'), { recursive: true });
+      await writeFile(join(path, 'src/components/ui/button.tsx'), '기존 버튼');
+      expected = 'FILE_CONFLICT';
+    } else if (failure === 'manager-conflict') {
+      await writeFile(join(path, 'yarn.lock'), '기존 lockfile');
+      expected = 'PACKAGE_MANAGER_CONFLICT';
+    } else {
+      await writeFile(join(path, 'package.json'), JSON.stringify(failure === 'missing-react' ? { private: true } : { dependencies: { react: '18.3.1' } }));
+      expected = failure === 'missing-react' ? 'MISSING_DEPENDENCY' : 'INCOMPATIBLE_DEPENDENCY';
+    }
+    const manifest = await readFile(join(path, 'package.json'));
+    assert.equal((await run(path, ['add', 'button', '--registry', base], 1)).error.code, expected);
+    await assert.rejects(readFile(join(path, '.eli/config.json')), { code: 'ENOENT' });
+    await assert.rejects(readFile(join(path, '.eli/lock.json')), { code: 'ENOENT' });
+    assert.deepEqual(await readFile(join(path, 'package.json')), manifest);
+    if (failure === 'ui-conflict') assert.equal(await readFile(join(path, 'src/components/ui/button.tsx'), 'utf8'), '기존 버튼');
+    if (failure === 'manager-conflict') assert.equal(await readFile(join(path, 'yarn.lock'), 'utf8'), '기존 lockfile');
+  }
+});
+
+test('손상된 설정·고아 설치 기록·심볼릭 링크를 새 프로젝트로 취급하지 않아요', async () => {
+  for (const failure of ['broken-config', 'null-config', 'orphan-record', 'dangling-link']) {
+    const path = await fixture();
+    await mkdir(join(path, '.eli'));
+    if (failure === 'orphan-record') await writeFile(join(path, '.eli/lock.json'), '{}');
+    else if (failure === 'dangling-link') await symlink(join(path, 'not-found.json'), join(path, '.eli/config.json'));
+    else await writeFile(join(path, '.eli/config.json'), failure === 'broken-config' ? '{' : 'null');
+    const expected = { 'broken-config': 'INVALID_DATA', 'null-config': 'INVALID_CONFIG', 'orphan-record': 'INVALID_RECORD', 'dangling-link': 'UNSAFE_PATH' }[failure];
+    assert.equal((await run(path, ['add', 'button', '--registry', base], 1)).error.code, failure === 'broken-config' || failure === 'null-config' ? 'INVALID_ARGUMENT' : expected);
+    // 레지스트리 지정 없이도 손상된 설정은 오류이며 자동으로 고치거나 덮어쓰지 않아요.
+    if (failure !== 'orphan-record') assert.equal((await run(path, ['add', 'button'], 1)).error.code, expected);
+    assert.deepEqual(await readdir(join(path, 'src')), []);
+    if (failure === 'orphan-record') assert.equal(await readFile(join(path, '.eli/lock.json'), 'utf8'), '{}');
+    else if (failure !== 'dangling-link') assert.equal(await readFile(join(path, '.eli/config.json'), 'utf8'), failure === 'broken-config' ? '{' : 'null');
+  }
+});
+
+test('최초 쓰기 도중 I/O 오류가 나면 생성한 설정·소스·설치 기록을 모두 되돌려요', async () => {
+  const path = await fixture();
+  const preload = join(path, 'fail-write.mjs');
+  await writeFile(preload, `import fs from 'node:fs';
+import { syncBuiltinESMExports } from 'node:module';
+const open = fs.openSync;
+fs.openSync = (path, ...args) => {
+  if (String(path).endsWith('/tokens/colors.css')) { const error = new Error('쓰기 실패'); error.code = 'EIO'; throw error; }
+  return open(path, ...args);
+};
+syncBuiltinESMExports();
+`);
+  await assert.rejects(execFile(process.execPath, ['--import', preload, cli, 'add', 'button', '--registry', base, '--cwd', path, '--json']), error => {
+    assert.equal(JSON.parse(error.stdout).error.code, 'IO_ERROR');
+    return true;
+  });
+  await assert.rejects(readFile(join(path, '.eli/config.json')), { code: 'ENOENT' });
+  await assert.rejects(readFile(join(path, '.eli/lock.json')), { code: 'ENOENT' });
+  assert.ok(!(await readdir(path)).includes('.eli-install.lock'));
+  assert.deepEqual(await readdir(join(path, 'src')), []);
+});
+
 test('tarball의 실행 파일이 도움말·버전을 제공하고 잘못된 인자는 실패해요', async () => {
   const path = await fixture();
   assert.match((await run(path, ['--help'])).message, /add --all/);
