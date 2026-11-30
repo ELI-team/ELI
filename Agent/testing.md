@@ -60,6 +60,8 @@ UI 소스·공개 exports·레지스트리 규격·생성기를 바꾸면 `pnpm 
 
 배포 JSON의 규격과 릴리스 절차는 [레지스트리 지침](registry.md)에서 관리해요. 생성물의 크기는 같은 작업 폴더의 소스 기준으로 측정하고 npm tarball 크기와 구분해요.
 
+최초 추가의 자동 초기화는 설정 없음·기존 설정·손상·고아 기록·사용자 지정 경로·파일 충돌·의존성 오류·I/O 실패·미리보기를 확인해요. 실패 후 새 설정만 남지 않아야 하며 기존 의존성·lockfile·별칭을 보존해요.
+
 설치 도구를 바꾸면 `pnpm test:cli`로 실제 tarball 설치·다운로드·파일 쓰기·설정·기록·해시·경로·충돌 보호·구조화된 결과를 확인해요. `pnpm test:cli:consumer`는 실제 CLI로 소스를 추가한 뒤 전체 공개 컴포넌트의 타입·Vite·CSS와 대표 Next.js SSR·hydration을 검사해요. 레지스트리 CI에 두 명령을 연결해요. 별도 `pnpm test:cli:package-managers`는 같은 CLI 후보를 여섯 소비 환경의 임시 실행 도구로 호출해 앱 의존성·lockfile 보존과 소스 소비를 검사해요. [CLI 실행 행렬](package-managers.md#cli-실행-행렬도-구분해요)의 로컬 tarball 결과와 실제 게시 후 공개 명령 확인을 구분해요. 기존 UI tarball 행렬이 CLI까지 검증한 것은 아니에요.
 
 최종 CLI tarball 자체를 검사할 때는 재빌드하는 위 명령 대신, 격리 설치한 bin의 절대 경로를 `ELI_CLI_BINARY`에 지정해 `node tests/registry/consumer.mjs --cli`를 실행해요. 공개 콘텐츠를 받을 때는 `ELI_REGISTRY_URL`도 지정해 같은 로컬 스냅샷과 대조해요. 게시 순서와 npm 담당자에게 전달할 고정 파일은 [릴리스 절차](../handbook/releasing.md#npm-게시만-위임할-수-있게-준비해요)에서 관리해요.

@@ -2,16 +2,16 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { CliError, ensure } from './errors.mjs';
-import { json, latestRegistry, loadRegistry, registryUrl, releaseRegistry, safePath, selectItems } from './registry.mjs';
-import { CONFIG, RECORD, applyPlan, checkPeers, createPlan, defaultDirectory, loadConfig, loadRecord, projectAt, projectManager, restoreAssetItem, statusOf, targetPath, writeProject } from './project.mjs';
+import { json, latestRegistry, loadRegistry, registryUrl, releaseRegistry, selectItems } from './registry.mjs';
+import { CONFIG, RECORD, applyPlan, bytesAt, checkPeers, createConfig, createPlan, loadConfig, loadRecord, projectAt, projectManager, restoreAssetItem, statusOf, targetPath, writeProject } from './project.mjs';
 import { harnessStatus, installHarness } from './harness.mjs';
 
 const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const help = `필요한 ELI 컴포넌트 소스만 추가해요.
 
-eli-design init                       프로젝트 설정을 만들어요
+eli-design init                       설치 위치를 먼저 지정할 때 설정을 만들어요
 eli-design list                       추가할 수 있는 컴포넌트를 확인해요
-eli-design add button [modal ...]     선택한 UI와 필요한 파일만 추가해요
+eli-design add button [modal ...]     설정이 없으면 함께 만들고 선택한 UI만 추가해요
 eli-design add --all                   모든 공개 UI 소스를 추가해요
 eli-design status                     설치 경로·버전·사용자 수정을 확인해요
 eli-design harness --agent <선택>     claude / codex / all의 스킬·훅을 설치해요
@@ -20,8 +20,8 @@ eli-design harness --update           설치한 스킬·훅을 최신 하네스�
 --cwd <폴더>                          현재 프로젝트 대신 사용할 폴더
 --registry <주소 또는 폴더>           UI의 registry.json 또는 하네스의 harness.json
 --harness-version <버전>              harness에서 사용할 독립 하네스 릴리스
---content-version <버전>              init/list에서 사용할 GitHub 콘텐츠 릴리스
---dir <상대 경로>                     init에서 사용할 소스 설치 폴더
+--content-version <버전>              init/list/최초 add에서 사용할 GitHub 콘텐츠 릴리스
+--dir <상대 경로>                     init/최초 add에서 사용할 소스 설치 폴더
 --update                              harness에서 다른 버전으로 옮겨요. 직접 수정한 파일이 있으면 중단해요
 --dry-run                             init/add/harness의 변경 계획만 확인
 --json                                결과만 JSON으로 출력
@@ -29,7 +29,8 @@ eli-design harness --update           설치한 스킬·훅을 최신 하네스�
 --version                             설치 도구 버전
 
 UI는 기존 React 프로젝트에서 사용해요. 하네스는 선택한 에이전트의 설정을 병합해요.
-React·폰트는 자동 설치하지 않아요. 하네스는 harness 명령으로만 설치해요.
+React는 기존 설치를 사용하고 폰트 제공 여부는 UI 콘텐츠에 따라 달라요.
+하네스는 harness 명령으로만 설치해요.
 harness --agent claude는 프로젝트의 .mcp.json에 문서 서버 eli-docs도 등록해요.
 `;
 
@@ -81,13 +82,14 @@ async function run() {
   if (values.version) return { version: manifest.version };
   ensure(['init', 'list', 'add', 'status', 'harness'].includes(command), 'INVALID_ARGUMENT', 'init, list, add, status, harness 중 하나를 사용해요.');
   ensure(command === 'add' || (!ids.length && !values.all), 'INVALID_ARGUMENT', '컴포넌트 ID와 --all은 add에서만 사용해요.');
-  ensure(command === 'init' || !values.dir, 'INVALID_ARGUMENT', '--dir은 init에서만 사용해요.');
-  ensure(['init', 'list', 'harness'].includes(command) || (!values.registry && !values['content-version']), 'INVALID_ARGUMENT', '설치된 UI 버전은 .eli/config.json에 고정돼요. add에서 레지스트리를 바꾸지 않아요.');
+  ensure(['init', 'add'].includes(command) || !values.dir, 'INVALID_ARGUMENT', '--dir은 init 또는 최초 add에서만 사용해요.');
+  ensure(['init', 'list', 'add', 'harness'].includes(command) || (!values.registry && !values['content-version']), 'INVALID_ARGUMENT', '이 명령에서는 레지스트리를 지정하지 않아요.');
   ensure(command === 'harness' || (!values.agent && !values['harness-version'] && !values.update), 'INVALID_ARGUMENT', '--agent, --harness-version, --update는 harness에서만 사용해요.');
   ensure(command !== 'harness' || (!ids.length && !values['content-version'] && !values.all), 'INVALID_ARGUMENT', 'harness는 --agent와 --harness-version으로 선택해요.');
   ensure(!values.registry || !values['content-version'], 'INVALID_ARGUMENT', '--registry와 --content-version 중 하나만 지정해요.');
   ensure(!values.registry || !values['harness-version'], 'INVALID_ARGUMENT', '--registry와 --harness-version 중 하나만 지정해요.');
   ensure(['init', 'add', 'harness'].includes(command) || !values['dry-run'], 'INVALID_ARGUMENT', '--dry-run은 init/add/harness에서 사용해요.');
+  if (command === 'add') ensure((values.all && ids.length === 0) || (!values.all && ids.length > 0), 'INVALID_ARGUMENT', '컴포넌트 ID 또는 --all 중 하나를 선택해요.');
   const project = projectAt(values.cwd ?? process.cwd());
   if (command === 'harness') return installHarness(project, { ...values, installerVersion: manifest.version });
   if (command === 'status') {
@@ -98,36 +100,39 @@ async function run() {
   let config;
   let url;
   const discovery = [];
-  if (command === 'init') ensure(!existsSync(targetPath(project.root, CONFIG)), 'FILE_CONFLICT', '.eli/config.json이 이미 있어요. 기존 설정을 덮어쓰지 않아요.');
-  if (command === 'init' || values.registry || values['content-version']) {
+  // 존재하지만 손상된 설정·심볼릭 링크는 미초기화로 간주하지 않아요.
+  const initialize = command === 'add' && bytesAt(project.root, CONFIG) === null;
+  if (command === 'add') {
+    ensure(initialize || (!values.dir && !values.registry && !values['content-version']), 'INVALID_ARGUMENT', '기존 .eli/config.json의 경로·버전을 유지해요. add에서 설정을 바꾸지 않아요.');
+    if (initialize) ensure(bytesAt(project.root, RECORD) === null, 'INVALID_RECORD', '설정 없이 설치 기록이 남아 있어요. 기존 기록을 확인한 뒤 설정을 복구해요.');
+  }
+  if (command === 'init') ensure(bytesAt(project.root, CONFIG) === null, 'FILE_CONFLICT', '.eli/config.json이 이미 있어요. 기존 설정을 덮어쓰지 않아요.');
+  if (command === 'init' || initialize || values.registry || values['content-version']) {
     url = values.registry ? registryUrl(values.registry, project.root) : values['content-version'] ? releaseRegistry(values['content-version']) : await latestRegistry(discovery);
   } else { config = loadConfig(project); url = registryUrl(config.registry, project.root); }
   const registry = await loadRegistry(url, config ? { version: config.version, sha256: config.registrySha256 } : {});
   registry.downloads.unshift(...discovery);
   const components = registry.index.items.filter(item => item.kind === 'component');
   if (command === 'list') return { command, version: registry.index.version, items: components.map(({ id, name, description }) => ({ id, name, description })), downloads: registry.downloads };
+  if (command === 'init' || initialize) config = createConfig(project, registry, url, values.dir);
   if (command === 'init') {
-    const directory = safePath(values.dir ?? defaultDirectory(project));
-    ensure(!/^\.eli(\/|$)/.test(directory), 'UNSAFE_PATH', '.eli 폴더는 설치 기록 전용이에요. 다른 폴더를 지정해요.', { path: directory });
-    targetPath(project.root, directory);
-    config = { schemaVersion: 1, registry: url, registrySha256: registry.indexHash, version: registry.index.version, directory };
     const manager = projectManager(project);
     // 설정을 다시 만드는 init은 지원하지 않아요. 버전 변경은 별도 마이그레이션이 필요해요.
     const changes = new Map([[CONFIG, json(config)]]);
     if (!values['dry-run']) writeProject(project, changes);
-    return { command, dryRun: Boolean(values['dry-run']), config, manager, files: [{ path: CONFIG, action: 'add' }], downloads: registry.downloads, nextSteps: [`UI 소스 설치 경로: ${directory}`] };
+    return { command, dryRun: Boolean(values['dry-run']), config, manager, files: [{ path: CONFIG, action: 'add' }], downloads: registry.downloads, nextSteps: [`UI 소스 설치 경로: ${config.directory}`] };
   }
-  ensure((values.all && ids.length === 0) || (!values.all && ids.length > 0), 'INVALID_ARGUMENT', '컴포넌트 ID 또는 --all 중 하나를 선택해요.');
   const requested = [...new Set(values.all ? components.map(item => item.id) : ids)].sort();
   const previous = loadRecord(project, config);
   const selection = await selectItems(registry, requested, (id, expectedHash) => restoreAssetItem(project, config, previous, id, expectedHash));
   const dependencies = checkPeers(project, selection.peers);
   const plan = createPlan(project, config, registry, selection, requested, previous);
-  if (!values['dry-run']) applyPlan(project, config, selection, plan, previous);
+  if (!values['dry-run']) applyPlan(project, config, selection, plan, previous, { initialize });
   return {
     command, dryRun: Boolean(values['dry-run']), version: registry.index.version, requested,
     resolved: [...selection.selected.keys()].sort(), entries: plan.entries, files: plan.files,
     ...dependencies, record: RECORD, downloads: registry.downloads,
+    ...(initialize ? { initialization: { path: CONFIG, config } } : {}),
   };
 }
 
@@ -142,6 +147,7 @@ try {
   else {
     const counts = files => JSON.stringify(files.reduce((sum, file) => { const state = file.action ?? file.state; sum[state] = (sum[state] ?? 0) + 1; return sum; }, {}));
     process.stdout.write(`${result.dryRun ? '변경 미리보기' : '완료'}: ${result.command} (${result.command === 'harness' ? '하네스' : 'UI'} ${result.updated ? `${result.from} → ` : ''}${result.version ?? result.config?.version ?? '없음'})\n`);
+    if (result.initialization) process.stdout.write(`프로젝트 설정${result.dryRun ? ' 예정' : ''}: ${CONFIG} (자동 생성)\n`);
     for (const entry of result.entries ?? []) process.stdout.write(`${entry.export}: ${entry.path}\n`);
     process.stdout.write(`${counts(result.files)}\n`);
     for (const step of result.nextSteps ?? []) process.stdout.write(`${step}\n`);

@@ -8,6 +8,8 @@ npm 대상은 **`packages/cli/package.json`의 `name: eli-design`**이에요. `m
 
 조립 설치·동봉 폰트처럼 구현된 미게시 후보는 [호환성과 공개 순서](../Agent/registry.md#폰트-바이너리는-v2로-전달해요)를 확인하고 별도 릴리스 요청으로 확정해요. 이 안내를 정리한 것만으로 새 버전을 게시하지 않아요.
 
+다음 준비 대상은 [CLI 0.7.0·UI 0.4.0 후보](releases/0.7.0.md)예요. 아직 미게시이며 최종 main SHA 고정 전 로컬 후보는 게시하지 않아요. v2는 우선 prerelease로 공개 검증하고, 호환 CLI를 latest로 전환한 뒤 정식 콘텐츠로 승격하는 순서를 따라요.
+
 ## 전달받을 파일
 
 [CLI Release 목록](https://github.com/ELI-team/ELI/releases)에서 `cli-v<도구 버전>`의 다음 파일을 받아요. 공개되지 않았거나 검증 완료 기록이 없으면 준비자에게 확인하고 기다려요.

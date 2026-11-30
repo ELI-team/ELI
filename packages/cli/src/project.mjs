@@ -49,8 +49,9 @@ function readJson(root, path) {
 }
 
 export function loadConfig(project) {
-  const config = readJson(project.root, CONFIG);
-  ensure(config, 'NOT_INITIALIZED', '먼저 eli-design init을 실행해요.');
+  const bytes = bytesAt(project.root, CONFIG);
+  ensure(bytes !== null, 'NOT_INITIALIZED', '먼저 eli-design add 또는 init을 실행해요.');
+  const config = parseJson(bytes.toString('utf8'), CONFIG);
   ensure(isObject(config) && Object.keys(config).sort().join(',') === 'directory,registry,registrySha256,schemaVersion,version' && config.schemaVersion === 1 && semver.valid(config.version) && typeof config.registry === 'string' && /^[a-f0-9]{64}$/.test(config.registrySha256), 'INVALID_CONFIG', '.eli/config.json의 형식을 확인해요.');
   safePath(config.directory);
   targetPath(project.root, config.directory);
@@ -258,12 +259,23 @@ export function defaultDirectory(project) {
   return existsSync(source) && lstatSync(source).isDirectory() ? 'src/components/ui' : 'components/ui';
 }
 
-export function applyPlan(project, config, selection, plan, previous) {
+/** 명시적 init과 최초 add가 같은 설치 위치·버전 고정 규칙을 사용해요. */
+export function createConfig(project, registry, url, directory) {
+  directory = safePath(directory ?? defaultDirectory(project));
+  ensure(!/^\.eli(\/|$)/.test(directory), 'UNSAFE_PATH', '.eli 폴더는 설치 기록 전용이에요. 다른 폴더를 지정해요.', { path: directory });
+  targetPath(project.root, directory);
+  return { schemaVersion: 1, registry: url, registrySha256: registry.indexHash, version: registry.index.version, directory };
+}
+
+export function applyPlan(project, config, selection, plan, previous, { initialize = false } = {}) {
   const changes = new Map();
+  // 초기 설정도 소스·설치 기록과 같은 트랜잭션에 넣어 쓰기 실패 시 함께 되돌려요.
+  if (initialize) changes.set(CONFIG, json(config));
   for (const file of plan.files.filter(file => file.action === 'add')) changes.set(file.path, selection.files.get(file.path.slice(config.directory.length + 1)).content);
   changes.set(RECORD, json(plan.record));
   writeProject(project, changes, previous.bytes, () => {
-    ensure(json(loadConfig(project)) === json(config), 'PROJECT_BUSY', '설치 중 설정이 변경됐어요.');
+    if (initialize) ensure(bytesAt(project.root, CONFIG) === null && bytesAt(project.root, RECORD) === null, 'PROJECT_BUSY', '설치 중 설정이나 기록이 추가됐어요. 기존 파일을 보존해요.');
+    else ensure(json(loadConfig(project)) === json(config), 'PROJECT_BUSY', '설치 중 설정이 변경됐어요.');
     for (const file of plan.files) {
       const bytes = bytesAt(project.root, file.path);
       ensure(file.action === 'add' ? bytes === null : bytes !== null && hash(bytes) === file.sha256, 'FILE_CONFLICT', '계획을 만든 뒤 파일이 변경됐어요.', { path: file.path });
