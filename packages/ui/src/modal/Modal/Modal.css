@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
 /* 화면 전체 영역 */
 .eli-modal {
   box-sizing: border-box;

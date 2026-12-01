@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
 /* Drawer의 이동 항목 */
 .eli-navigation-drawer-item {
   box-sizing: border-box;

@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
 /* 여러 메뉴 묶음을 구분하는 비상호작용 카테고리 행 */
 .eli-navigation-drawer-category {
   box-sizing: border-box;

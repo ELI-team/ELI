@@ -34,7 +34,7 @@
   }
 }
 
-@layer components {
+@layer components.eli {
   /* 공통 원형 영역 */
   .eli-loading-indicator {
     position: relative;
@@ -111,7 +111,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  @layer components {
+  @layer components.eli {
     .eli-loading-indicator__active {
       transform: rotate(0rad);
       animation: none;

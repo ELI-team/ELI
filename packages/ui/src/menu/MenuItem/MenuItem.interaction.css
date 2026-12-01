@@ -1,4 +1,4 @@
-@layer components {
+@layer components.eli {
 /* Mouse Down / Text */
 .eli-menu-item[data-interaction='down'] .eli-menu-item__text {
   animation: eli-menu-item-text-down 0.2s linear both;

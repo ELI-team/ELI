@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
 /* Base Layout */
 .eli-badge {
   box-sizing: border-box;

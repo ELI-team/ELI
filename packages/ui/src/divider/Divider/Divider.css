@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
 /* Base Layout */
 .eli-divider {
   box-sizing: border-box;

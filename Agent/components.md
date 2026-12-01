@@ -80,7 +80,7 @@ import './TextField.css';
 
 모든 공개 컴포넌트의 `className` prop은 타입 파일에 직접 선언하고 실제 적용 대상을 적어요. `className`과 `style`이 바깥 래퍼에 적용되는 컴포넌트에서는 내부 input이나 콘텐츠에도 적용된다고 설명하지 않아요. 내부 영역을 바꾸는 요구가 확인되면 해당 영역만 별도 className prop으로 공개해요.
 
-ELI의 컴포넌트 규칙과 공통 타이포그래피 클래스는 CSS `components` 레이어에서 관리해 소비 앱의 일반 CSS, CSS Modules, CSS-in-JS와 Tailwind utility가 별도의 ELI 토큰이나 `!important` 없이 덮어쓸 수 있게 해요. 색상·크기 같은 토큰 선언은 레이어 밖에 유지해요. 상태 스타일을 바꿀 때는 Default만 바꾸고 Hover·Pressed·Disabled를 놓치지 않도록 각 상태의 예시를 함께 제공해요.
+ELI의 컴포넌트 규칙과 공통 타이포그래피 클래스는 CSS `components.eli` 하위 레이어에서 관리해 소비 앱의 일반 CSS, CSS Modules, CSS-in-JS와 Tailwind utility가 별도의 ELI 토큰이나 `!important` 없이 덮어쓸 수 있게 해요. 색상·크기 같은 토큰 선언은 레이어 밖에 유지해요. 상태 스타일을 바꿀 때는 Default만 바꾸고 Hover·Pressed·Disabled를 놓치지 않도록 각 상태의 예시를 함께 제공해요.
 
 스타일 설명에는 실제 코드에서 확인한 다음 내용을 포함해요.
 

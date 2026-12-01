@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
 /* Base Layout */
 .eli-icon-button {
   box-sizing: border-box;
@@ -178,7 +178,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  @layer components {
+  @layer components.eli {
     .eli-icon-button {
       transition-duration: 0.01ms;
     }

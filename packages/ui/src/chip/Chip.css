@@ -1,6 +1,6 @@
 @import '../tokens/index.css';
 
-@layer components {
+@layer components.eli {
 /* 공통 레이아웃 */
 .eli-chip {
   box-sizing: border-box;
@@ -100,7 +100,7 @@ button.eli-chip__body,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  @layer components {
+  @layer components.eli {
     .eli-chip {
       transition-duration: 0.01ms;
     }

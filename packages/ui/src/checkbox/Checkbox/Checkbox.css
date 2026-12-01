@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
 /* Base Layout */
 .eli-checkbox {
   position: relative;
@@ -51,7 +51,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  @layer components {
+  @layer components.eli {
     .eli-checkbox__input,
     .eli-checkbox__icon {
       transition-duration: 0.01ms;

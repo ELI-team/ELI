@@ -4,7 +4,7 @@
  * 외부 스타일 도구가 만든 일반 클래스가 ELI 기본값보다 우선하도록
  * Button 기본 스타일을 CSS components 레이어에서 관리해요.
  */
-@layer components {
+@layer components.eli {
 /* Base Layout */
 .eli-button {
   box-sizing: border-box;
@@ -224,7 +224,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  @layer components {
+  @layer components.eli {
     .eli-button {
       transition-duration: 0.01ms;
     }
