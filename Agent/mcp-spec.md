@@ -1,6 +1,6 @@
 # 원격 MCP 규격
 
-`apps/docs`의 `/mcp`에서 제공하는 원격 MCP 서버 `eli-docs`의 규격이에요. 도구 일곱 개와 조회 계층은 구현되어 있고 `https://eli-design.dev/mcp`에 배포되어 있어요. GET API는 아직 없고 공통 가이드는 install·font부터 원본을 추가했어요. 새 데이터의 공개 반영은 배포 후 별도로 확인해요. 응답은 소스 설치 방식을 기준으로 해요.
+`apps/docs`의 `/mcp`에서 제공하는 원격 MCP 서버 `eli-docs`의 규격이에요. 도구 일곱 개와 조회 계층은 구현되어 있고 `https://eli-design.dev/mcp`에 배포되어 있어요. GET API는 아직 없고 공통 가이드는 install·font부터 원본을 추가했어요. 새 데이터의 공개 반영은 배포 후 별도로 확인해요. 응답은 소스 설치 방식을 기준으로 해요. 로컬 후보에는 선택형 Tailwind 가이드를 추가했으며 원격 반영은 배포 후 확인해요. 연동 명령·버전 감지·하네스 담당 경계는 [Tailwind 지침](tailwind.md)에서 관리해요.
 
 컴포넌트의 사용 기준(섹션)은 검토한 [컴포넌트 가이드 JSON](../apps/docs/content/components)에서, props·토큰·설치 정보는 [레지스트리](registry.md)의 목록·항목 JSON에서 만들어요. 가이드는 사람이 검토하는 자료이고 props·토큰은 코드에서 추출해요. 같은 내용을 두 곳에 복제하지 않아요.
 
@@ -312,12 +312,13 @@
 
 ### 가이드
 
-`content/source/guides/{topic}.md`에 frontmatter `title`, `description`과 마크다운 본문으로 써요. 주제는 아래 다섯 개만 허용해요. 하네스의 스킬이 이 내용을 읽고 동작하므로, 각 가이드는 "담아야 하는 것"을 모두 담아야 해요.
+`content/source/guides/{topic}.md`에 frontmatter `title`, `description`과 마크다운 본문으로 써요. 아래 목록의 주제만 허용해요. 하네스의 스킬이 이 내용을 읽고 동작하므로, 각 가이드는 "담아야 하는 것"을 모두 담아야 해요.
 
 | 주제 | 읽는 명령 | 담아야 하는 것 |
 | --- | --- | --- |
 | `install` | 기본 동작, `/eli-design-system`, `/eli-doctor` | 기본 소스 설치와 기존 전체 패키지 설치의 구분, 지원 환경·의존성, 실제 설치 상태·import·CSS 연결 확인. 공개 명령과 설치 데이터는 패키지 매니저·레지스트리 지침을 참조하고 검증된 내용만 제공해요 |
 | `font` | `/eli-design-system`, `/eli-doctor` | 설치 콘텐츠의 폰트 포함 여부·기존 Pretendard 보존·실제 로딩 확인. 공개 v1의 수동 연결과 미게시 v2 동봉 폰트를 구분하고 `next/font`의 기존 CSS 변수 연결·중복 요청 방지를 안내해요. 전달 방식은 [폰트 기준](architecture.md#폰트-로딩을-분리해요)을 따라요 |
+| `tailwind` | 기본 동작, `/eli-setup` | 기존 Tailwind 클래스와 선택형 연동의 구분, 실제 게시·UI 호환 상태, 설치·setup·status·업그레이드·사용자 수정 보호. 미게시 명령은 준비 중으로 표시하고 실행 계약은 [Tailwind 기준](tailwind.md)을 따라요 |
 | `design-system-page` | `/eli-design-system`, `/eli-setup` | 페이지의 구역과 순서, 구역마다 보여줄 것, 토큰과 컴포넌트를 보여주는 방식 |
 | `verify` | `/eli-verify` | 점검 규칙과 예외, 네이티브 요소와 ELI 컴포넌트의 대응 표, 하네스의 기본 기준보다 엄격하게 볼 값 |
 | `icon` | `/eli-icon` | 커스텀 아이콘의 캔버스, 선 굵기, 모서리, 색 규칙. `ICON.md` 초안의 기본값보다 먼저 적용돼요 |

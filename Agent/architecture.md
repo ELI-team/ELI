@@ -85,3 +85,7 @@ UI 원본과 기존 전체 UI 패키지에는 실행 `dependencies`가 없어요
 ## 현재 상태와 예정된 기능
 
 색상·타이포그래피·레이아웃 토큰을 패키지에 포함하고 실제 tarball의 Vite 소비와 서버 렌더링을 검증해요. Next.js App Router에서는 프로덕션 빌드·Server Component의 직접 import·Client Component의 이벤트 연결·프로덕션 서버 HTML·CSS 자동 연결·브라우저 hydration을 별도로 검증해요. 같은 tarball의 npm·pnpm·Yarn Classic·Yarn Modern·Bun 소비 행렬도 자동 검사해요. 구현된 컴포넌트와 확정되지 않은 디자인은 루트 README에서 구분해요. Storybook은 Cloudflare Worker에 정적 파일로 배포하며 사용자 지정 도메인에서 확인해요. `apps/docs`에는 컴포넌트 가이드 JSON·공통 조회 계층·원격 MCP를 구현했고 MCP는 배포되어 있어요. Foundation·컴포넌트 상세 페이지와 모바일 탐색은 로컬에서 구현했고 홈페이지·데스크톱 검색·실제 공개 배포는 준비 중이에요. 문서 원본·API·MCP 구조는 [문서 앱 지침](docs.md), 실제 공개 주소는 [주소 표](#저장소와-공개-주소를-구분해요)에서 확인해요. UI·하네스 선택 설치와 소비 검사는 구현되어 있어요. 각 버전의 공개 상태는 릴리스 기록을 확인해요. 폰트 기본 제공은 미게시 후보이며 npm 배포 자동화는 아직 없어요.
+
+## 선택형 Tailwind 연동을 분리해요
+
+`packages/tailwind`는 미게시 `@eli-design/tailwind` 후보예요. v3 플러그인·v4 CSS 테마와 자동 설정 도구를 제공하며 UI와 기본 CLI는 이 패키지에 의존하지 않아요. 토큰은 UI CSS에서 생성하고 UI 코드·폰트·Tailwind 자체를 포함하지 않아요. 설정·하네스 계약은 [Tailwind 기준](tailwind.md)에서 관리해요.

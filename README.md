@@ -249,6 +249,12 @@ Storybook은 `http://localhost:6006`에서 열려요. Node.js와 pnpm 버전은 
 | `pnpm test:package-managers` | 지원 패키지 매니저의 설치와 소비 빌드를 확인해요 |
 | `pnpm size` | 패키지 압축 크기·압축 해제 크기·파일 수를 기록해요 |
 | `pnpm size:cli` | 격리된 HTTP 서버에서 CLI 설치 흐름의 콜드·재실행 응답 본문 크기를 측정해요 |
+| `pnpm build:tailwind` | UI 토큰에서 선택형 v3 플러그인·v4 테마·자동 설정 도구를 만들어요 |
+| `pnpm test:tailwind` | 실제 tarball의 정적 설정 분석·충돌·전환·실패 복구를 확인해요 |
+| `pnpm test:tailwind:consumer` | Vite·Next.js의 v3·v4 빌드·SSR·브라우저 스타일을 확인해요 |
+| `pnpm test:tailwind:user-flow` | 빈 프로젝트에서 npm·실제 CLI로 설치한 뒤 화면을 조작해요 |
+| `pnpm test:tailwind:all-components` | 전체 컴포넌트의 Tailwind 유무에 따른 표시와 핵심 동작을 비교해요 |
+| `pnpm test:tailwind:package-managers` | 선택형 패키지의 실제 자동 설치와 PnP를 확인해요 |
 | `pnpm build:registry` | 선택 설치용 목록·항목별 JSON을 생성해요 |
 | `pnpm build:harness` | UI와 별도의 전체 스킬·훅 JSON을 생성해요 |
 | `pnpm build:cli` | UI 콘텐츠를 포함하지 않는 설치 도구를 빌드해요 |
@@ -271,6 +277,7 @@ ELI/
 ├── packages/ui/        # 선택 설치·기존 전체 패키지가 공유하는 UI 원본
 ├── packages/registry/  # 선택 설치 데이터의 생성 정책·JSON 규격
 ├── packages/cli/       # 선택한 UI 소스를 추가하는 eli-design 실행 도구
+├── packages/tailwind/  # 선택형 Tailwind v3·v4 토큰 연동·자동 설정 도구
 ├── packages/harness/   # 독립 버전의 스킬·훅과 선택 설치 JSON 규격
 ├── scripts/            # 빌드와 패키지 검사 도구
 └── tests/              # 소비 환경·브라우저·성능·하네스 검사
@@ -309,3 +316,7 @@ ELI/
 ELI의 코드와 문서는 [MIT 라이선스](LICENSE)예요. 상업적 사용, 수정, 재배포가 모두 가능해요.
 
 ELI의 이름, 로고, 마스코트 캐릭터 "엘리"는 MIT 라이선스의 대상이 아니에요. 사용 기준은 [브랜드 사용 안내](TRADEMARKS.md)에서 확인해요.
+
+## Tailwind 선택형 연동 준비
+
+`@eli-design/tailwind`는 기존 Tailwind v3·v4 앱에 ELI 토큰 클래스와 설정을 자동 연결하는 미게시 후보예요. 기본 eli-design에는 포함되지 않아요. 제공 기능·지원 범위·게시 후 명령은 [선택형 연동 안내](packages/tailwind/README.md)를 참고해요.

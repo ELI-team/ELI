@@ -10,7 +10,10 @@
 
 ### Tailwind v3·v4 선택형 연동 후보
 
+- 기본 eli-design을 변경하지 않고 미게시 `@eli-design/tailwind` 0.1.0 후보에 v3 플러그인·v4 테마·자동 연결과 상태 확인을 추가해요. UI 토큰에서 생성하며 기존 Tailwind 설정과 사용자 수정은 보존해요.
 - UI CSS 레이어를 `components`에서 네이티브 `components.eli`로 변경하고 공통 순서를 연결해요. v3의 빌드 오류와 Preflight 충돌을 해결하며 구체적인 연동은 선택형 setup으로 처리해요. **BREAKING CHANGE:** CSS 레이어를 직접 지정한 소비 앱은 새 레이어·우선순위에 맞춰 확인해야 해요. UI 콘텐츠의 다음 MINOR 후보이며 기존 공개 소스를 자동 변경하지 않아요.
+- 설정·업그레이드 기록은 `.eli/tailwind.json`에 관리해요. npm 게시와 실제 하네스 호출 구현은 별도예요.
+- 로컬 문서 조회에 `tailwind` 가이드를 추가해요. 원격 MCP의 반영은 실제 문서 앱 배포 후 별도로 확인해요.
 
 ### 독스 파비콘
 
