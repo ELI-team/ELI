@@ -107,6 +107,44 @@ export async function checkApiContracts(page, url) {
   await expect(page.getByRole('option', { name: 'c', exact: true })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.getByTestId('api-changes')).toHaveText('c');
+  // 첫 포커스 프레임을 늦춰도 나중의 Home/End 이동을 덮어쓰지 않아야 해요.
+  await page.evaluate(() => {
+    const state = { request: window.requestAnimationFrame, cancel: window.cancelAnimationFrame, pending: new Map() };
+    window.__eliFocusFrames = state;
+    window.requestAnimationFrame = callback => {
+      const frame = state.request.call(window, () => {});
+      state.pending.set(frame, callback);
+      return frame;
+    };
+    window.cancelAnimationFrame = frame => {
+      state.pending.delete(frame);
+      state.cancel.call(window, frame);
+    };
+  });
+  try {
+    for (const [open, jump, option] of [['ArrowDown', 'End', 'c'], ['ArrowUp', 'Home', 'a']]) {
+      await trigger.focus();
+      await page.keyboard.press(open);
+      await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+      await page.keyboard.press(jump);
+      await page.evaluate(() => {
+        const pending = [...window.__eliFocusFrames.pending.values()];
+        window.__eliFocusFrames.pending.clear();
+        for (const callback of pending) callback(performance.now());
+      });
+      await expect(page.getByRole('option', { name: option, exact: true })).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(page.getByTestId('api-changes')).toHaveText(option);
+    }
+  } finally {
+    await page.evaluate(() => {
+      const state = window.__eliFocusFrames;
+      for (const frame of state.pending.keys()) state.cancel.call(window, frame);
+      window.requestAnimationFrame = state.request;
+      window.cancelAnimationFrame = state.cancel;
+      delete window.__eliFocusFrames;
+    });
+  }
   const group = page.getByRole('radiogroup', { name: '세그먼트 비활성화' });
   await expect(group.getByRole('radio', { name: 'b', exact: true })).toBeDisabled();
   await group.getByRole('radio', { name: 'a', exact: true }).focus();
