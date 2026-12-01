@@ -92,4 +92,4 @@ npx eli-design@latest harness --update --dry-run --json
 ## 설치 기록이 없을 때
 
 - **스킬은 있는데 `.eli/harness.json`이 없어요.** 설치 도구 0.4.0 이하로 설치했거나 손으로 복사한 프로젝트예요. 루트에 `eli.harness.json`이 있으면 `.eli/harness.json`으로 옮긴 뒤 1번부터 진행해요(`eli.json`은 `.eli/config.json`, `eli.lock.json`은 `.eli/lock.json`). 기록이 아예 없으면 복사된 스킬·훅 폴더를 사용자가 고쳤는지 확인하고, 고친 것이 없으면 지운 뒤 `npx eli-design@latest harness --agent <에이전트>`로 다시 설치해요.
-- **기존 `@eli-design/ui` 패키지 방식이에요.** 이 패키지는 종료 예정이에요. 패키지를 올리지 않고 `../eli/references/installation.md`의 안내대로 소스 방식으로 옮길지 물어요. 기존 의존성을 임의로 지우지 않아요.
+- **기존 `@eli-design/ui` 패키지 방식이에요.** 이 패키지는 npm에서 삭제됐어요. 패키지를 올리지 않고 `../eli/references/installation.md`의 안내대로 소스 방식으로 옮길지 물어요. 기존 의존성을 임의로 지우지 않아요.
