@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
 import { checkSnackBar } from './snackbar.mjs';
+import { checkPopupKeyboard } from './popup-keyboard.mjs';
 
 /** 감사에서 재현한 실제 입력·표시·선택·참조의 불일치가 다시 생기지 않는지 확인해요. */
-export async function checkApiContracts(page, url) {
+export async function checkApiContracts(page, url, { desktop = true } = {}) {
   await page.goto(`${url}?api-contracts`);
   const chip = page.getByRole('region', { name: 'Chip 역할 검증' });
   const selectable = chip.getByRole('button', { name: '역할 선택', exact: true });
@@ -186,5 +187,6 @@ export async function checkApiContracts(page, url) {
       assert.ok(Math.abs(width - value * 2) < 1, `진행률 ${value}의 너비: ${width}`);
     }
   }
+  if (desktop) await checkPopupKeyboard(page);
   await checkSnackBar(page, url);
 }

@@ -110,6 +110,7 @@ export function NavigationDrawerItem(props: NavigationDrawerItemProps) {
           className="eli-navigation-drawer-item__sub-items"
           data-expanded={isExpanded}
           id={subItemsId}
+          inert={!isExpanded}
         >
           <div className="eli-navigation-drawer-item__sub-items-inner">
             {subItems}
