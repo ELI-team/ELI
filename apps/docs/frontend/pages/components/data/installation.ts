@@ -6,7 +6,7 @@ export const installers = [
 ] as const;
 export type InstallerId = typeof installers[number]['id'];
 
-export function installationCommand(installer: InstallerId, action: 'init' | 'add', componentId: string) {
+export function installationCommand(installer: InstallerId, componentId: string) {
   const prefix = installers.find(item => item.id === installer)!.prefix;
-  return `${prefix} eli-design@latest ${action}${action === 'add' ? ` ${componentId}` : ''}`;
+  return `${prefix} eli-design@latest add ${componentId}`;
 }

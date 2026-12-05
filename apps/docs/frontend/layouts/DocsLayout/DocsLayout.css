@@ -15,11 +15,12 @@
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
   align-items: start;
-  gap: var(--eli-layout-scale-12);
+  gap: var(--eli-layout-scale-8);
   padding: var(--eli-layout-scale-8) var(--eli-layout-scale-4);
 }
 .docs-shell__sidebar { min-width: 0; }
-.docs-shell main { min-width: 0; }
+.docs-shell__content { min-width: 0; }
+.docs-shell__content > main { width: 100%; max-width: 720px; min-width: 0; margin-inline: auto; }
 .docs-shell__skip {
   position: fixed;
   top: 0;
@@ -41,15 +42,13 @@
 
 /* 독스 본문·목차를 위한 배치이며 설치한 UI 컴포넌트의 너비는 변경하지 않아요. */
 .docs-shell__toc { display: none; }
-.docs-shell--guide .docs-shell__body { gap: var(--eli-layout-scale-8); }
-.docs-shell--guide main { width: 100%; max-width: 720px; justify-self: center; }
 @media (min-width: 1024px) {
   /* 본문과 독립된 viewport 높이를 사용하고 휠·키보드 스크롤은 유지해요. */
   .docs-shell__sidebar-scroll { position: fixed; top: 96px; width: 240px; height: calc(100vh - 128px); height: calc(100dvh - 128px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
   .docs-shell__sidebar-scroll::-webkit-scrollbar { display: none; }
 }
 @media (min-width: 1280px) {
-  .docs-shell--guide { max-width: 1280px; }
-  .docs-shell--guide .docs-shell__body { grid-template-columns: 240px minmax(0, 1fr) max-content; }
-  .docs-shell--guide .docs-shell__toc { display: block; min-width: 176px; position: sticky; top: 96px; max-height: calc(100vh - 128px); overflow-y: auto; }
+  .docs-shell { max-width: 1280px; }
+  .docs-shell__content { display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: start; gap: var(--eli-layout-scale-8); }
+  .docs-shell__toc { display: block; min-width: 176px; position: sticky; top: 96px; max-height: calc(100vh - 128px); overflow-y: auto; }
 }

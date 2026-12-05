@@ -1,7 +1,4 @@
-import { MobileMenu } from '../../../features/docs-navigation/MobileMenu';
-import { DocsSearch } from '../../../features/docs-search/DocsSearch';
-import { DocsLayout } from '../../../layouts/DocsLayout/DocsLayout';
-import { DocsNavigation } from '../../../features/docs-navigation/DocsNavigation';
+import { DocsContent } from '../../../layouts/DocsLayout/DocsContent';
 import { getColorData } from './data/getColorData';
 import type { ColorTab } from './color.types';
 import { FoundationIntro } from '../common/FoundationIntro';
@@ -18,7 +15,7 @@ import './ColorPage.css';
 
 export function ColorPage({ tab }: { tab: ColorTab }) {
   const { primitive, semantic } = getColorData();
-  return <DocsLayout className="docs-shell--guide" menuAction={<MobileMenu />} navigation={<DocsNavigation />} searchAction={<DocsSearch />} toc={<ColorToc initialTab={tab} primitive={colorHeadings('primitive', primitive)} semantic={colorHeadings('semantic', semantic)} />}>
+  return <DocsContent toc={<ColorToc initialTab={tab} primitive={colorHeadings('primitive', primitive)} semantic={colorHeadings('semantic', semantic)} />}>
     <article className="foundation-page foundation-page--color">
       <FoundationIntro title="Color">
         <p>색상 값은 Primitive로 관리하고, 실제 UI에는 역할에 맞는 <strong>Semantic 토큰</strong>을 사용해요.</p>
@@ -32,5 +29,5 @@ export function ColorPage({ tab }: { tab: ColorTab }) {
       </FoundationSection>
       <ColorTabs initialTab={tab} primitive={<PrimitiveColors groups={primitive} />} semantic={<SemanticColors groups={semantic} />} />
     </article>
-  </DocsLayout>;
+  </DocsContent>;
 }

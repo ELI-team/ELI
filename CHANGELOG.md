@@ -70,6 +70,10 @@
 
 - Figma 기준으로 Neutral 50을 `#F4F8FE`로 바로잡고 Neutral 75(`#EFF4FB`)와 `Background/DefaultAlpha`(흰색 90%)를 추가했어요. Neutral Hover는 75를 참조해 기존 표시색을 유지해요. 원시 Neutral 50을 직접 사용한 소비 소스의 색상은 달라지므로 다음 `0.x` MINOR 릴리스에 포함해요. 기존 배포 파일·태그·버전은 변경하지 않았어요.
 
+### 독스의 탐색 위치 유지
+
+- 컴포넌트와 Foundation 문서 사이를 이동할 때 좌측 탐색의 스크롤과 펼침 상태를 유지하고, 본문·목차·현재 메뉴 표시를 갱신해요.
+
 ### 문서 웹사이트
 
 - Foundation의 Color·Typography·Layout과 컴포넌트 25개 상세 문서를 구현했어요. Navigation Bar와 Glass는 별도 문서로 제공하며 모바일 전용 UI에만 `Mobile`을 표시해요. 홈은 Foundation 확인 버튼만 제공하고 검색·메뉴는 전달된 모바일 디자인 범위에서 동작해요.

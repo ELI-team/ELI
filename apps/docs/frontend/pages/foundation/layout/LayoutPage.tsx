@@ -1,7 +1,4 @@
-import { MobileMenu } from '../../../features/docs-navigation/MobileMenu';
-import { DocsSearch } from '../../../features/docs-search/DocsSearch';
-import { DocsLayout } from '../../../layouts/DocsLayout/DocsLayout';
-import { DocsNavigation } from '../../../features/docs-navigation/DocsNavigation';
+import { DocsContent } from '../../../layouts/DocsLayout/DocsContent';
 import { getLayoutData, layoutHeadings, layoutSections } from './data/getLayoutData';
 import { FoundationIntro } from '../common/FoundationIntro';
 import { ScaleSection } from './sections/ScaleSection';
@@ -17,7 +14,7 @@ import './LayoutPage.css';
 
 export function LayoutPage() {
   const { scale, responsive } = getLayoutData();
-  return <DocsLayout className="docs-shell--guide" menuAction={<MobileMenu />} navigation={<DocsNavigation />} searchAction={<DocsSearch />} toc={<DocToc items={layoutHeadings} />}>
+  return <DocsContent toc={<DocToc items={layoutHeadings} />}>
     <article className="foundation-page foundation-page--layout">
       <FoundationIntro title="Layout">
         <p>공통 스케일로 간격과 모서리 둥글기를 맞춰 화면의 밀도와 형태를 일관되게 유지해요.</p>
@@ -34,5 +31,5 @@ export function LayoutPage() {
       <RadiusSection scale={scale} />
       <TokenReference tokens={[...scale, ...responsive]} />
     </article>
-  </DocsLayout>;
+  </DocsContent>;
 }
