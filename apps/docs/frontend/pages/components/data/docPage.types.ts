@@ -18,8 +18,6 @@ export interface DocExampleDefinition {
   component?: string;
   /** 이 예시에 필요한 별도 소스 설치 항목이에요. */
   install?: readonly string[];
-  /** 사용자가 요청한 후속 설치 방식을 문서에 먼저 반영했음을 기록해요. */
-  installStatus?: 'planned';
   /** 기본 예시에서 함께 가져오는 조립 부품의 import예요. */
   imports?: readonly string[];
 }

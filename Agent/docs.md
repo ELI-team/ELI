@@ -28,7 +28,8 @@ JSON은 검토하며 Git으로 관리하는 자료예요. 자동 Markdown 변환
 ```text
 apps/docs/
 ├── app/                      # Next.js 라우팅 진입점
-│   ├── layout.tsx, page.tsx  # 프론트 라우트
+│   ├── layout.tsx, page.tsx  # 루트 레이아웃과 홈
+│   ├── (docs)/               # 공통 레이아웃·Foundation·컴포넌트 라우트
 │   ├── api/v1/               # 예정: GET Route Handler
 │   └── mcp/                  # 백엔드 라우트: 원격 MCP 엔드포인트
 ├── frontend/                 # 프론트 영역: 사람용 페이지 UI
@@ -38,7 +39,7 @@ apps/docs/
 ├── content/                  # 공용 영역: 문서 데이터
 │   ├── source/
 │   │   ├── components/       # 전달받은 디자이너 Markdown 원문
-│   │   ├── guides/           # 설치·폰트 설정 공통 가이드 Markdown
+│   │   ├── guides/           # 공통 사용 가이드 Markdown
 │   │   ├── templates/        # 디자이너가 작성한 문서 양식 원본
 │   │   └── versions.json     # 함께 쓸 수 있는 가장 낮은 하네스 버전
 │   ├── components/           # 코드와 대조하고 검토하는 컴포넌트 가이드 JSON
@@ -54,7 +55,7 @@ apps/docs/
 - `frontend/`와 `backend/`는 `content/`에만 의존해요. 두 영역은 서로 import하지 않아요.
 - `content/`는 `frontend/`와 `backend/`를 import하지 않아요.
 - `frontend/`는 `pages`, `features`, `layouts`, `shared`로 역할을 나눠요. 페이지 조립, 코드 배치와 Server·Client Component 기준은 [문서 프론트엔드 지침](docs-frontend.md)에서 관리해요.
-- 독스 본문의 구성·공통 UI·설치·예시·API·목차 작성은 [독스 페이지 지침](docs-pages.md)을 따라요.
+- 독스 본문의 구성·공통 UI·설치·예시·Properties·목차 작성은 [독스 페이지 지침](docs-pages.md)을 따라요.
 
 ## 원본은 가이드 JSON과 레지스트리 JSON이에요
 
@@ -101,6 +102,6 @@ claude mcp add --transport http eli-docs http://localhost:3000/mcp
 - **압축 응답 형식:** TOON 같은 압축 형식은 실제 응답으로 토큰 수를 측정해 효과가 확인되면 추가해요.
 - **문서 버전:** npm 배포는 시작했지만 버전별 문서 조회는 아직 구현하지 않았어요. 문서 앱을 공개할 때 설명 대상인 게시 버전을 명시하고, 설치 버전과 다르면 차이를 안내해요. `0.x`·정식 릴리스의 운영 기준은 [버전 규칙](versioning.md)을 따라요.
 
-조회 계층·MCP 도구·Foundation·컴포넌트 상세 페이지는 구현되어 있어요. 공통 가이드 원본은 install·font를 제공하고 GET API와 다른 공통 가이드는 아직 없어요. 웹 문서는 `frontend/pages/components/data/getDocPage.ts`에서 같은 조회 결과를 조합해요. 화면 전용 가공은 [프론트엔드 기준](docs-frontend.md#api와-hook도-기능-가까이에-둬요)을 따르며, 데이터 추가와 공개 배포 반영은 구분해요. 현재 상태는 [원격 MCP 규격](mcp-spec.md#구현-상태)에서 관리해요.
+조회 계층·MCP 도구·Foundation·컴포넌트 상세 페이지는 구현되어 있어요. 웹 문서는 `frontend/pages/components/data/getDocPage.ts`에서 같은 조회 결과를 조합해요. 화면 전용 가공은 [프론트엔드 기준](docs-frontend.md#api와-hook도-기능-가까이에-둬요)을 따라요. 공통 가이드의 로컬 원본·원격 제공 범위와 GET API 상태는 [원격 MCP 규격](mcp-spec.md#구현-상태)에서 관리해요.
 
 현재 가이드의 검토 상태와 담당자 인계 범위는 [검토 기록](../handbook/component-guide-review.md), [연동 인계](../handbook/component-guide-handoff.md)에서 확인해요. 도구 계약은 원격 MCP 규격에만 정의해요.

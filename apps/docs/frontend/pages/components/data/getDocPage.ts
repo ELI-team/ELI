@@ -75,7 +75,6 @@ export function getDocPage(id: string) {
     mobileOnly: 'mobileOnly' in page && page.mobileOnly,
     importCode: [`import { ${guide.name} } from './components/ui/${guide.entry.path.replace(/\.tsx$/, '')}';`, ...(cases[0]?.imports ?? [])].join('\n'),
     installationIds: cases[0]?.install ?? [page.id],
-    installationStatus: cases[0]?.installStatus ?? 'current',
     examples: cases,
   };
 }
