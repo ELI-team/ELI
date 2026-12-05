@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { build } from 'vite';
 import { chromium, webkit, expect } from '@playwright/test';
 import { candidate, consumerFixture, root, work, json } from './fixtures.mjs';
-import { galleryCss, gallerySource, galleryInteractions, styleSnapshot } from './all-components-fixture.mjs';
+import { galleryCss, gallerySource, galleryInteractions, checkGalleryUtilities, styleSnapshot } from '../browser/component-gallery.mjs';
 
 const packed = await candidate();
 const index = JSON.parse(await readFile(join(root,'.artifacts/registry/registry.json'),'utf8'));
@@ -61,6 +61,8 @@ async function check(fixture, baseline = false) {
           assert.equal(differences.length,0,`Tailwind 없는 기준과 ELI 선언 계산값이 달라요: ${differences.map(item=>item.id).join(', ')}`);
           for(const item of items) assert.ok(snapshot[item.id].length>0,`${item.id}가 실제 렌더링되어야 해요.`);
           const interactions=await galleryInteractions(page);
+          await checkGalleryUtilities(page);
+          interactions.push('all-className-overrides');
           await page.setViewportSize({width:375,height:700});
           assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'모바일 페이지 넘침');
           await page.screenshot({path:join(work,`all-${fixture.framework}-${fixture.version}-${name}.png`),fullPage:true});

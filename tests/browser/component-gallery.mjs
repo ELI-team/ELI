@@ -4,7 +4,7 @@ import { expect } from '@playwright/test';
 export const galleryCss = `body{margin:0;font:16px/1.5 Arial,sans-serif;background:white} .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:24px;box-sizing:border-box} .gallery-case{min-width:0} .gallery-case h2{font:600 16px/1.5 Arial,sans-serif;margin:0 0 12px} .gallery-stage{box-sizing:border-box;width:100%;min-height:100px;padding:16px;position:relative;display:flex;align-items:center;gap:8px;flex-wrap:wrap} .gallery-stage[data-tall]{height:400px;align-items:flex-start;transform:translateZ(0)} [data-component="fab-menu"] .gallery-stage{align-items:flex-end;justify-content:flex-end} @media(max-width:600px){.gallery{grid-template-columns:minmax(0,1fr);padding:12px}}`;
 
 /** 레지스트리의 공개 항목을 전부 import하며 빈 대체 예시로 누락을 숨기지 않아요. */
-export function gallerySource(items) {
+export function gallerySource(items, { utilities = true } = {}) {
   const samples = {
     alert: '<Alert status="success" title="알림" message="완료했어요" />',
     badge: '<Badge>완료</Badge>',
@@ -41,11 +41,19 @@ export function gallerySource(items) {
   };
   assert.deepEqual(Object.keys(samples).sort(), items.map(item => item.id).sort());
   const imports = items.map(item => `import {${item.name}} from './components/ui/${item.id}';`).join('\n');
+  const cases = items.map(item => {
+    const sample = utilities
+      ? samples[item.id].replace(/<([A-Z]\w*)(?=[\s/>])/g, '<$1 className={customized ? "m-[7px]" : undefined}')
+      : samples[item.id];
+    const tall = item.id === 'fab-menu' || (utilities && item.id === 'modal') ? ' data-tall' : '';
+    return `<section className="gallery-case" data-component="${item.id}"><h2>${item.name}</h2><div className="gallery-stage"${tall}>${sample}</div></section>`;
+  }).join('\n');
   return `'use client';\nimport {useState} from 'react';\n${imports}
 export function Gallery(){
- const [action,setAction]=useState('');const [removed,setRemoved]=useState(false);const [open,setOpen]=useState(false);const [selected,setSelected]=useState(false);const [customized,setCustomized]=useState(false);
+ const [action,setAction]=useState('');const [removed,setRemoved]=useState(false);const [open,setOpen]=useState(false);const [selected,setSelected]=useState(false);
+ ${utilities ? "const [customized,setCustomized]=useState(false);" : ''}
  const items=[{value:'one',label:'첫 메뉴',outlinedIcon:'○',filledIcon:'●'},{value:'two',label:'둘째 메뉴',outlinedIcon:'○',filledIcon:'●'}];
- return <><div className="gallery">${items.map(item => `<section className="gallery-case" data-component="${item.id}"><h2>${item.name}</h2><div className="gallery-stage"${['fab-menu','modal'].includes(item.id) ? ' data-tall' : ''}>${samples[item.id].replace(/<([A-Z]\w*)(?=[\s/>])/g,'<$1 className={customized ? "m-[7px]" : undefined}')}</div></section>`).join('\n')}</div><output data-testid="gallery-action">{action}</output><button onClick={()=>setCustomized(true)}>Apply utilities</button></>;
+ return <><div className="gallery">${cases}</div><output data-testid="gallery-action">{action}</output>${utilities ? '<button onClick={()=>setCustomized(true)}>Apply utilities</button>' : ''}</>;
 }`;
 }
 
@@ -95,46 +103,80 @@ export async function styleSnapshot(page) {
   });
 }
 
-export async function galleryInteractions(page) {
+export async function galleryInteractions(page, { touch = false } = {}) {
   const sample = id => page.locator(`[data-component="${id}"]`);
   const action = page.getByTestId('gallery-action');
+  const activate = locator => touch ? locator.tap() : locator.click();
   for (const id of ['button','icon-button','menu-item','fab','fab-menu-segment','navigation-bar-item','navigation-bar-glass-item']) {
-    await sample(id).getByRole('button').first().click(); await expect(action).toHaveText(id);
+    await activate(sample(id).getByRole('button').first()); await expect(action).toHaveText(id);
   }
-  await sample('checkbox').getByRole('checkbox').check();
+  await activate(sample('checkbox').getByRole('checkbox'));
   await expect(sample('checkbox').getByRole('checkbox')).toBeChecked();
-  await sample('radio').getByRole('radio').last().check();
+  await activate(sample('radio').getByRole('radio').last());
+  await expect(sample('radio').getByRole('radio').last()).toBeChecked();
   await expect(sample('radio').getByRole('radio').first()).not.toBeChecked();
   const toggle = sample('toggle').getByRole('switch');
-  await toggle.click(); await expect(toggle).toHaveAttribute('aria-checked','true');
+  await activate(toggle); await expect(toggle).toHaveAttribute('aria-checked','true');
   const chip = sample('chip');
-  await chip.getByRole('button',{name:'선택',exact:true}).click();
+  await activate(chip.getByRole('button',{name:'선택',exact:true}));
   await expect(chip.getByRole('button',{name:'선택',exact:true})).toHaveAttribute('aria-pressed','true');
-  await chip.getByRole('button',{name:'분야'}).click(); await expect(action).toHaveText('filter');
-  await chip.getByRole('button',{name:'삭제',exact:true}).last().click();
+  await activate(chip.getByRole('button',{name:'분야'})); await expect(action).toHaveText('filter');
+  await activate(chip.getByRole('button',{name:'삭제',exact:true}).last());
   await expect(chip.getByText('삭제',{exact:true})).toHaveCount(0);
   for (const id of ['text-field','textarea']) {
     const input = sample(id).getByRole('textbox'); await input.fill('Tailwind 입력'); await expect(input).toHaveValue('Tailwind 입력');
   }
   const select = sample('select').locator('.eli-select__trigger');
-  await select.click(); await sample('select').getByRole('option',{name:'둘'}).click(); await expect(select).toContainText('둘');
+  await activate(select); await activate(sample('select').getByRole('option',{name:'둘'})); await expect(select).toContainText('둘');
   for (const id of ['navigation-bar','navigation-bar-glass']) {
-    const button = sample(id).getByRole('button',{name:'둘째 메뉴'}); await button.click(); await expect(button).toHaveAttribute('aria-current','page');
+    const button = sample(id).getByRole('button',{name:'둘째 메뉴'}); await activate(button); await expect(button).toHaveAttribute('aria-current','page');
   }
   for (const [id,label] of [['drawer','주 메뉴'],['navigation-drawer-item','Gallery drawer item'],['navigation-drawer-menu','독립 메뉴']]) {
-    const button=sample(id).getByRole('button',{name:label,exact:true});await button.click();await expect(button).toHaveAttribute('aria-expanded','true');
+    const button = sample(id).getByRole('button', { name: label, exact: true });
+    const subItems = sample(id).locator('.eli-navigation-drawer-item__sub-items').first();
+    await activate(button);
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    assert.equal(await subItems.evaluate(list => list.inert), false);
+    await activate(button);
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    assert.equal(await subItems.evaluate(list => list.inert), true);
   }
-  const tab=sample('tab').getByRole('tab');await tab.click();await expect(tab).toHaveAttribute('aria-selected','true');
-  const segment=sample('segment-control').getByRole('radio',{name:'둘'});await segment.click();await expect(segment).toHaveAttribute('aria-checked','true');
-  const slider=sample('slider').getByRole('slider');const before=await slider.inputValue();await slider.focus();await page.keyboard.press('ArrowRight');assert.notEqual(await slider.inputValue(),before);
-  await sample('snackbar').getByRole('button',{name:'실행'}).click();await expect(action).toHaveText('snackbar');
-  const fab=sample('fab-menu').getByRole('button',{name:'Gallery actions',exact:true});await fab.click();await expect(fab).toHaveAttribute('aria-expanded','true');
-  await sample('fab-menu').getByRole('button',{name:'첫 액션',exact:true}).click();await expect(action).toHaveText('fab-menu');
-  const opener=sample('modal').getByRole('button',{name:'Gallery modal',exact:true});await opener.focus();await page.keyboard.press('Enter');await expect(page.getByRole('dialog')).toBeVisible();await page.keyboard.press('Escape');await expect(opener).toBeFocused();
+  const tab=sample('tab').getByRole('tab');await activate(tab);await expect(tab).toHaveAttribute('aria-selected','true');
+  const segment=sample('segment-control').getByRole('radio',{name:'둘'});await activate(segment);await expect(segment).toHaveAttribute('aria-checked','true');
+  const slider = sample('slider').getByRole('slider');
+  const before = await slider.inputValue();
+  if (touch) {
+    const bounds = await slider.boundingBox();
+    assert.ok(bounds);
+    await slider.tap({ position: { x: bounds.width * 0.75, y: bounds.height / 2 } });
+  } else {
+    await slider.press('ArrowRight');
+  }
+  await expect(slider).not.toHaveValue(before);
+  await activate(sample('snackbar').getByRole('button',{name:'실행'}));await expect(action).toHaveText('snackbar');
+  const fab=sample('fab-menu').getByRole('button',{name:'Gallery actions',exact:true});await activate(fab);await expect(fab).toHaveAttribute('aria-expanded','true');
+  await activate(sample('fab-menu').getByRole('button',{name:'첫 액션',exact:true}));await expect(action).toHaveText('fab-menu');
+  const opener = sample('modal').getByRole('button', { name: 'Gallery modal', exact: true });
+  const dialog = page.getByRole('dialog');
+  if (touch) {
+    await opener.tap();
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole('button', { name: '취소' }).tap();
+  } else {
+    await opener.press('Enter');
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(opener).toBeFocused();
+  }
+  await expect(dialog).toHaveCount(0);
+  return ['click','input','chip-selection-removal',touch ? 'touch-slider' : 'keyboard-slider','navigation','drawer','fab-menu',touch ? 'modal-touch-dismiss' : 'modal-focus'];
+}
+
+export async function checkGalleryUtilities(page) {
+  const opener = page.getByRole('button', { name: 'Gallery modal', exact: true });
   await page.getByRole('button',{name:'Apply utilities',exact:true}).click();
   await opener.click();await expect(page.getByRole('dialog')).toBeVisible();
   const forwarded=await page.locator('[data-component]').evaluateAll(cases=>cases.map(sample=>({id:sample.dataset.component,values:[...sample.querySelectorAll('[class]')].filter(element=>element.classList.contains('m-[7px]')).map(element=>getComputedStyle(element).marginTop)})));
   for(const item of forwarded)assert.ok(item.values.length>0&&item.values.every(value=>value==='7px'),`${item.id} className utility 전달`);
   await page.keyboard.press('Escape');
-  return ['click','input','chip-selection-removal','keyboard-slider','navigation','drawer','fab-menu','modal-focus','all-className-overrides'];
 }

@@ -10,6 +10,7 @@ on:
       - 'scripts/build-tailwind.mjs'
       - 'scripts/build-registry.mjs'
       - 'tests/tailwind/**'
+      - 'tests/browser/component-gallery.mjs'
       - 'package.json'
       - 'pnpm-lock.yaml'
   workflow_dispatch:
