@@ -1,6 +1,6 @@
 # 원격 MCP 규격
 
-`apps/docs`의 `/mcp`에서 제공하는 원격 MCP 서버 `eli-docs`의 규격이에요. 도구 일곱 개와 조회 계층은 구현되어 있고 `https://eli-design.dev/mcp`에 배포되어 있어요. GET API는 아직 없고 공통 가이드는 install·font부터 원본을 추가했어요. 새 데이터의 공개 반영은 배포 후 별도로 확인해요. 응답은 소스 설치 방식을 기준으로 해요.
+`apps/docs`의 `/mcp`에서 제공하는 원격 MCP 서버 `eli-docs`의 규격이에요. 도구 일곱 개와 조회 계층은 구현되어 있고 `https://eli-design.dev/mcp`에 배포되어 있어요. GET API는 아직 없어요. 응답은 소스 설치 방식을 기준으로 해요. 로컬 원본과 공개 가이드의 제공 범위는 아래 구현 상태에서 확인해요.
 
 컴포넌트의 사용 기준(섹션)은 검토한 [컴포넌트 가이드 JSON](../apps/docs/content/components)에서, props·토큰·설치 정보는 [레지스트리](registry.md)의 목록·항목 JSON에서 만들어요. 가이드는 사람이 검토하는 자료이고 props·토큰은 코드에서 추출해요. 같은 내용을 두 곳에 복제하지 않아요.
 
@@ -20,7 +20,7 @@
 
 ### 소스 설치를 기준으로 답해요
 
-- 응답은 npm에서 삭제된 `@eli-design/ui`의 그룹 import 경로를 주지 않아요. 레지스트리 항목 `id`와 `entry`(설치 위치 기준 진입 파일·export 이름)를 줘요.
+- 응답은 레지스트리 항목 `id`와 `entry`(설치 위치 기준 진입 파일·export 이름)를 줘요.
 - 서버는 소비 프로젝트의 파일 위치를 몰라요. 실제 import 경로는 하네스가 소비 프로젝트의 설치 기록에 `entry.path`를 연결해 만들어요.
 - 사용 목적·선택 기준은 컴포넌트 가이드 JSON이 원본이에요. 레지스트리에 수동으로 복제하지 않아요.
 - 서버 버전·`ui.latest`·`ui.docs`·`harness.minimum`의 역할은 [버전 기준](versioning.md#설치-도구와-콘텐츠-버전을-구분해요)에 맞춰 구분해요. 설치 도구의 npm `latest`를 UI 콘텐츠나 하네스 버전으로 대신하지 않아요.
@@ -269,7 +269,7 @@
 | `ui.docs` | 이 서버의 문서가 설명하는 UI 콘텐츠 버전 | 같은 값이에요. 버전별 문서를 제공하기 전까지 둘은 같아요 |
 | `harness.minimum` | 이 서버와 함께 쓸 수 있는 가장 낮은 하네스 버전 | `content/source/versions.json`에 직접 적어요 |
 
-- 두 `ui` 필드는 소스 설치의 UI 콘텐츠 버전이에요. npm에서 삭제된 `@eli-design/ui`의 npm 버전이나 설치 도구(`eli-design`)의 버전이 아니에요.
+- 두 `ui` 필드는 소스 설치의 UI 콘텐츠 버전이에요. 설치 도구나 하네스의 버전이 아니에요.
 - 서버는 버전만 알려줘요. 내려받을 주소나 설치 명령을 응답에 담지 않아요. 하네스 설치는 사전에 신뢰한 CLI와 공식 배포 원본·고정 버전을 사용해요. MCP가 알려준 임의 주소나 스크립트를 실행하지 않아요. 기존 npm 방식은 설치된 패키지 안의 파일을 복사해요.
 - 도구 이름, 입력, 응답 형식, 섹션 키, 가이드 주제를 호환되지 않게 바꾸면 `harness.minimum`을 그 변경을 지원하는 독립 하네스 버전으로 올려요. UI 패키지나 CLI 버전으로 대신하지 않아요.
 - 아직 공개하지 않은 UI 콘텐츠 버전을 `ui.latest`로 내보내지 않아요. 콘텐츠를 릴리스한 뒤에 그 커밋으로 문서 앱을 배포해요.
@@ -312,14 +312,14 @@
 
 ### 가이드
 
-`content/source/guides/{topic}.md`에 frontmatter `title`, `description`과 마크다운 본문으로 써요. 주제는 아래 다섯 개만 허용해요. 하네스의 스킬이 이 내용을 읽고 동작하므로, 각 가이드는 "담아야 하는 것"을 모두 담아야 해요.
+`content/source/guides/{topic}.md`에 frontmatter `title`, `description`과 마크다운 본문으로 써요. 아래 목록의 주제만 허용해요. 하네스의 스킬이 이 내용을 읽고 동작하므로, 각 가이드는 "담아야 하는 것"을 모두 담아야 해요.
 
 | 주제 | 읽는 명령 | 담아야 하는 것 |
 | --- | --- | --- |
-| `install` | 기본 동작, `/eli-design-system`, `/eli-doctor` | 기본 소스 설치와 기존 전체 패키지 설치의 구분, 지원 환경·의존성, 실제 설치 상태·import·CSS 연결 확인. 공개 명령과 설치 데이터는 패키지 매니저·레지스트리 지침을 참조하고 검증된 내용만 제공해요 |
+| `install` | 기본 동작, `/eli-design-system`, `/eli-doctor` | 소스 설치 절차, 지원 환경·의존성, 실제 설치 상태·import·CSS 연결 확인. 공개 명령과 설치 데이터는 패키지 매니저·레지스트리 지침을 참조하고 검증된 내용만 제공해요 |
 | `font` | `/eli-design-system`, `/eli-doctor` | 설치 콘텐츠의 폰트 포함 여부·기존 Pretendard 보존·실제 로딩 확인. 공개 v1의 수동 연결과 미게시 v2 동봉 폰트를 구분하고 `next/font`의 기존 CSS 변수 연결·중복 요청 방지를 안내해요. 전달 방식은 [폰트 기준](architecture.md#폰트-로딩을-분리해요)을 따라요 |
 | `design-system-page` | `/eli-design-system`, `/eli-setup` | 페이지의 구역과 순서, 구역마다 보여줄 것, 토큰과 컴포넌트를 보여주는 방식 |
-| `verify` | `/eli-verify` | 점검 규칙과 예외, 네이티브 요소와 ELI 컴포넌트의 대응 표, 하네스의 기본 기준보다 엄격하게 볼 값 |
+| `verify` | `/eli-verify` | 점검 규칙과 예외, 네이티브 요소를 교체할 때의 확인 기준, 합의된 추가 점검 기준 |
 | `icon` | `/eli-icon` | 커스텀 아이콘의 캔버스, 선 굵기, 모서리, 색 규칙. `ICON.md` 초안의 기본값보다 먼저 적용돼요 |
 
 - `icon` 가이드는 디자이너에게 규칙을 전달받은 뒤에 써요. 그 전에는 주제를 만들지 않아요. 없는 주제를 요청하면 `not_found`가 돌아가고, 하네스는 초안의 기본값을 써요.
@@ -351,7 +351,7 @@
 | 세션 시작 훅, `eli` 스킬 | 서버 이름 `eli-docs`, 도구 이름 일곱 개, 섹션 키 `when-to-use`·`examples` |
 | 조회 스크립트 `hooks/eli-docs.mjs` | 세션과 인증 없이 `tools/call` 요청 하나에 답하는 것, 응답이 텍스트 콘텐츠 하나인 것 |
 | `/eli-design-system`, `/eli-setup` | `get_tokens`의 분류 네 개, `get_component`의 `examples`·`variants`, 가이드 `install`·`font`·`design-system-page` |
-| `/eli-verify` | `list_components`, `get_tokens`, 섹션 `do-dont`, 가이드 `verify` |
+| `/eli-verify` | 가이드 `verify`, 점검 대상에 맞는 `search`·`list_components`·`get_tokens`, 컴포넌트의 사용·접근성 섹션과 필요한 props |
 | `/eli-doctor` | `list_components`가 응답하는지(연결 확인), 가이드 `install`·`font`, `get_versions` |
 | `/eli-update`, `/eli-setup` | `get_versions`의 `ui.latest`·`ui.docs`·`harness.minimum`, 가이드 `install`. 하네스의 최신 버전은 이 서버가 아니라 설치 도구의 `harness --update --dry-run`으로 확인해요 |
 | `/eli-icon` | `search`, 가이드 `icon` |
@@ -383,11 +383,11 @@ sequenceDiagram
 
 | 단계 | 맡는 곳 | 하는 일 |
 | --- | --- | --- |
-| 기록 | 소비 프로젝트의 `DESIGN.md` | `## 버전`에 쓰는 `@eli-design/ui` 버전, 복사한 스킬의 버전, 마지막으로 확인한 날짜를 적어요 |
-| 알림 | 세션 시작 훅 | 날짜를 읽어 14일이 지났거나 기록이 없으면 알려요. 설치된 패키지와 복사한 스킬의 버전이 다른 것도 알려요. 네트워크를 쓰지 않아요 |
+| 기록 | 소비 프로젝트의 `DESIGN.md` | UI 콘텐츠·하네스·설치 도구의 실제 버전과 마지막 확인 날짜를 구분해 적어요 |
+| 알림 | 세션 시작 훅 | 날짜를 읽어 14일이 지났거나 기록이 없으면 알려요. 설치 기록과 복사한 스킬의 버전이 다르면 알려요. 네트워크를 쓰지 않아요 |
 | 확인 | `/eli-update` | `get_versions`를 불러 설치된 버전과 비교해요 |
 | 답 | 원격 MCP | 최신 버전과 최소 하네스 버전을 돌려줘요 |
-| 올리기 | `/eli-update` | 사용자에게 확인받은 뒤 패키지 매니저로 `@eli-design/ui`를 올리고, 패키지 안의 스킬과 훅을 프로젝트로 다시 복사해요 |
+| 올리기 | `/eli-update` | 하네스는 변경 계획 확인 후 CLI의 harness --update로 갱신해요. UI 소스 자동 이전은 미지원이며 대상별 상태를 구분해 알려요 |
 
 서버는 알림을 보내지 않아요. 푸시, 웹훅, 구독 같은 기능을 만들지 않아요. 알림은 로컬의 훅이 날짜를 보고 시작하고, 서버는 물어봤을 때 답하기만 해요.
 
@@ -397,9 +397,9 @@ sequenceDiagram
 
 | 조건 | 하네스가 사용자에게 알리는 것 |
 | --- | --- |
-| 설치된 `@eli-design/ui`가 `ui.latest`와 같아요 | 최신이에요. 날짜만 갱신해요 |
-| 설치된 `@eli-design/ui`가 `ui.latest`보다 낮아요 | 새 버전이 있어요. 올릴지 물어요 |
-| 설치된 `@eli-design/ui`가 `ui.docs`와 달라요 | 문서의 props가 설치된 버전과 다를 수 있어요 |
+| 설치된 UI 콘텐츠가 `ui.latest`와 같아요 | UI 콘텐츠는 최신이에요. 하네스·설치 도구는 별도로 확인해요 |
+| 설치된 UI 콘텐츠가 `ui.latest`보다 낮아요 | 새 콘텐츠가 있어요. 자동 이전은 미지원이므로 수정 파일과 변경 범위를 먼저 확인해요 |
+| 설치된 UI 콘텐츠가 `ui.docs`와 달라요 | 문서의 props가 설치된 버전과 다를 수 있어요 |
 | 복사한 스킬이 `harness.minimum`보다 낮아요 | 반드시 올려야 해요. 다른 작업보다 먼저 올리자고 해요 |
 | 서버에 연결할 수 없거나 오류가 돌아와요 | 확인하지 못했어요. 날짜를 갱신하지 않아요 |
 
@@ -439,7 +439,7 @@ sequenceDiagram
 | 컴포넌트 가이드 | `content/components/` | 사용자 승인본을 관리해요. 현재 소스에서는 Chip의 세 역할을 하나로 통합했어요. 실제 원격 반영은 별도로 확인해요 |
 | 조회 함수 | `content/query.ts` | 구현했어요 |
 | MCP 도구 | `backend/mcp/server.ts` | 일곱 개를 등록했어요 |
-| 가이드 원본 | `content/source/guides/` | install·font 원본을 제공해요. 다른 주제는 아직 없으며 해당 조회는 `not_found`예요. 원본 추가와 공개 배포 반영은 구분해요 |
+| 가이드 원본 | `content/source/guides/` | 로컬 가이드 목록은 `content/source/guides/`의 원본에서 만들어요. `verify`에는 화면 점검과 접근성 안내를 담았어요. 2026-12-04에 확인한 공개 MCP는 `install`과 `font`를 제공해요. `tailwind`와 `verify` 조회는 `not_found`를 반환했어요 |
 | GET API | `app/api/v1/` | 아직 없어요. 사람용 페이지가 필요로 할 때 같은 조회 함수로 만들어요 |
 | 배포와 도메인 | Cloudflare Workers, `eli-design.dev` | 배포했어요. 2026-11-24에 공개 주소에서 도구 일곱 개의 응답을 확인했어요 |
 
@@ -450,7 +450,7 @@ sequenceDiagram
 - 공개 MCP와 실제 Codex의 문서 조회·소비 앱 생성·실행은 [검증 보고서](../handbook/audits/2026-11-24-harness-verification.md)의 범위에서 확인했어요. Claude 세션·자동 스킬 선택·훅 신뢰 등 남은 항목을 구분해요.
 - 하네스의 `/eli-doctor`가 원격 연결 항목을 통과로 보고하는지는 배포한 뒤에 확인해요.
 - 서버는 `main` 푸시마다 배포되고 `main`의 소스를 설명해요. `ui.latest`·`ui.docs`는 `packages/ui/package.json`의 버전이에요. 2026-11-24에 UI 콘텐츠 0.3.0을 공개해 서버와 공개 콘텐츠를 맞췄어요. 그 뒤 `main`에 UI 변경이 병합되면 다음 콘텐츠 릴리스 전까지 다시 어긋나요. 릴리스 태그에서만 배포할지는 아직 정하지 않았어요.
-- 가이드 install·font의 조회·검색은 원본 추가와 함께 검사해요. verify·design-system-page·icon은 아직 원본이 없으며 하네스의 기존 대체 절차와 미확인 범위 보고를 유지해요.
+- 가이드의 조회·검색은 원본과 함께 검사해요. 가이드를 추가한 뒤에는 [문서 앱 배포 검증](testing.md#문서-앱-배포를-확인해요)에서 실제 원격 제공을 확인해요. `design-system-page`·`icon`은 원본 준비 전이며 [하네스의 대체 절차](harness.md#로컬과-원격으로-나눠요)를 유지해요.
 
 ## 정하지 않은 것
 
