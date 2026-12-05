@@ -2,17 +2,17 @@
 
 ## 개발 환경과 소비 환경을 구분해요
 
-ELI 저장소의 개발·lockfile·스크립트 실행은 루트 `packageManager`에 고정한 pnpm만 사용해요. 소비자는 npm·pnpm·Yarn·Bun 프로젝트에서 `eli-design`을 실행할 수 있어야 해요. 기존 전체 패키지는 해당 프로젝트의 의존성 추가 명령으로 설치해요.
+ELI 저장소의 개발·lockfile·스크립트 실행은 루트 `packageManager`에 고정한 pnpm만 사용해요. 소비자는 npm·pnpm·Yarn·Bun 프로젝트에서 `eli-design`을 실행할 수 있어야 해요.
 
 소비 호환성을 위해 저장소에 `package-lock.json`, `yarn.lock`, `bun.lock`을 추가하지 않아요. 각 패키지 매니저 검증은 저장소 밖의 격리된 임시 소비 프로젝트에서 수행해요.
 
-## 삭제된 전체 패키지를 신규 설치로 안내하지 않아요
+## 내부 패키지 검사와 사용자 설치를 구분해요
 
-`@eli-design/ui`는 npm에서 삭제됐어요. 사용자 설치 안내는 `eli-design` 실행과 로컬 소스 import로 통일해요. 기존 앱의 의존성·lockfile은 이전 검토 없이 지우지 않아요. 아래의 전체 UI tarball 검사는 현재 내부 구조가 남아 있는 동안의 호환성 확인이며 신규 설치 권장이나 재게시 계획이 아니에요.
+사용자 설치 안내는 `eli-design` 실행과 로컬 소스 import로 통일해요. 아래의 UI tarball 검사는 내부 빌드의 호환성 확인이며 사용자에게 UI npm 패키지를 설치하라는 안내가 아니에요.
 
 ## 소스 추가를 기본 소비 방식으로 사용해요
 
-설치 진입점의 npm 이름은 `eli-design`이에요. `packages/cli`의 실행 파일과 레지스트리 연결은 구현되어 있어요. npm CLI와 UI·하네스 콘텐츠가 공개되어 아래 명령으로 실행해요. 사용자 안내는 [CLI 사용법](../packages/cli/README.md), 실제 버전·게시 상태와 검증 범위는 [릴리스 기록](../handbook/releases/0.2.0.md)을 따라요.
+설치 진입점의 npm 이름은 `eli-design`이에요. `packages/cli`의 실행 파일과 레지스트리 연결은 구현되어 있어요. npm CLI와 UI·하네스 콘텐츠가 공개되어 아래 명령으로 실행해요. 사용자 안내는 [CLI 사용법](../packages/cli/README.md), 실제 버전·게시 상태와 검증 범위는 [릴리스 기록](../CHANGELOG.md)을 따라요.
 
 ```text
 npx eli-design@latest init
@@ -28,7 +28,7 @@ npx eli-design@latest harness --agent claude
 
 실행 도구를 내려받는 범위와 UI 소스·추가 의존성을 받는 범위를 구분해요. 소스 추가의 구조 기준은 [프로젝트 구조](architecture.md#소스-설치를-기본으로-사용해요), 설치 기록과 비대화형 호출 계약은 [레지스트리 지침](registry.md#하네스가-설치-도구를-호출해요)을 따라요. 기능이 구현되기 전에는 전체 소스 추가나 하네스 호출까지 검증됐다고 안내하지 않아요.
 
-CLI는 실행 도구를 받은 방식보다 소비 프로젝트의 `packageManager`와 lockfile을 기준으로 판단해요. 현재 CLI는 이미 설치한 React의 버전을 확인하고, 누락·호환 오류를 안내하며 package.json이나 lockfile을 수정하지 않아요. 의존성 자동 설치를 추가할 때도 같은 패키지 매니저를 사용하고 기존 React를 임의로 교체하지 않아요. 신규 프로젝트에 `@eli-design/ui` 설치를 제안하지 않아요. 선택 설치 방식에서는 공통 `tokens/`와 요청한 컴포넌트 폴더, 그 컴포넌트가 실제로 참조하는 파일만 추가하고 `@eli-design/ui` 전체 패키지는 설치하지 않아요. 다른 패키지 매니저의 lockfile을 만들거나 전역 설치를 요구하지 않아요. 두 소비 방식의 구조 기준은 [프로젝트 구조](architecture.md#소스-설치를-기본으로-사용해요)에서 관리해요.
+CLI는 실행 도구를 받은 방식보다 소비 프로젝트의 `packageManager`와 lockfile을 기준으로 판단해요. 현재 CLI는 이미 설치한 React의 버전을 확인하고, 누락·호환 오류를 안내하며 package.json이나 lockfile을 수정하지 않아요. 의존성 자동 설치를 추가할 때도 같은 패키지 매니저를 사용하고 기존 React를 임의로 교체하지 않아요. 소스 추가는 공통 `tokens/`와 요청한 컴포넌트, 실제 참조 파일만 포함해요. 다른 패키지 매니저의 lockfile을 만들거나 전역 설치를 요구하지 않아요. 구조 기준은 [프로젝트 구조](architecture.md#소스-설치를-기본으로-사용해요)에서 관리해요.
 
 ## 초기 지원 행렬을 고정해요
 
@@ -59,7 +59,7 @@ CLI는 실행 도구를 받은 방식보다 소비 프로젝트의 `packageManag
 
 `--force`, `--legacy-peer-deps`, peer dependency 검사 해제 옵션은 사용하지 않아요. 한 행렬이라도 실패하면 초기 배포 준비가 끝난 것으로 보지 않아요.
 
-패키지 원본의 파일 목록·JSDoc·CSS 레이어 검사는 tarball을 직접 풀어 한 번 확인해요. 소비 환경 검사에서는 `node_modules/@eli-design/ui` 같은 설치 경로를 직접 읽지 않고 각 패키지 매니저의 해석 방식으로 import·타입 검사·빌드를 실행해요.
+패키지 원본의 파일 목록·JSDoc·CSS 레이어 검사는 tarball을 직접 풀어 한 번 확인해요. 소비 환경 검사에서는 node_modules의 물리 경로를 가정하지 않고 각 패키지 매니저의 해석 방식으로 import·타입 검사·빌드를 실행해요.
 
 ## CLI 실행 행렬도 구분해요
 
