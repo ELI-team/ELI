@@ -49,9 +49,13 @@ let serverOutput = '';
 server.stdout.on('data', chunk => { serverOutput += chunk; });
 server.stderr.on('data', chunk => { serverOutput += chunk; });
 
-const browser = await target.browserType.launch(target.launchOptions);
-
+let browser;
 try {
+  try {
+    browser = await target.browserType.launch(target.launchOptions);
+  } catch (error) {
+    throw new Error(`${targetName} 브라우저 실행 단계에서 실패했어요.`, { cause: error });
+  }
   const url = `http://127.0.0.1:${port}`;
   for (let attempt = 0; attempt < 50; attempt += 1) {
     if (server.exitCode !== null) throw new Error(`Vite 미리보기 서버가 종료됐어요.\n${serverOutput}`);
@@ -163,10 +167,12 @@ try {
   else await drawerHome.tap();
   assert.equal(await drawerHome.getAttribute('aria-expanded'), 'false');
   assert.equal(await drawerSubItems.getAttribute('aria-hidden'), 'true');
+  assert.equal(await drawerSubItems.evaluate(list => list.inert), true, '닫기 모션 중에도 하위 메뉴는 즉시 포커스에서 제외돼요.');
   if (target.desktop) await drawerHome.click();
   else await drawerHome.tap();
   assert.equal(await drawerHome.getAttribute('aria-expanded'), 'true');
   assert.equal(await drawerSubItems.getAttribute('aria-hidden'), 'false');
+  assert.equal(await drawerSubItems.evaluate(list => list.inert), false);
   if (target.desktop) await drawerSettings.click();
   else await drawerSettings.tap();
   assert.equal(await drawerSettings.getAttribute('aria-current'), 'page');
@@ -219,14 +225,37 @@ try {
       .exclude('.browser-drawer-settings')
       .withRules(['color-contrast'])
       .analyze();
-    assert.equal(contrast.violations.length, 1);
-    assert.equal(contrast.violations[0]?.id, 'color-contrast');
-    const contrastTargets = contrast.violations[0]?.nodes.map(node => node.target.join(' ')) ?? [];
-    assert.equal(
-      contrast.violations[0]?.nodes.length,
-      14,
-      `디자이너와 합의할 기존 색상 대비 기준선보다 위반이 늘거나 줄면 기준을 다시 검토해야 해요.\n${contrastTargets.join('\n')}`,
-    );
+    const selectors = contrast.violations.flatMap(violation => violation.nodes.map(({ target }) => {
+      assert.equal(target.length, 1);
+      assert.equal(typeof target[0], 'string');
+      return target[0];
+    }));
+    // axe의 가변 선택자는 현재 DOM 조회에만 쓰고, 비교할 때는 예시 이름·요소·문구로 구분해요.
+    const targets = await page.evaluate(selectors => selectors.map(selector => {
+      const element = document.querySelector(selector);
+      if (!element) throw new Error(`대비 검사 요소를 찾을 수 없어요: ${selector}`);
+      const part = node => [...(node?.classList ?? [])].find(name => name.startsWith('eli-') && !name.startsWith('eli-typo-'));
+      const componentPart = part(element) ?? `${part(element.parentElement)} > ${element.localName}`;
+      const example = element.closest('[aria-label]')?.getAttribute('aria-label') ?? '';
+      return JSON.stringify([componentPart, example, element.textContent.trim()]);
+    }), selectors);
+    const baseline = [
+      ['eli-button__text', '', '버튼'],
+      ['eli-chip__label', '', '선택 칩'],
+      ['eli-chip__label', '', '블랙'],
+      ['eli-chip__count', '', '외 1'],
+      ['eli-fab__label', '소비자 FAB', '소비자 FAB'],
+      ['eli-menu-item__shortcut', '', '⇧⌘P'],
+      ['eli-navigation-bar-item__label', '주요 탐색', '탐색 검색'],
+      ['eli-navigation-bar-item__label', '주요 탐색', '탐색 내 정보'],
+      ['eli-navigation-drawer-category__label', '서비스 탐색', 'Drawer 카테고리'],
+      ['eli-navigation-drawer-item__label', '서비스 탐색', 'Drawer 홈'],
+      ['eli-segment-control__label', '보기 방식', '목록'],
+      ['eli-slider__value-indicator > span', '', '60'],
+      ['eli-slider__value-indicator > span', '소비자 범위', '27'],
+      ['eli-slider__value-indicator > span', '소비자 범위', '60'],
+    ].map(target => JSON.stringify(target));
+    assert.deepEqual(targets.sort(), baseline.sort(), '색상 대비 위반 대상의 변경을 확인하고 감사 기록과 기준선을 함께 갱신해요.');
   }
 
   const accessibility = await new AxeBuilder({ page })
@@ -244,14 +273,14 @@ try {
   assert.deepEqual(browserErrors, [], '브라우저 콘솔과 페이지 실행 오류가 없어야 해요.');
   await checkModal(page, url);
   await checkTextField(page, url);
-  await checkApiContracts(page, url);
+  await checkApiContracts(page, url, target);
   assert.deepEqual(browserErrors, [], 'Modal에서도 브라우저 실행 오류가 없어야 해요.');
   await context.close();
 } finally {
-  await browser.close();
+  await browser?.close();
   server.kill('SIGTERM');
   await new Promise(resolve => {
-    if (server.exitCode !== null) resolve();
+    if (server.exitCode !== null || server.signalCode !== null) resolve();
     else server.once('exit', resolve);
   });
 }

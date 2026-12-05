@@ -245,6 +245,7 @@ Storybook은 `http://localhost:6006`에서 열려요. Node.js와 pnpm 버전은 
 | `pnpm test:packaging` | tarball의 공개 경로·SSR·CSS 연결을 확인해요 |
 | `pnpm test:browser` | Chromium에서 상호작용·접근성·계산 스타일을 확인해요 |
 | `pnpm test:browsers` | 브라우저 엔진과 모바일 기기 조건을 함께 확인해요 |
+| `pnpm test:ui:consumer` | CLI로 받은 전체 UI와 폼·키보드·터치 흐름을 확인해요 |
 | `pnpm test:next` | Next.js App Router 소비 환경을 확인해요 |
 | `pnpm test:package-managers` | 지원 패키지 매니저의 설치와 소비 빌드를 확인해요 |
 | `pnpm size` | 패키지 압축 크기·압축 해제 크기·파일 수를 기록해요 |
@@ -264,7 +265,7 @@ Storybook은 `http://localhost:6006`에서 열려요. Node.js와 pnpm 버전은 
 | `pnpm test:registry` | JSON 규격·의존 파일·선택 설치 소스의 소비 빌드를 검증해요 |
 | `pnpm check` | 일상 핵심 검증을 순서대로 실행해요 |
 
-전체 검사 범위와 실행 기준은 [검증 지침](Agent/testing.md)에서 확인해요.
+전체 검사 범위와 실행 기준은 [검증 지침](Agent/testing.md)에서 확인해요. `pnpm test:ui:consumer --preview`로 전체 UI와 프로필 폼을 직접 조작할 수 있어요. 실기기 확인 순서는 [실사용 검수](handbook/component-consumer-checklist.md)를 따라요.
 
 ### 프로젝트 구조
 

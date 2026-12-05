@@ -33,6 +33,7 @@
     "test:performance": "pnpm build && node tests/performance/check.mjs",
     "test:browser": "pnpm test:packaging && node tests/browser/check.mjs",
     "test:browsers": "pnpm test:packaging && node tests/browser/matrix.mjs",
+    "test:ui:consumer": "pnpm build:registry && pnpm build:cli && node tests/browser/source-consumer.mjs",
     "test:browser:target": "node tests/browser/check.mjs",
     "build:content": "pnpm --filter @eli/docs build:content",
     "test:docs": "pnpm build:content && node --test tests/docs/*.test.mjs",

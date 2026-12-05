@@ -23,6 +23,7 @@ import { useSelect } from './useSelect.js';
  * - `value`: 외부에서 제어하는 선택 값
  * - `defaultValue`: 처음 선택할 값
  * - `onValueChange`: 선택한 `value`를 받는 함수
+ * - Enter·Space로 열면 현재 선택이나 첫 활성 옵션에 포커스해요. Tab·Shift+Tab은 선택을 유지한 채 목록을 닫아요.
  *
  * ### 스타일 변경
  * - `className`: 바깥 div의 너비·배치 등을 바꿔요. 내부 선택 버튼·목록의 배경·테두리·글자 크기를 직접 바꾸지는 않아요.
@@ -84,6 +85,7 @@ export function Select(props: SelectProps) {
           data-has-value={selectedOption !== undefined}
           onClick={handleTriggerClick}
           ref={triggerRef}
+          tabIndex={isOpen ? -1 : undefined}
           type="button"
         >
           <span
@@ -113,6 +115,7 @@ export function Select(props: SelectProps) {
                 key={option.value}
                 onClick={() => handleOptionClick(option.value)}
                 role="option"
+                tabIndex={-1}
               >
                 {option.label}
               </MenuItem>

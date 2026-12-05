@@ -56,6 +56,8 @@ node tests/cli/package-managers.mjs --prepare
 node tests/cli/package-managers.mjs --all
 ```
 
+고정 tarball에서 설치한 `ELI_CLI_BINARY`에 이어 `ELI_REGISTRY_DIR`에 후보의 `registry/` 스냅샷 절대 경로를 지정하고 `node tests/browser/source-consumer.mjs`를 실행해요. 전체 UI를 CLI로 추가한 Vite 앱의 폼·키보드·터치·접근성 결과를 릴리스 기록에 연결해요. 공개 콘텐츠로 재검사할 때는 `ELI_REGISTRY_URL`에 실제 게시한 목록 주소도 지정해 고정 스냅샷과 대조해요. 실제 Safari·모바일 기기는 [실사용 검수](component-consumer-checklist.md)대로 확인하고 자동 검사 결과와 구분해 기록해요.
+
 고정 도구 준비·개별 행 재실행은 [CLI 실행 행렬](../Agent/package-managers.md#cli-실행-행렬도-구분해요)을 따라요. `pnpm test:cli:package-managers`와 `--prepare`는 후보를 새로 만들기 때문에 고정 뒤에 다시 실행하지 않아요. `pnpm size:cli`도 자체 후보의 참고 측정이며 실제 npm/CDN 전송량이나 최종 파일 검증을 대신하지 않아요. 소스나 후보 파일이 달라졌다면 새 후보로 검증해요.
 
 ### 3. 콘텐츠를 먼저 공개하고 로컬 CLI로 받아봐요
