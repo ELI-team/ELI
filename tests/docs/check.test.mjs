@@ -127,6 +127,10 @@ test('등록된 공통 가이드를 상세 조회하고 검색할 수 있어요'
   assert.equal(getGuide({ topic: 'icon' }).error.code, 'not_found');
 });
 
+test('verify 가이드는 목록에 등록돼요', () => {
+  assert.ok(getGuide().guides.some(guide => guide.topic === 'verify'));
+});
+
 test('생성 스크립트는 가이드 JSON·타입·CSS·가이드를 규격대로 나눠요', () => {
   const guide = {
     schemaVersion: 1, id: 'button', name: 'Button', status: 'draft', source: { markdown: null, sha256: null }, summary: '요약이에요.',

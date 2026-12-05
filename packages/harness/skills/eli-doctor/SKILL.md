@@ -1,14 +1,14 @@
 ---
 name: eli-doctor
 description: >
-  ELI의 UI 소스·하네스 또는 기존 npm 패키지 설치와 설정을 점검하고 다음에 쓸 명령을 안내해요. 코드를
+  ELI의 UI 소스·하네스 설치와 설정을 점검하고 다음에 쓸 명령을 안내해요. 코드를
   바꾸지 않아요. "ELI 잘 설치됐는지 봐줘", "셋업 진단해줘", "ELI가 안 돼요",
   "뭐부터 해야 해?", /eli-doctor 요청에 사용해요.
 ---
 
 # 설정 점검하기
 
-먼저 `../eli/references/installation.md`를 읽어요. 소스 방식이면 `.eli/config.json`·`.eli/lock.json`·`.eli/harness.json`과 `npx eli-design@latest status --json`을 대조해요. 실제 로컬 진입 파일·하네스 버전·modified/missing 상태·에이전트 훅 설정과 신뢰 여부를 확인해요. UI 버전과 하네스 버전은 달라도 정상이에요. 원격 미연결은 별도 결과로 적어요. 아래 표의 npm 패키지·node_modules 점검은 실제 패키지 방식인 경우에만 적용해요.
+먼저 `../eli/references/installation.md`를 읽어요. `.eli`의 설치 기록과 `npx eli-design@latest status --json`을 대조해요. UI 버전과 하네스 버전은 달라도 정상이에요. 원격 미연결은 별도 결과로 적어요.
 
 ELI를 쓸 준비가 되었는지 확인해요. 읽기만 하고 아무것도 고치지 않아요. 코드가 디자인 시스템을 따르는지는 `/eli-verify`가 봐요.
 
@@ -28,21 +28,21 @@ ELI를 쓸 준비가 되었는지 확인해요. 읽기만 하고 아무것도 �
 | 항목 | 확인하는 것 | 방법 |
 | --- | --- | --- |
 | 원격 연결 | `eli-docs` MCP가 등록되어 있고 문서를 읽을 수 있는지 | `list_components`를 호출해요. 도구가 세션에 없으면 `eli` 스킬의 조회 스크립트로 호출하고, 등록 여부(`.mcp.json` 등)와 스크립트 응답을 따로 적어요 |
-| 설치 | `@eli-design/ui`가 `package.json`에 있고 실제로 설치되어 있는지 | `package.json`과 `node_modules/@eli-design/ui/package.json` |
-| 스킬 버전 | 복사한 스킬의 `VERSION`이 설치된 패키지의 `harness/skills/eli/VERSION`과 같은지 | 패키지에 하네스 VERSION이 없는 이전 버전만 UI 패키지 버전과 비교해요. 원격 없이 확인해요 |
-| 버전 기록 | `DESIGN.md`의 `## 버전`이 실제로 설치된 버전과 같은지, 마지막으로 확인한 날짜가 14일 안인지 | `DESIGN.md`, `node_modules/@eli-design/ui/package.json` |
-| 최신 버전 | 설치된 버전이 최신인지, 복사한 스킬이 서버의 최소 버전 이상인지 | `get_versions` |
-| 버전 호환 | 설치된 React가 `@eli-design/ui`의 `peerDependencies`를 만족하는지 | 설치된 두 패키지의 `package.json` |
+| 설치 | UI 진입 파일이 실제로 있고 수정·누락 상태가 기록과 일치하는지 | `.eli/config.json`·`.eli/lock.json`, status와 실제 파일. 하네스만 설치했다면 UI 항목은 해당 없음이에요 |
+| 스킬 버전 | 복사한 스킬의 `VERSION`이 설치 기록의 하네스 버전과 같은지 | `.eli/harness.json`과 설치된 eli 스킬의 VERSION. UI 콘텐츠 버전과 비교하지 않아요 |
+| 버전 기록 | `DESIGN.md`의 UI 콘텐츠·하네스·설치 도구 버전이 실제 기록과 같은지, 확인 날짜가 14일 안인지 | DESIGN.md와 설치 기록 |
+| 최신 버전 | UI 콘텐츠가 최신인지, 하네스가 최소 버전 이상인지 | get_versions와 각각의 설치 기록. 하네스 최신 여부는 eli-update에서 따로 확인해요 |
+| 버전 호환 | 앱에서 실제 해석되는 React가 설치 콘텐츠의 peerDependencies를 만족하는지 | 설치 데이터·프로젝트 package.json·패키지 매니저의 해석 결과 |
 | React 중복 | React가 두 벌 설치되어 있지 않은지 | 패키지 매니저의 의존성 조회 명령 |
 | 설치 방법 | 문서의 설치 단계를 모두 따랐는지, 문서에 없는 설정을 추가하지 않았는지 | `get_guide`의 `install` |
-| 글꼴 | Pretendard의 가변 다이나믹 서브셋을 전역 진입점에서 한 번 불러오는지, `body`의 글꼴이 `--eli-font-family-sans`인지, `next/font/local`로 불러오지 않는지, `--eli-font-family-sans`를 다시 정한 곳이 없는지, 다른 글꼴을 불러오는 곳이 없는지 | 진입점 파일, 스타일 파일. `get_guide`의 `font` |
+| 글꼴 | 설치 콘텐츠에 맞는 Pretendard 로딩과 기존 폰트 연결이 유지되고 중복 요청이 없는지 | 진입점·설치 소스·브라우저 로딩. get_guide의 font와 `../eli-design-system/fonts.md`에서 공개·후보 정책을 구분해요 |
 | 토큰 파일 | 프로젝트 토큰 파일이 있고 전역 진입점에서 불러오는지 | `DESIGN.md`의 `## 토큰`과 진입점 파일 |
 | DESIGN.md | 있는지, `## 글꼴`과 `## 단위` 표가 있는지, `## 토큰`의 경로가 실제 파일과 맞는지 | 프로젝트 루트 |
 | UX-WRITING.md | 화면 문구가 있는 프로젝트에 `UX-WRITING.md`가 있는지 | 프로젝트 루트 |
 | ICON.md | 커스텀 아이콘이 있는 프로젝트에 `ICON.md`가 있는지 | 프로젝트 루트 |
 
 - 원격 연결이 실패하면 원격 문서가 필요한 항목은 "확인 못함"으로 적고 나머지를 계속 점검해요.
-- 모노레포면 `@eli-design/ui`를 쓰는 워크스페이스마다 따로 점검해요.
+- 모노레포면 ELI 소스를 쓰는 앱의 설치 루트마다 따로 점검해요.
 - 설치나 수정 명령을 실행하지 않아요.
 
 ## 2. 보고해요
