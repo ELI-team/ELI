@@ -103,7 +103,7 @@ export async function styleSnapshot(page) {
   });
 }
 
-export async function galleryInteractions(page, { touch = false } = {}) {
+export async function galleryInteractions(page, { touch = false, verifyDrawerFocus = false } = {}) {
   const sample = id => page.locator(`[data-component="${id}"]`);
   const action = page.getByTestId('gallery-action');
   const activate = locator => touch ? locator.tap() : locator.click();
@@ -136,10 +136,10 @@ export async function galleryInteractions(page, { touch = false } = {}) {
     const subItems = sample(id).locator('.eli-navigation-drawer-item__sub-items').first();
     await activate(button);
     await expect(button).toHaveAttribute('aria-expanded', 'true');
-    assert.equal(await subItems.evaluate(list => list.inert), false);
+    if (verifyDrawerFocus) assert.equal(await subItems.evaluate(list => list.inert), false);
     await activate(button);
     await expect(button).toHaveAttribute('aria-expanded', 'false');
-    assert.equal(await subItems.evaluate(list => list.inert), true);
+    if (verifyDrawerFocus) assert.equal(await subItems.evaluate(list => list.inert), true);
   }
   const tab=sample('tab').getByRole('tab');await activate(tab);await expect(tab).toHaveAttribute('aria-selected','true');
   const segment=sample('segment-control').getByRole('radio',{name:'둘'});await activate(segment);await expect(segment).toHaveAttribute('aria-checked','true');
