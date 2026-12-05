@@ -20,6 +20,20 @@ const url = `http://127.0.0.1:${port}`;
 const targets = process.env.DOCS_BROWSERS?.split(',') ?? ['chromium', 'webkit'];
 const results = [];
 
+/** 목차가 가리키는 제목이 본문에 정확히 한 번씩 있는지 확인해요. */
+async function checkToc(page, id) {
+  const { headings } = getDocPage(id);
+  const expected = headings.flatMap(heading => [heading, ...(heading.children ?? [])]);
+  const links = await page.locator('.doc-toc--sidebar a').evaluateAll(elements => {
+    const content = document.querySelector('#docs-main');
+    return elements.map(link => {
+      const targets = document.querySelectorAll(`#${CSS.escape(link.hash.slice(1))}`);
+      return { href: link.hash, title: link.textContent.trim(), count: targets.length, inMain: content?.contains(targets[0] ?? null) ?? false };
+    });
+  });
+  assert.deepEqual(links, expected.map(heading => ({ href: `#${heading.id}`, title: heading.title, count: 1, inMain: true })), id);
+}
+
 /** 실제 문서에 연결된 제어 상태가 입력·선택·닫힘 결과를 다시 표시하는지 확인해요. */
 async function checkExamples(page, id) {
   const example = name => page.locator(`section[aria-labelledby="example-${name}"]`);
@@ -81,12 +95,22 @@ try {
       const page = await context.newPage();
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
-      for (const { id } of componentPages) {
+      for (const { id, label } of componentPages) {
         const document = getDocPage(id);
         const response = await page.goto(`${url}/components/${id}`);
         assert.ok(response.ok());
-        const html = await response.text();
-        for (const text of [document.name, document.summary, '기본 사용', '설치', document.referenceHeading.title]) assert.ok(html.includes(text));
+        const initial = await page.evaluate(html => {
+          const dom = new DOMParser().parseFromString(html, 'text/html');
+          const main = dom.querySelector('main#docs-main');
+          const selected = dom.querySelector('nav[aria-label="문서 페이지"] button[aria-current="page"]');
+          return {
+            title: main?.querySelector('h1')?.textContent,
+            summary: main?.querySelector('.doc-intro p')?.textContent,
+            headings: ['usage', 'installation', 'api'].map(anchor => main?.querySelector(`h2#${anchor}`)?.textContent),
+            selected: selected?.textContent.trim(),
+          };
+        }, await response.text());
+        assert.deepEqual(initial, { title: document.name, summary: document.summary, headings: ['기본 사용', '설치', document.referenceHeading.title], selected: label }, id);
         await page.evaluate(() => document.fonts.ready);
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(document.name);
         const bodyWidth = (await page.locator('.doc-page').boundingBox()).width;
@@ -120,6 +144,7 @@ try {
           if (group.id !== 'examples') await expect(heading).toHaveCSS('font-size', '20px');
         }
         const basic = page.locator('section[aria-labelledby="usage"]');
+        await expect(page.locator('.doc-example__preview')).toHaveCount(document.examples.length);
         await expect(basic.getByRole('button', { name: '코드 보기', exact: true })).toHaveCount(`${document.importCode}\n\n${document.examples[0].code}`.split('\n').length > 6 ? 1 : 0);
         await basic.getByRole('button', { name: '기본 사용 핵심 코드 복사', exact: true }).click();
         assert.equal(await page.evaluate(() => window.__copies.at(-1)), `${document.importCode}\n\n${document.examples[0].code}`);
@@ -141,6 +166,7 @@ try {
         await installation.getByRole('button', { name: '컴포넌트 추가 명령 복사', exact: true }).click();
         assert.equal(await page.evaluate(() => window.__copies.at(-1)), `bunx eli-design@latest add ${installIds}`);
         if (document.hasToc) {
+          await checkToc(page, id);
           const link = page.locator('.doc-toc--sidebar a[href="#api"]');
           await expect(link).toBeVisible();
           await link.click();
@@ -211,23 +237,38 @@ try {
         assert.deepEqual(axe.violations.filter(issue => ['critical', 'serious'].includes(issue.impact)).map(issue => ({ id: issue.id, targets: issue.nodes.map(node => node.target) })), []);
         await page.setViewportSize({ width: 1440, height: 1000 });
       }
-      // 새 문서의 첫 프레임부터 상단이어야 하며, 목차용 smooth가 페이지 전환에 새면 안 돼요.
+      // 본문은 첫 프레임부터 상단에 표시하고 사이드바의 DOM과 스크롤은 유지해요.
       await page.goto(`${url}/components/button`);
+      await page.setViewportSize({ width: 1440, height: 780 });
+      const sidebar = page.locator('.docs-shell__sidebar-scroll');
+      const nextDoc = sidebar.getByRole('button', { name: 'Tooltip', exact: true });
+      await nextDoc.scrollIntoViewIfNeeded();
+      const sidebarElement = await sidebar.elementHandle();
+      const sidebarScroll = await sidebar.evaluate(element => element.scrollTop);
+      assert.ok(sidebarScroll > 0);
       await page.evaluate(() => {
         window.scrollTo({ top: 2000, behavior: 'instant' });
         window.__documentFrames = [];
         const sample = () => {
-          if (document.querySelector('.doc-intro h1')?.textContent === 'Badge') window.__documentFrames.push(scrollY);
+          if (document.querySelector('.doc-intro h1')?.textContent === 'Tooltip') window.__documentFrames.push(scrollY);
           window.__documentFrame = requestAnimationFrame(sample);
         };
         window.__documentFrame = requestAnimationFrame(sample);
       });
       assert.ok(await page.evaluate(() => scrollY) > 0);
-      await page.locator('.docs-shell__sidebar').getByRole('button', { name: 'Badge', exact: true }).click();
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Badge');
+      await nextDoc.click();
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tooltip');
+      await expect(nextDoc).toHaveAttribute('aria-current', 'page');
+      await checkToc(page, 'tooltip');
       await expect.poll(() => page.evaluate(() => window.__documentFrames.length)).toBeGreaterThan(0);
       assert.ok(await page.evaluate(() => window.__documentFrames.every(y => y === 0)), '새 문서는 상단으로 애니메이션하지 않고 처음부터 맨 위에 표시해요.');
+      assert.ok(await sidebar.evaluate((element, previous) => element === previous, sidebarElement), '문서 전환 뒤에도 같은 사이드바를 사용해요.');
+      assert.equal(await sidebar.evaluate(element => element.scrollTop), sidebarScroll);
       await page.evaluate(() => cancelAnimationFrame(window.__documentFrame));
+      await page.goBack();
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Button');
+      await expect(sidebar.getByRole('button', { name: 'Button', exact: true })).toHaveAttribute('aria-current', 'page');
+      await checkToc(page, 'button');
       const ssr = await browser.newContext({ javaScriptEnabled: false });
       const first = await ssr.newPage();await first.goto(`${url}/components/button`);
       await expect(first.getByRole('heading', { name: 'Button', exact: true })).toBeVisible();

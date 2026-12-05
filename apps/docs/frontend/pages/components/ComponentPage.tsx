@@ -1,7 +1,4 @@
-import { DocsLayout } from '../../layouts/DocsLayout/DocsLayout';
-import { DocsNavigation } from '../../features/docs-navigation/DocsNavigation';
-import { MobileMenu } from '../../features/docs-navigation/MobileMenu';
-import { DocsSearch } from '../../features/docs-search/DocsSearch';
+import { DocsContent } from '../../layouts/DocsLayout/DocsContent';
 import { DocIntro } from './sections/DocIntro';
 import { DocExample } from './sections/DocExample';
 import { DocComposition } from './sections/DocComposition';
@@ -27,7 +24,7 @@ export function ComponentPage({ document }: { document: DocPage }) {
     <PropsReference api={item.api} headingLevel={4} key={`${item.id}-props`} />
     {item.isPart && item.composition ? <details className="doc-details" key={`${item.id}-composition`}><summary>조립 시 주의사항과 동작</summary><DocProse markdown={item.composition} /></details> : null}
   </DocSection> : <PropsReference api={item.api} key={item.id} />);
-  return <DocsLayout className="docs-shell--guide" menuAction={<MobileMenu />} navigation={<DocsNavigation />} searchAction={<DocsSearch />} toc={document.hasToc ? <DocToc items={document.headings} /> : undefined}>
+  return <DocsContent toc={document.hasToc ? <DocToc items={document.headings} /> : undefined}>
     <article className="doc-page">
       <DocIntro mobileOnly={document.mobileOnly} name={document.name} summary={document.summary} />
       <DocExample example={basic} importCode={document.importCode}><BasicPreview /></DocExample>
@@ -56,5 +53,5 @@ export function ComponentPage({ document }: { document: DocPage }) {
         {[document, ...document.related].filter(item => item.accessibility).map(item => document.related.length ? <DocSection id={`accessibility-${item.id}`} key={item.id} level={3} title={item.name}><DocProse markdown={item.accessibility} /></DocSection> : <DocProse markdown={item.accessibility} key={item.id} />)}
       </DocSection> : null}
     </article>
-  </DocsLayout>;
+  </DocsContent>;
 }
