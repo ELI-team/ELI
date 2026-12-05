@@ -9,9 +9,10 @@
 기존 React 프로젝트의 루트에서 실행해요. CLI를 전역으로 설치할 필요는 없어요.
 
 ```bash
-npx eli-design@latest init
 npx eli-design@latest add button
 ```
+
+이 안내의 자동 초기화는 CLI **0.7.0 이상** 기준이에요. 설정이 없으면 `add`가 초기 설정과 선택 소스를 함께 만들어요. 이전 CLI 0.6.0은 먼저 `init`이 필요해요. 실제 사용 중인 CLI 버전은 `--version`으로 확인해요.
 
 - Node.js: 24.21.0 이상의 24.x 또는 26 이상
 - UI를 추가할 프로젝트: React `^19.3.0` 설치 필요
@@ -31,7 +32,7 @@ export default function App() {
 }
 ```
 
-기본 CSS와 토큰은 함께 연결돼 있어 별도로 import하지 않아도 돼요. 현재 공개 콘텐츠 0.3.0은 Pretendard를 앱에서 직접 연결해요. 다음 v2 콘텐츠 후보는 Pretendard Variable 원본·라이선스·CSS 로딩을 기본 제공하고 기존 Pretendard를 우선 사용해요. 새 CLI와 콘텐츠가 공개된 뒤 적용되며 기존 설정이나 package.json을 자동 변경하지 않아요.
+기본 CSS와 토큰은 함께 연결돼 있어 별도로 import하지 않아도 돼요. 폰트가 없는 v1 콘텐츠는 Pretendard를 앱에서 직접 연결해요. UI 0.4.0의 v2 콘텐츠에는 Pretendard Variable 원본·라이선스·CSS 로딩이 포함되고 기존 Pretendard를 우선 사용해요. 기존 설정이나 package.json을 자동 변경하지 않으며, 실제 설치한 콘텐츠 버전과 font 폴더를 확인해요.
 
 기존 `@/* → src/*` 별칭이 설정된 앱에서는 `@/components/ui/button`으로 가져올 수도 있어요. CLI가 별칭이나 TypeScript·빌드 설정을 추가·변경하지 않아요.
 
@@ -60,7 +61,7 @@ npx eli-design@latest add select
 npx eli-design@latest add modal select
 ```
 
-다음 릴리스 후보에서는 `add fab`로 FAB 메뉴 구성을, `add drawer`로 Drawer의 Category·Menu·Item을 함께 설치하도록 보완했어요. 이 변경은 아직 게시 전이며 새 CLI와 UI 콘텐츠가 함께 공개된 뒤 사용할 수 있어요. 기존 고정 버전의 설치 범위를 바꾸지는 않아요.
+UI 0.4.0 콘텐츠에서 `add fab`는 FAB 메뉴 구성을, `add drawer`는 Drawer의 Category·Menu·Item을 함께 설치해요. 기존 고정 버전의 설치 범위를 바꾸지는 않아요.
 
 전체 컴포넌트가 필요할 때만 `--all`을 사용해요. 하네스는 포함하지 않아요.
 
@@ -70,9 +71,11 @@ npx eli-design@latest add --all
 
 ## 설치 위치 바꾸기
 
-원하는 위치가 있다면 초기화할 때만 지정해요.
+원하는 위치가 있다면 최초 추가 또는 명시적인 초기화에서 지정해요. 이미 설정된 프로젝트에서는 기존 설치 위치·콘텐츠 버전을 유지해요.
 
 ```bash
+npx eli-design@latest add button --dir src/shared/ui
+# 소스를 추가하기 전에 위치만 정하려면
 npx eli-design@latest init --dir src/shared/ui
 ```
 
@@ -87,6 +90,8 @@ npx eli-design@latest status
 ```
 
 UI·하네스별 버전과 파일 상태를 한글로 보여줘요. 직접 수정했거나 누락된 파일은 경로와 함께 표시하고 다음 확인 방법을 안내해요. 직접 수정은 오류가 아니며, `status`는 파일·설정·설치 기록을 바꾸거나 네트워크로 최신 버전을 조회하지 않아요.
+
+자동 초기화도 같은 트랜잭션으로 처리해요. 잘못된 항목·의존성·충돌이나 쓰기 오류가 있으면 새 설정과 파일을 남기지 않아요. `--dry-run`은 설정도 생성하지 않아요. 손상된 설정·기록은 덮어쓰지 않고 복구를 안내해요.
 
 자동화에서는 `status --json`으로 파일별 `unchanged`·`modified`·`missing` 상태를 읽어요. 상태 조회에 성공하면 수정·누락 파일이 있어도 종료 코드 `0`이며, 복구가 완료됐다는 뜻은 아니에요.
 
@@ -136,3 +141,5 @@ npx eli-design@latest status --json
 ```
 
 다른 폴더에서 실행하려면 명령 뒤에 `--cwd <프로젝트 경로>`를 붙여요.
+
+최초 `add --json`의 `initialization`은 함께 만들 설정의 경로와 내용을 알려줘요. 미리보기에서는 예정 내용이며 파일은 쓰지 않아요. 기존 설정으로 추가할 때는 이 필드가 없어요. 기존 `files`는 계속 UI 파일만 나열하고 `record`는 설치 기록 경로예요. `--registry`·`--content-version`·`--dir`은 최초 추가에서만 지정할 수 있어요.

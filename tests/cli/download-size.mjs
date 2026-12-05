@@ -133,8 +133,12 @@ try {
 
       const coldStart = requests.length;
       const commands = scenario.commands.map(args => args[0] === 'harness' ? [...args, '--registry', `${origin}/${profile}/harness/harness.json`] : args);
-      const coldResults = scenario.onlyHarness ? [] : [await run(['init', '--registry', `${origin}/${profile}/ui/registry.json`])];
-      for (const args of commands) coldResults.push(await run(args));
+      const coldResults = [];
+      for (const [index, args] of commands.entries()) {
+        // 콜드 UI 설치도 실제 권장 흐름인 최초 add의 자동 초기화로 측정해요.
+        coldResults.push(await run(!scenario.onlyHarness && index === 0 ? [...args, '--registry', `${origin}/${profile}/ui/registry.json`] : args));
+      }
+      if (!scenario.onlyHarness) assert.equal(coldResults[0].initialization.path, '.eli/config.json');
       const coldLog = requests.slice(coldStart);
       const record = scenario.onlyHarness ? { files: [], resolved: [], entries: [] } : JSON.parse(await readFile(join(app, '.eli/lock.json'), 'utf8'));
       const files = [...record.files, ...(scenario.harness ? JSON.parse(await readFile(join(app, '.eli/harness.json'), 'utf8')).files : [])];
@@ -186,7 +190,7 @@ const report = {
   harness: { version: JSON.parse(harnessBytes).version, sha256: digest(harnessBytes), bytes: harnessBytes.length },
   scope: '미게시 후보를 격리한 로컬 HTTP 레지스트리에서 실제 npm exec로 실행해 측정한 응답 본문 바이트예요. 공개 npm/CDN의 실측값이 아니에요.',
   excluded: ['HTTP 헤더·TLS·TCP 전송량', 'Node.js·npm 도구 설치', '이미 설치된 React', '실제 npm 게시 후 메타데이터와 배포 태그 조회 차이', 'GitHub Release 탐색 API·리디렉션', '다른 패키지 매니저의 캐시 정책', '브라우저 번들 크기'],
-  cache: '각 콜드 시나리오는 빈 npm 캐시와 새 앱에서 init 후 추가를 실행해요. 재실행은 같은 캐시·앱에서 추가 명령만 반복해요. npm 메타데이터는 max-age=0·ETag 재검증, tarball과 UI 데이터는 immutable이며 JSON 압축은 identity 또는 gzip level 9예요.',
+  cache: '각 콜드 시나리오는 빈 npm 캐시와 새 앱에서 최초 add로 자동 초기화해요. 재실행은 같은 캐시·앱에서 추가 명령만 반복해요. npm 메타데이터는 max-age=0·ETag 재검증, tarball과 UI 데이터는 immutable이며 JSON 압축은 identity 또는 gzip level 9예요.',
   metadata: 'CLI 메타데이터는 로컬 후보용 fixture예요. 버전 검사 코드는 도구 tarball에 포함되고 별도 실행 의존성은 없어요.',
   measurements,
 };
@@ -196,7 +200,7 @@ const lines = [
   `- 도구: ${manifest.name}@${manifest.version}, SHA-256 ${toolHash}`,
   `- 콘텐츠: UI ${index.version}, 하네스 ${JSON.parse(harnessBytes).version}. UI는 React ${peer.version}이 이미 설치된 앱, 하네스 단독은 React 없는 앱이에요.`,
   '- 아래 합계는 도구 tarball + 실행 의존성 tarball + npm 메타데이터 + 선택한 UI·하네스 JSON 응답 본문이에요. 추출한 파일은 다시 더하지 않아요.',
-  '- 콜드는 init을 포함하고, 재실행은 추가 명령만 반복해요. 공개 전송량과 미측정 범위는 report.json에 기록해요.', '',
+  '- 콜드는 최초 add의 자동 초기화를 포함하고, 재실행은 추가 명령만 반복해요. 공개 전송량과 미측정 범위는 report.json에 기록해요.', '',
   '| 압축 | 시나리오 | 콜드 응답 본문 | 재실행 응답 본문 | 설치 소스 | 파일 수 |',
   '| --- | --- | ---: | ---: | ---: | ---: |',
   ...measurements.map(item => `| ${item.profile} | ${item.name} | ${item.cold.responseBodyBytes.toLocaleString()} B | ${item.warm.responseBodyBytes.toLocaleString()} B | ${item.installedSourceBytes.toLocaleString()} B | ${item.installedSourceFiles} |`),
