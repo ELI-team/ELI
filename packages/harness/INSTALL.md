@@ -10,16 +10,7 @@ npm에 게시된 CLI는 `npx eli-design@latest harness --agent claude`, `--agent
 
 CLI로 설치했다면 `.eli/harness.json`과 `eli-design status --json`으로 결과를 확인하고 아래 수동 복사를 반복하지 않아요. 스킬은 Claude Code의 `.claude/skills`, Codex의 `.agents/skills`에 있고 훅은 각 프로젝트의 `.claude/hooks/eli`, `.codex/hooks/eli`에 있어요. Codex 훅은 `/hooks`에서 사용자가 확인하고 신뢰해야 실행돼요. `--agent claude`는 프로젝트의 `.mcp.json`에 문서 서버 `eli-docs`도 등록해요. Codex의 MCP는 4번대로 따로 등록해요.
 
-기존 `@eli-design/ui`는 종료 예정이며 신규 설치에 사용하지 않아요. 아래 수동 절차는 이미 설치된 이전 패키지를 점검하거나 개발용 원본에서 직접 설치할 때만 적용해요. 소스로 설치된 UI를 인식하는 기준은 `skills/eli/references/installation.md`를 따라요.
-
-이 문서가 들어 있는 폴더가 하네스 폴더예요. 아래에서 `<하네스 폴더>`라고 불러요.
-
-| 받은 방법 | 하네스 폴더 |
-| --- | --- |
-| `@eli-design/ui`를 설치했어요 | `<프로젝트>/node_modules/@eli-design/ui/harness` |
-| 저장소를 임시 폴더에 받았어요 | `<임시 폴더>/eli/packages/harness` |
-
-기존 패키지에서 받았으면 그 패키지 안의 하네스 폴더를 써요. 하네스 버전은 `skills/eli/VERSION`으로 확인하고 UI 버전과 같다고 가정하지 않아요.
+아래 수동 절차는 개발용 원본을 직접 검수할 때만 적용해요. `<하네스 폴더>`는 받은 저장소의 `packages/harness`예요. UI 설치 인식은 `skills/eli/references/installation.md`를 따라요. 하네스 버전은 UI 콘텐츠와 별도로 확인해요.
 
 ## 1. 프로젝트를 확인해요
 
