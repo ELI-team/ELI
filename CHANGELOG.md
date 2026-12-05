@@ -51,6 +51,10 @@
 - Drawer·FAB 속성 구역의 자식 블록에 key를 추가해 개발 화면의 목록 경고를 해결해요.
 
 
+### 소스 설치 안내 정리
+
+- 현행 지침·README·MCP 가이드·하네스의 설치·진단·갱신 절차를 eli-design 소스 설치와 독립 하네스 콘텐츠 기준으로 통일해요. 과거 설치 경로와 패키지 이전 안내를 제거하고 실제 설치 기록·로컬 진입 파일·대상별 버전을 확인하도록 정리해요. 구현·공개 API는 유지하며 배포되는 안내 변경은 PATCH 성격으로 다음 릴리스에 반영해요.
+
 ### UI 콘텐츠 · 설치 이름과 Chip API 정리
 
 - `Chip` 하나에서 `variant="selectable" | "filter" | "removable"`로 역할을 선택해요. 기본은 selectable이며 기존 스타일·동작을 유지해요. 별도 FilterChip·RemovableChip export와 설치 항목을 제거하고 옵션 타입은 ChipOption으로 제공해요.
