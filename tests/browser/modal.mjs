@@ -66,14 +66,12 @@ export async function checkModal(page, url) {
   await expect(page.getByTestId('positive-count')).toHaveText('2');
   await expect(page.getByTestId('modal-sequence')).toHaveText(`${beforePositive},positive`);
   await page.keyboard.press('Escape');
-  // Safari 계열의 마우스 클릭은 버튼에 포커스를 주지 않으므로 키보드로 열고 복귀를 검증해요.
-  await page.getByRole('button', { name: '비제어 모달 열기' }).focus();
-  await page.getByRole('button', { name: '비제어 모달 열기' }).press('Enter');
+  await page.getByRole('button', { name: '비제어 모달 열기' }).click();
   await expect(page.getByRole('dialog', { name: '비제어 검증' })).toBeVisible();
   await page.getByRole('dialog', { name: '비제어 검증' }).getByRole('button', { name: '확인' }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.getByRole('button', { name: '비제어 모달 열기' })).toBeFocused();
-  await page.getByRole('button', { name: '비제어 모달 열기' }).press('Enter');
+  await page.getByRole('button', { name: '비제어 모달 열기' }).click();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await page.getByRole('button', { name: '외부값 유지 모달' }).focus();
