@@ -259,7 +259,7 @@ const layeredStyleSheets = [
   'dist/tokens/typography.css',
 ];
 for (const styleSheetPath of layeredStyleSheets) {
-  assert.match(await readFile(join(installedPackage, styleSheetPath), 'utf8'), /@layer components/);
+  assert.match(await readFile(join(installedPackage, styleSheetPath), 'utf8'), /@layer components\.eli/);
 }
 assert.deepEqual(
   await readFile(join(installedPackage, 'dist/font/PretendardVariable.woff2')),
@@ -283,7 +283,7 @@ assert.match(
 );
 assert.match(await readFile(join(installedPackage, 'README.md'), 'utf8'), /컴포넌트 스타일을 바꿔요/);
 assert.match(css, /\.eli-button/);
-assert.match(css, /@layer components/);
+assert.match(css, /@layer components\.eli/);
 assert.match(css, /\.consumer-button\{/);
 assert.match(css, /\.consumer-button:hover:not\(:disabled\)/);
 assert.match(css, /\.consumer-button:active:not\(:disabled\)/);

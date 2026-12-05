@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
   /* 펼쳐진 메뉴의 개별 액션 버튼을 관리해요. */
   .eli-fab-menu-segment {
     box-sizing: border-box;

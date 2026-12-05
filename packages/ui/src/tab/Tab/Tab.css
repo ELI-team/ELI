@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
 /* 화면의 콘텐츠를 전환하는 개별 Tab */
 .eli-tab {
   box-sizing: border-box;
@@ -73,7 +73,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  @layer components {
+  @layer components.eli {
     .eli-tab,
     .eli-tab::after {
       transition-duration: 0.01ms;

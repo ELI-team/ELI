@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
 .eli-navigation-bar-glass-item {
   box-sizing: border-box;
   display: flex;

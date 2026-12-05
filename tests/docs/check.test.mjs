@@ -103,15 +103,19 @@ test('검색은 이름에서 일치한 문서를 먼저 주고 발췌는 200자 
   assert.deepEqual(search({ q: '없는낱말없는낱말' }).results, []);
 });
 
+test('tailwind 가이드는 목록에 등록돼요', () => {
+  assert.ok(getGuide().guides.some(guide => guide.topic === 'tailwind'));
+});
+
 test('가이드 목록과 버전은 항상 같은 형식이에요', () => {
   assert.ok(Array.isArray(getGuide().guides));
   const versions = getVersions();
   for (const value of [versions.ui.latest, versions.ui.docs, versions.harness.minimum]) assert.match(value, /^\d+\.\d+\.\d+$/);
 });
 
-test('공통 설치·폰트 가이드를 상세 조회하고 검색할 수 있어요', () => {
+test('등록된 공통 가이드를 상세 조회하고 검색할 수 있어요', () => {
   const topics = getGuide().guides.map(guide => guide.topic);
-  assert.deepEqual(topics, ['font', 'install']);
+  assert.ok(['font', 'install'].every(topic => topics.includes(topic)));
   assert.ok(getGuide().guides.every(guide => !('body' in guide)));
   for (const topic of topics) {
     const guide = getGuide({ topic });

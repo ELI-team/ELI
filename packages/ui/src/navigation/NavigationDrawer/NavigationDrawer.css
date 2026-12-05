@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
 /* 세로 탐색 영역 */
 .eli-navigation-drawer {
   box-sizing: border-box;

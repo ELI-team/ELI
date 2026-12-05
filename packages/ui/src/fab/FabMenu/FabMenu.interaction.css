@@ -1,4 +1,4 @@
-@layer components {
+@layer components.eli {
   /* 열기와 닫기의 시간·easing을 각각 관리해요. */
   .eli-fab-menu {
     --_open-duration: 200ms;

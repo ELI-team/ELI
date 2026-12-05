@@ -1,0 +1,29 @@
+{
+  "name": "@eli-design/tailwind",
+  "version": "0.1.0",
+  "description": "ELI의 선택형 Tailwind v3·v4 토큰 연동과 자동 설정 도구",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "eli-tailwind": "dist/setup/cli.mjs" },
+  "exports": {
+    "./v3": { "import": { "types": "./dist/v3.d.mts", "default": "./dist/v3.mjs" }, "require": { "types": "./dist/v3.d.cts", "default": "./dist/v3.cjs" } },
+    "./v4.css": "./dist/v4.css",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "sideEffects": ["**/*.css"],
+  "engines": { "node": ">=24.21.0 <25 || >=26" },
+  "peerDependencies": { "tailwindcss": "^3.4.19 || ^4.0.0" },
+  "peerDependenciesMeta": { "tailwindcss": { "optional": true } },
+  "repository": { "type": "git", "url": "https://github.com/ELI-team/ELI.git", "directory": "packages/tailwind" },
+  "publishConfig": { "access": "public" },
+  "scripts": { "build": "node ../../scripts/build-tailwind.mjs", "prepack": "npm run build" },
+  "devDependencies": {
+    "acorn": "8.19.0", "postcss": "8.5.34", "semver": "7.8.6",
+    "tailwind-v3": "npm:tailwindcss@3.4.19",
+    "tailwind-v4": "npm:tailwindcss@4.3.5",
+    "tailwind-v4-min": "npm:tailwindcss@4.0.17",
+    "postcss-v4": "npm:@tailwindcss/postcss@4.3.5",
+    "postcss-v4-min": "npm:@tailwindcss/postcss@4.0.17"
+  }
+}

@@ -312,7 +312,7 @@
 
 ### 가이드
 
-`content/source/guides/{topic}.md`에 frontmatter `title`, `description`과 마크다운 본문으로 써요. 주제는 아래 다섯 개만 허용해요. 하네스의 스킬이 이 내용을 읽고 동작하므로, 각 가이드는 "담아야 하는 것"을 모두 담아야 해요.
+`content/source/guides/{topic}.md`에 frontmatter `title`, `description`과 마크다운 본문으로 써요. 아래 목록의 주제만 허용해요. 하네스의 스킬이 이 내용을 읽고 동작하므로, 각 가이드는 "담아야 하는 것"을 모두 담아야 해요.
 
 | 주제 | 읽는 명령 | 담아야 하는 것 |
 | --- | --- | --- |
@@ -321,6 +321,7 @@
 | `design-system-page` | `/eli-design-system`, `/eli-setup` | 페이지의 구역과 순서, 구역마다 보여줄 것, 토큰과 컴포넌트를 보여주는 방식 |
 | `verify` | `/eli-verify` | 점검 규칙과 예외, 네이티브 요소와 ELI 컴포넌트의 대응 표, 하네스의 기본 기준보다 엄격하게 볼 값 |
 | `icon` | `/eli-icon` | 커스텀 아이콘의 캔버스, 선 굵기, 모서리, 색 규칙. `ICON.md` 초안의 기본값보다 먼저 적용돼요 |
+| `tailwind` | 기본 동작, `/eli-setup` | 기존 Tailwind 클래스와 선택형 연동의 구분, 실제 게시·UI 호환 상태, 설치·setup·status·업그레이드·사용자 수정 보호. 미게시 명령은 준비 중으로 표시하고 실행 계약은 [Tailwind 기준](tailwind.md)을 따라요 |
 
 - `icon` 가이드는 디자이너에게 규칙을 전달받은 뒤에 써요. 그 전에는 주제를 만들지 않아요. 없는 주제를 요청하면 `not_found`가 돌아가고, 하네스는 초안의 기본값을 써요.
 - `verify` 가이드의 대응 표는 "어떤 네이티브 요소나 자체 구현을 어떤 ELI 컴포넌트로 바꾸는지"를 적어요.

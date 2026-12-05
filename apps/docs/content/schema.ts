@@ -18,7 +18,7 @@ export const TOKEN_FILES: Record<TokenCategory, string> = {
   layout: 'tokens/layout.css',
 };
 
-export const GUIDE_TOPICS = ['install', 'font', 'design-system-page', 'verify', 'icon'] as const;
+export const GUIDE_TOPICS = ['install', 'font', 'design-system-page', 'verify', 'icon', 'tailwind'] as const;
 
 export const PROP_FIELDS = ['type', 'required', 'default', 'description'] as const;
 export type PropField = (typeof PROP_FIELDS)[number];

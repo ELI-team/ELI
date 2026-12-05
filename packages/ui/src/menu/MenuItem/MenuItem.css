@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
 /* Base Layout */
 .eli-menu-item {
   box-sizing: border-box;
@@ -84,7 +84,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  @layer components {
+  @layer components.eli {
     .eli-menu-item {
       transition-duration: 0.01ms;
     }

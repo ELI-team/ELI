@@ -1,3 +1,5 @@
+@import './layers.css';
+
 /* 공통 타이포그래피 토큰 */
 
 :root {
@@ -57,7 +59,7 @@
   }
 }
 
-@layer components {
+@layer components.eli {
 /* Typography / Heading */
 .eli-typo-heading-h1,
 .eli-typo-heading-h2,
