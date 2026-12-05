@@ -19,7 +19,7 @@ npx eli-design@latest add button
 
 ## 컴포넌트 스타일을 바꿔요
 
-기본 크기·형태·색상 조합으로 원하는 결과를 만들 수 있으면 해당 props를 먼저 골라요. 제품에 맞는 다른 스타일이 필요하면 ELI 토큰을 몰라도 외부 클래스나 설치한 소스를 수정할 수 있어요. 일반 CSS·CSS Modules·Tailwind CSS·Emotion·vanilla-extract를 그대로 사용하며 별도 ELI 플러그인은 필요하지 않아요.
+기본 크기·형태·색상 조합으로 원하는 결과를 만들 수 있으면 해당 props를 먼저 골라요. 제품에 맞는 다른 스타일이 필요하면 ELI 토큰을 몰라도 외부 클래스나 설치한 소스를 수정할 수 있어요. 일반 CSS·CSS Modules·Emotion·vanilla-extract 클래스를 사용할 수 있어요. Tailwind v3·v4의 레이어 연결과 선택형 토큰 클래스는 [자동 연결 안내](../tailwind/README.md)를 확인해요. Tailwind를 사용하지 않으면 추가 패키지가 필요하지 않아요.
 
 ```tsx
 <Button size="medium" className="w-full">버튼</Button>

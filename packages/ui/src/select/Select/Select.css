@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
 /* 전체 영역 */
 .eli-select {
   box-sizing: border-box;
@@ -125,7 +125,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  @layer components {
+  @layer components.eli {
     .eli-select__trigger,
     .eli-select__arrow {
       transition-duration: 0.01ms;
@@ -137,7 +137,7 @@
   }
 }
 
-@layer components {
+@layer components.eli {
   .eli-select__trigger:disabled {
     cursor: not-allowed;
   }

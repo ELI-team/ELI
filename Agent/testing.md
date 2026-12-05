@@ -211,3 +211,13 @@ Cloudflare 대시보드에서 **Workers & Pages → eli-lds-storybook → Settin
 ## 폰트 기본 제공을 확인해요
 
 공식 원본의 WOFF2 해시·OFL 동봉·공통 파일 단일 설치와 v1/v2 호환을 확인해요. 잘못된 base64·원본 해시·경로·버전을 쓰기 전에 거부하고, status가 원본 바이트의 사용자 수정을 감지하는지 확인해요. `test:registry`의 폰트 소비 검사는 실제 번들에서 원본 로딩과 기존 Variable/Pretendard 이름 우선·추가 요청 방지를 Chromium·WebKit으로 확인해요. Next.js의 기존 폰트 변수 연결·SSR/hydration도 소비 검사에 포함해요. 폰트가 들어가는 최초 다운로드량은 기존 UI-only 수치와 다시 측정해요.
+
+## Tailwind 연동을 확인해요
+
+`pnpm test:tailwind:user-flow`는 저장소 의존성을 링크하거나 `.eli` 기록을 직접 만들지 않고, 저장소 밖의 임시 Vite(Tailwind v3)·Next.js(Tailwind v4) 앱에서 npm 설치 → 기본 CLI의 init/add → 선택형 setup → 프로덕션 빌드 → 브라우저 조작을 이어 확인해요. 후보 tarball·콘텐츠만 로컬 서버에서 제공하고 일반 의존성은 npm에서 받아요. `ELI_USER_BROWSERS=chrome,webkit`은 설치된 Chrome 채널과 WebKit으로 실행하며 실제 Safari·모바일 기기 검수와 구분해요. 종료 시 임시 앱을 제거하고 명령 기록·결과·화면은 `.artifacts/tailwind/user-flow/`에 보존해요.
+
+`pnpm test:tailwind:all-components`는 레지스트리의 모든 공개 항목을 실제 CLI로 설치하고 Vite·Next.js의 v3·v4 화면을 비교해요. 같은 브라우저에서 Tailwind가 없는 화면을 기준으로 ELI가 선언한 기본 스타일의 계산값과 SVG 내용을 확인해요. 보이지 않는 0px 테두리 색상과 애니메이션의 순간 진행값은 차이에서 제외하며, 선택·입력·메뉴·포커스 및 각 공개 className의 utility 전달은 따로 조작해 확인해요. 이 검사의 의존성 재사용과 user-flow의 독립 npm 설치를 구분해 기록해요.
+
+[연동 기준](tailwind.md)을 바꾸면 `pnpm test:tailwind`로 정적 설정 분석·중복 방지·사용자 수정 보존·업그레이드·실패 복구를 확인해요. `pnpm test:tailwind:consumer`는 실제 UI JSON과 연동 tarball을 사용하는 Vite·Next.js의 빌드·타입·SSR·hydration과 Chromium·WebKit 계산 스타일을 확인해요. `pnpm test:tailwind:package-managers`는 같은 tarball의 npm·pnpm·Yarn Classic·Yarn Modern node-modules/PnP·Bun 설치·버전 감지를 확인해요.
+
+최소·최신 검사 버전, 기본·상태·반응형 클래스, 투명도·타이포그래피·사용자 prefix·theme·플러그인, Preflight와 CSS 로딩 순서, 일반 CSS·CSS Modules를 구분해 검사해요. 파서·설정 도구가 브라우저 번들에 없고 기본 CLI가 달라지지 않았는지도 확인해요. tarball·설정 실행 파일·생성 CSS의 크기를 각각 기록하며 실제 모바일 기기 검수를 자동 검사로 대신하지 않아요.

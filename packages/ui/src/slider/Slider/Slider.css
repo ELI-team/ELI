@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
   /* 공통 레이아웃 */
   .eli-slider {
     box-sizing: border-box;

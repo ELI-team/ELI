@@ -95,3 +95,7 @@ npm 게시 완료 후 명시적 버전의 격리 설치와 integrity를 확인�
 원격 MCP와 호환되지 않게 바뀌면 [원격 MCP 규격](mcp-spec.md)의 `harness.minimum`도 함께 검토해요. 소비 프로젝트는 쓰는 버전과 확인 날짜를 `DESIGN.md`에 남겨요. 하네스 설치·훅·업데이트의 상세 구현은 담당자의 범위예요.
 
 기준 자료는 [SemVer](https://semver.org/lang/ko/), [npm 배포 태그](https://docs.npmjs.com/adding-dist-tags-to-packages/), [npm publish](https://docs.npmjs.com/cli/commands/npm-publish/)예요.
+
+## 선택형 스타일 연동 버전을 구분해요
+
+`@eli-design/tailwind`는 UI 콘텐츠·eli-design CLI와 독립적인 0.x 버전으로 관리해요. 호환 UI·Tailwind 범위를 생성 메타데이터와 함께 검증하고 UI 레이어 계약이 바뀌면 UI 콘텐츠의 변경 유형도 기록해요. 기존 앱의 연결 전환·사용자 수정 보호와 실제 게시 상태는 [연동 기준](tailwind.md)과 릴리스 기록을 따라요. 새 패키지의 로컬 구현은 npm 게시 완료가 아니에요.

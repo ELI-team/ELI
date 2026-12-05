@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
 /* 개별 이동 항목 */
 .eli-navigation-bar-item {
   box-sizing: border-box;
@@ -82,7 +82,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  @layer components {
+  @layer components.eli {
     .eli-navigation-bar-item {
       transition-duration: 0.01ms;
     }

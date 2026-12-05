@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
 /* Navigation Bar */
 .eli-navigation-bar {
   box-sizing: border-box;

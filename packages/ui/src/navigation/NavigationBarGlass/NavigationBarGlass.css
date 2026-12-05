@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
 :where(.eli-navigation-bar-glass) {
   position: relative;
 }

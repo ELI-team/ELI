@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
 /* 트랙 / Off */
 .eli-toggle {
   box-sizing: border-box;
