@@ -1,6 +1,6 @@
 @import "../../tokens/index.css";
 
-@layer components {
+@layer components.eli {
 /* 전체 영역 */
 .eli-text-area {
   box-sizing: border-box;
@@ -79,7 +79,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  @layer components {
+  @layer components.eli {
     .eli-text-area__input,
     .eli-text-area__input::placeholder {
       transition-duration: 0.01ms;

@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
 /* 전체 컨테이너 */
 .eli-segment-control {
   box-sizing: border-box;
@@ -67,7 +67,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  @layer components {
+  @layer components.eli {
     .eli-segment-control__indicator,
     .eli-segment-control__segment {
       transition-duration: 0.01ms;
@@ -75,7 +75,7 @@
   }
 }
 
-@layer components {
+@layer components.eli {
   .eli-segment-control__segment:disabled {
     cursor: not-allowed;
   }

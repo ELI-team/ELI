@@ -30,10 +30,9 @@ test('모든 문서는 같은 API를 읽고 목차·예시 ID를 중복하지 �
   assert.equal(getDocPage('not-a-component'), null);
 });
 
-test('초기 설정과 선택 설치 명령을 패키지 매니저별로 구분해요', () => {
+test('선택 설치 명령을 패키지 매니저별로 표시해요', () => {
   for (const [installer, prefix] of [['npm', 'npx'], ['pnpm', 'pnpm dlx'], ['yarn', 'yarn dlx'], ['bun', 'bunx']]) {
-    assert.equal(installationCommand(installer, 'init', 'modal'), `${prefix} eli-design@latest init`);
-    assert.equal(installationCommand(installer, 'add', 'modal'), `${prefix} eli-design@latest add modal`);
+    assert.equal(installationCommand(installer, 'modal'), `${prefix} eli-design@latest add modal`);
   }
 });
 
@@ -75,7 +74,6 @@ test('예시는 프레임워크 선언 없이 제공하고 필요한 별도 소�
   assert.deepEqual(getDocPage('fab').installationIds, ['fab']);
   assert.equal(getDocPage('fab').examples.find(item => item.id === 'menu').install, undefined);
   assert.deepEqual(getDocPage('drawer').installationIds, ['drawer']);
-  for (const id of ['fab', 'drawer']) assert.notEqual(getDocPage(id).installationStatus, 'planned');
 });
 
 test('안내한 설치 항목만으로 모든 예시의 로컬 import를 해결해요', () => {
@@ -105,7 +103,6 @@ test('안내한 설치 항목만으로 모든 예시의 로컬 import를 해결�
       }
       if (missing[example.id]) missing[example.id].sort();
     }
-    assert.notEqual(page.installationStatus, 'planned');
     assert.deepEqual(missing, {}, `${id}: 안내한 설치만으로 예시 import를 해결해야 해요.`);
   }
 });

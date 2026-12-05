@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { componentPages } from '../../../frontend/features/docs-catalog/catalog';
-import { ComponentPage } from '../../../frontend/pages/components/ComponentPage';
-import { getDocPage } from '../../../frontend/pages/components/data/getDocPage';
+import { componentPages } from '../../../../frontend/features/docs-catalog/catalog';
+import { ComponentPage } from '../../../../frontend/pages/components/ComponentPage';
+import { getDocPage } from '../../../../frontend/pages/components/data/getDocPage';
 
 export function generateStaticParams() { return componentPages.map(page => ({ component: page.id })); }
 

@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
   /* 네이티브 Radio가 선택 묶음과 키보드 동작을 담당해요. */
   .eli-radio {
     position: relative;
@@ -53,7 +53,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  @layer components {
+  @layer components.eli {
     .eli-radio__input,
     .eli-radio__indicator {
       transition-duration: 0.01ms;

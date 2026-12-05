@@ -15,6 +15,7 @@ on:
       - 'scripts/build-cli.mjs'
       - 'scripts/build-harness.mjs'
       - 'tests/registry/**'
+      - 'tests/browser/**'
       - 'tests/cli/**'
       - 'tests/harness/**'
   workflow_dispatch:
@@ -36,11 +37,21 @@ jobs:
           node-version: 24.21.0
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium webkit
+      - run: pnpm exec playwright install --with-deps chromium firefox webkit
       - run: pnpm test:registry
       - run: pnpm test:harness
       - run: pnpm test:cli
       - run: pnpm test:cli:consumer
+      - run: node tests/browser/source-consumer.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eli-source-consumer
+          path: |
+            .artifacts/component-consumer/run-*/report.json
+            .artifacts/component-consumer/run-*/*-failure.png
+          include-hidden-files: true
+          retention-days: 7
       - run: pnpm size:cli
       - uses: actions/upload-artifact@v4
         with:

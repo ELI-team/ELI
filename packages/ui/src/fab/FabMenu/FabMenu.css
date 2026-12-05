@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
   .eli-fab-menu {
     position: relative;
     display: inline-flex;

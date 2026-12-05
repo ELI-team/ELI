@@ -1,0 +1,96 @@
+name: Verify optional Tailwind integration
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/tailwind.yml'
+      - 'packages/tailwind/**'
+      - 'packages/ui/**'
+      - 'packages/registry/**'
+      - 'scripts/build-tailwind.mjs'
+      - 'scripts/build-registry.mjs'
+      - 'tests/tailwind/**'
+      - 'tests/browser/component-gallery.mjs'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  consumers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.8.1
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.21.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium webkit
+      - run: pnpm test:tailwind
+      - run: pnpm test:tailwind:consumer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eli-tailwind-verification
+          path: |
+            .artifacts/tailwind/consumer-report.json
+            .artifacts/tailwind/candidate/*.tgz
+            .artifacts/tailwind/candidate/info.json
+            .artifacts/tailwind/unit/candidate.json
+          include-hidden-files: true
+          retention-days: 1
+
+  managers:
+    needs: consumers
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        manager: [npm, pnpm, yarn-classic, yarn-modern-node-modules, yarn-modern-pnp, bun]
+    name: ${{ matrix.manager }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.8.1
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.21.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:registry && pnpm build:tailwind
+      - uses: actions/download-artifact@v4
+        with:
+          name: eli-tailwind-verification
+          path: .artifacts/tailwind-verified
+      - run: |
+          echo "ELI_TAILWIND_TARBALL=$PWD/.artifacts/tailwind-verified/candidate/eli-design-tailwind-0.1.0.tgz" >> "$GITHUB_ENV"
+          echo "ELI_TAILWIND_EXPECTED_SHA256=$(node -p 'require("./.artifacts/tailwind-verified/candidate/info.json").sha256')" >> "$GITHUB_ENV"
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/eli-npm" --ignore-scripts --no-audit --no-fund npm@11.19.0
+          echo "ELI_NPM_BINARY=$RUNNER_TEMP/eli-npm/node_modules/.bin/npm" >> "$GITHUB_ENV"
+      - if: matrix.manager == 'yarn-classic'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/eli-yarn" --ignore-scripts --no-audit --no-fund yarn@1.22.22
+          echo "ELI_YARN_CLASSIC_BINARY=$RUNNER_TEMP/eli-yarn/node_modules/.bin/yarn" >> "$GITHUB_ENV"
+      - if: startsWith(matrix.manager, 'yarn-modern')
+        run: |
+          npm install --prefix "$RUNNER_TEMP/eli-yarn" --ignore-scripts --no-audit --no-fund @yarnpkg/cli-dist@4.18.1
+          echo "ELI_YARN_MODERN_BINARY=$RUNNER_TEMP/eli-yarn/node_modules/.bin/yarn" >> "$GITHUB_ENV"
+      - if: matrix.manager == 'bun'
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - run: node tests/tailwind/package-managers.mjs --manager ${{ matrix.manager }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eli-tailwind-${{ matrix.manager }}
+          path: .artifacts/tailwind/manager-reports
+          retention-days: 7

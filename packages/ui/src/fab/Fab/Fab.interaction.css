@@ -1,4 +1,4 @@
-@layer components {
+@layer components.eli {
   /* FAB의 색상과 아이콘 전환 시간을 관리해요. */
   .eli-fab {
     --_duration: 200ms;

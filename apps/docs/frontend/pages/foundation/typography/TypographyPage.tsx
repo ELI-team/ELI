@@ -1,7 +1,4 @@
-import { MobileMenu } from '../../../features/docs-navigation/MobileMenu';
-import { DocsSearch } from '../../../features/docs-search/DocsSearch';
-import { DocsLayout } from '../../../layouts/DocsLayout/DocsLayout';
-import { DocsNavigation } from '../../../features/docs-navigation/DocsNavigation';
+import { DocsContent } from '../../../layouts/DocsLayout/DocsContent';
 import { getTypographyData } from './data/getTypographyData';
 import { FoundationIntro } from '../common/FoundationIntro';
 import { TypographySection } from './sections/TypographySection';
@@ -14,7 +11,7 @@ import './TypographyPage.css';
 
 export function TypographyPage() {
   const styles = getTypographyData();
-  return <DocsLayout className="docs-shell--guide" menuAction={<MobileMenu />} navigation={<DocsNavigation />} searchAction={<DocsSearch />} toc={<DocToc items={typographyHeadings} />}>
+  return <DocsContent toc={<DocToc items={typographyHeadings} />}>
     <article className="foundation-page foundation-page--typography">
       <FoundationIntro title="Typography">
         <p>제목·본문·라벨의 역할에 맞는 스타일을 선택해요. 글자 크기와 굵기·행간을 같은 기준으로 적용할 수 있어요.</p>
@@ -26,5 +23,5 @@ export function TypographyPage() {
       <TypographySection group="body" styles={styles.filter(style => style.group === 'body')} />
       <TypographySection group="label" styles={styles.filter(style => style.group === 'label')} />
     </article>
-  </DocsLayout>;
+  </DocsContent>;
 }

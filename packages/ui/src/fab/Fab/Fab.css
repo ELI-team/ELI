@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
   /* FAB의 기본 크기와 모양을 관리해요. */
   .eli-fab {
     box-sizing: border-box;

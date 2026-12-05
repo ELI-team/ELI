@@ -12,7 +12,7 @@
 </picture>
 
 <p align="center">
-<a href="https://eli-design.dev">공식 웹사이트 (준비 중)</a> · <a href="https://storybook.eli-design.dev">Storybook</a> · <a href="packages/cli/README.md#컴포넌트-사용하기">컴포넌트 사용 예시</a> · <a href="#함께-개발해요">기여 방법</a>
+<a href="https://eli-design.dev">공식 웹사이트</a> · <a href="https://storybook.eli-design.dev">Storybook</a> · <a href="packages/cli/README.md#컴포넌트-사용하기">컴포넌트 사용 예시</a> · <a href="#함께-개발해요">기여 방법</a>
 </p>
 
 </div>
@@ -114,7 +114,7 @@ flowchart TB
 | 버전을 확인한 지 오래되면 알려주기 | 돼요 |
 | 새 버전 확인하고 올리기 (`/eli-update`) | 하네스·UI 콘텐츠·설치 도구의 버전을 각각 확인하고 하네스를 `harness --update`로 올려요. 설치된 UI 소스를 새 버전으로 옮기는 명령은 아직 없어요 |
 | 필요한 컴포넌트 소스 추가 | `eli-design add`로 하나·여러 개·전체를 선택해요 |
-| 컴포넌트 문서와 토큰 조회 (원격 MCP) | `https://eli-design.dev/mcp`에서 돼요. 현재 소스는 Chip의 세 역할을 한 문서로 통합한 컴포넌트 가이드 32개와 install·font 공통 가이드를 제공하며, 공개 응답 반영은 배포 후 확인해요 |
+| 컴포넌트 문서와 토큰 조회 (원격 MCP) | `https://eli-design.dev/mcp`에서 컴포넌트·토큰·설치·폰트 가이드를 조회해요. 공통 가이드의 로컬 원본과 공개 제공 범위는 [원격 MCP 규격](Agent/mcp-spec.md#구현-상태)에서 확인해요 |
 | 디자인 토큰 만들기, 디자인 시스템 페이지, 코드 점검, 기존 화면 옮기기 | 원격 MCP의 문서·토큰으로 진행해요. 공통 가이드가 없는 단계는 원격 기준 없이 진행했다고 알려줘요. 실제 에이전트에서의 전체 흐름은 아직 확인하지 않았어요 |
 
 준비 중인 단계를 만나면 엘리는 추측해서 진행하지 않고, 할 수 있는 데까지 한 뒤 무엇이 남았는지 알려줘요. 스킬과 훅이 실제 프로젝트에서 처음부터 끝까지 동작하는지는 아직 충분히 확인하지 못했어요.
@@ -128,8 +128,6 @@ flowchart TB
 3. 하네스를 요청했다면 Claude Code·Codex 또는 둘 모두를 선택해 `harness --agent claude|codex|all`을 실행하고 출력된 후속 안내를 따라요. 하네스만 설치할 때 UI init이나 React는 필요하지 않아요.
 4. 하네스를 설치했다면 새 세션을 열지 않고 같은 세션에서 `eli-setup` 스킬을 읽어 서비스 기획 질문과 디자인 시스템 만들기까지 이어가요. `--agent claude`는 `.mcp.json`에 문서 서버를 등록해요. 방금 등록한 MCP 도구는 그 세션에 보이지 않으므로 설치 안내의 조회 스크립트로 같은 문서를 읽어요.
 5. `status --json`과 실제 파일을 대조하고 설치한 것·건너뛴 단계·확인하지 못한 것을 알려요.
-
-기존 `@eli-design/ui` 전체 패키지는 npm에서 삭제됐어요. 신규 설치는 소스 방식으로 안내하고, 기존 프로젝트는 실제 import와 수정 파일을 확인한 뒤 이전해요. 기존 의존성을 임의로 제거하지 않아요.
 
 ## 컴포넌트 사용하기
 
@@ -176,10 +174,6 @@ npx eli-design@latest harness --agent codex
 둘 다 사용하면 `--agent all`을 선택해요. 기존 설정을 보존해 훅을 등록하고 `.eli/harness.json`에 버전과 설치 파일을 기록해요. Codex는 `/hooks`에서 사용자가 훅을 확인·신뢰해야 해요. 실제 에이전트의 스킬 사용과 원격 MCP 동작은 파일 설치 검사와 별도로 확인해요.
 
 CLI 0.2.0은 저장소 이전 뒤로 콘텐츠를 받지 못하고, 하네스만 설치한 프로젝트의 일반 `status` 출력에도 오류가 있어요. 두 문제는 CLI 0.3.1에서 고쳤어요. 지금 npm `latest`는 CLI 0.6.0이에요. 하네스 설치에서 문서 서버까지 등록하고, 설치 기록을 `.eli/` 폴더에 모으고, `harness --update`로 설치한 하네스를 최신으로 옮겨요. `npx eli-design@latest`로 실행해요.
-
-### 기존 전체 패키지에서 이전하기
-
-`@eli-design/ui`는 npm에서 삭제됐어요. 필요한 소스를 CLI로 추가하고 import를 설치된 로컬 파일로 변경해요. 기존 스타일 수정·기능·하네스 설정을 확인한 뒤 의존성을 정리해요. 기존 앱을 자동 전환하거나 수정 소스를 삭제하지 않아요. [컴포넌트 예시](packages/ui/README.md)는 소스 설치 기준으로 제공해요.
 
 ### 다음 설치 릴리스 후보
 
@@ -249,10 +243,17 @@ Storybook은 `http://localhost:6006`에서 열려요. Node.js와 pnpm 버전은 
 | `pnpm test:packaging` | tarball의 공개 경로·SSR·CSS 연결을 확인해요 |
 | `pnpm test:browser` | Chromium에서 상호작용·접근성·계산 스타일을 확인해요 |
 | `pnpm test:browsers` | 브라우저 엔진과 모바일 기기 조건을 함께 확인해요 |
+| `pnpm test:ui:consumer` | CLI로 받은 전체 UI와 폼·키보드·터치 흐름을 확인해요 |
 | `pnpm test:next` | Next.js App Router 소비 환경을 확인해요 |
 | `pnpm test:package-managers` | 지원 패키지 매니저의 설치와 소비 빌드를 확인해요 |
 | `pnpm size` | 패키지 압축 크기·압축 해제 크기·파일 수를 기록해요 |
 | `pnpm size:cli` | 격리된 HTTP 서버에서 CLI 설치 흐름의 콜드·재실행 응답 본문 크기를 측정해요 |
+| `pnpm build:tailwind` | UI 토큰에서 선택형 v3 플러그인·v4 테마·자동 설정 도구를 만들어요 |
+| `pnpm test:tailwind` | 실제 tarball의 정적 설정 분석·충돌·전환·실패 복구를 확인해요 |
+| `pnpm test:tailwind:consumer` | Vite·Next.js의 v3·v4 빌드·SSR·브라우저 스타일을 확인해요 |
+| `pnpm test:tailwind:user-flow` | 빈 프로젝트에서 npm·실제 CLI로 설치한 뒤 화면을 조작해요 |
+| `pnpm test:tailwind:all-components` | 전체 컴포넌트의 Tailwind 유무에 따른 표시와 핵심 동작을 비교해요 |
+| `pnpm test:tailwind:package-managers` | 선택형 패키지의 실제 자동 설치와 PnP를 확인해요 |
 | `pnpm build:registry` | 선택 설치용 목록·항목별 JSON을 생성해요 |
 | `pnpm build:harness` | UI와 별도의 전체 스킬·훅 JSON을 생성해요 |
 | `pnpm build:cli` | UI 콘텐츠를 포함하지 않는 설치 도구를 빌드해요 |
@@ -262,7 +263,7 @@ Storybook은 `http://localhost:6006`에서 열려요. Node.js와 pnpm 버전은 
 | `pnpm test:registry` | JSON 규격·의존 파일·선택 설치 소스의 소비 빌드를 검증해요 |
 | `pnpm check` | 일상 핵심 검증을 순서대로 실행해요 |
 
-전체 검사 범위와 실행 기준은 [검증 지침](Agent/testing.md)에서 확인해요.
+전체 검사 범위와 실행 기준은 [검증 지침](Agent/testing.md)에서 확인해요. `pnpm test:ui:consumer --preview`로 전체 UI와 프로필 폼을 직접 조작할 수 있어요. 실기기 확인 순서는 [실사용 검수](handbook/component-consumer-checklist.md)를 따라요.
 
 ### 프로젝트 구조
 
@@ -272,17 +273,18 @@ ELI/
 ├── handbook/           # 협업 가이드와 점검 기록
 ├── apps/docs/          # Foundation·컴포넌트 문서와 원격 MCP의 Next.js 앱
 ├── apps/storybook/     # 컴포넌트 개발·디자인 확인 앱
-├── packages/ui/        # 선택 설치·기존 전체 패키지가 공유하는 UI 원본
+├── packages/ui/        # 선택 설치 콘텐츠·내부 빌드의 UI 원본
 ├── packages/registry/  # 선택 설치 데이터의 생성 정책·JSON 규격
 ├── packages/cli/       # 선택한 UI 소스를 추가하는 eli-design 실행 도구
+├── packages/tailwind/  # 선택형 Tailwind v3·v4 토큰 연동·자동 설정 도구
 ├── packages/harness/   # 독립 버전의 스킬·훅과 선택 설치 JSON 규격
 ├── scripts/            # 빌드와 패키지 검사 도구
 └── tests/              # 소비 환경·브라우저·성능·하네스 검사
 ```
 
-사용자 배포는 CLI를 통한 소스 설치로 통일하며 기존 전체 UI 패키지는 npm에서 삭제됐어요. UI 원본과 현재 내부 workspace 연결은 유지하고 하네스는 독립 콘텐츠로 선택 설치해요. Storybook과 테스트 도구는 배포 패키지에 포함하지 않아요. 엘리의 스킬과 훅은 [하네스 지침](Agent/harness.md), 원격 MCP는 [원격 MCP 규격](Agent/mcp-spec.md), 전체 구조는 [프로젝트 구조 지침](Agent/architecture.md)에서 확인해요.
+사용자는 CLI로 컴포넌트 소스를 추가하고 하네스는 독립 콘텐츠로 선택 설치해요. UI 원본과 내부 workspace는 저장소에서 관리해요. Storybook과 테스트 도구는 배포 패키지에 포함하지 않아요. 엘리의 스킬과 훅은 [하네스 지침](Agent/harness.md), 원격 MCP는 [원격 MCP 규격](Agent/mcp-spec.md), 전체 구조는 [프로젝트 구조 지침](Agent/architecture.md)에서 확인해요.
 
-문서 웹사이트는 [프론트엔드 안내](apps/docs/frontend/README.md)에 따라 ELI 소스를 선택 설치해 공통 UI·Foundation·컴포넌트 상세 페이지 25개를 구현했어요. `pnpm dev:docs`로 로컬 상세 페이지를 확인하고 공통 UI는 Storybook의 `문서 웹사이트` 그룹에서 검수해요. 모바일 메뉴·검색과 필터 오버레이를 연결했으며 홈페이지·데스크톱 검색·공개 웹사이트 배포는 준비 중이에요.
+문서 웹사이트는 [프론트엔드 안내](apps/docs/frontend/README.md)에 따라 ELI 소스를 선택 설치해 공통 UI·Foundation·컴포넌트 상세 페이지 25개를 구현했어요. `pnpm dev:docs`로 로컬 상세 페이지를 확인하고 공통 UI는 Storybook의 `문서 웹사이트` 그룹에서 검수해요. 대표 문서는 공개 사이트에서 확인할 수 있어요. [공개 배포 확인 범위](Agent/architecture.md#저장소와-공개-주소를-구분해요)
 
 디자이너 문서는 원문을 보존하고 코드와 대조한 가이드 JSON으로 관리해요. MCP의 데이터 생성·조회 도구는 구현되어 있으며 승인한 가이드의 내용만 응답에 제공해요. 새 문서의 검토 상태와 검증 범위는 [컴포넌트 가이드·검토 현황](handbook/component-guide-json.md)에서 확인해요. 사용자용 문서 사이트와 하네스의 실제 사용 흐름 검증은 별도로 진행해요.
 
@@ -292,7 +294,7 @@ ELI/
 
 - npm 게시 자동화
 - 원격 MCP의 버전별 문서 조회
-- 문서 사이트의 홈 디자인·데스크톱 검색과 공개 웹페이지 배포 확인
+- 문서 사이트의 홈 디자인과 데스크톱 검색
 - 버전을 올릴 때 바뀐 API를 찾아 주는 업그레이드 안내
 
 예정된 기능을 현재 사용할 수 있는 기능처럼 안내하지 않아요. 논의 중인 개선안은 [개선 제안](handbook/improvements.md)에서 확인할 수 있어요.
@@ -313,3 +315,7 @@ ELI/
 ELI의 코드와 문서는 [MIT 라이선스](LICENSE)예요. 상업적 사용, 수정, 재배포가 모두 가능해요.
 
 ELI의 이름, 로고, 마스코트 캐릭터 "엘리"는 MIT 라이선스의 대상이 아니에요. 사용 기준은 [브랜드 사용 안내](TRADEMARKS.md)에서 확인해요.
+
+## Tailwind 선택형 연동 준비
+
+`@eli-design/tailwind`는 기존 Tailwind v3·v4 앱에 ELI 토큰 클래스와 설정을 자동 연결하는 미게시 후보예요. 기본 eli-design에는 포함되지 않아요. 제공 기능·지원 범위·게시 후 명령은 [선택형 연동 안내](packages/tailwind/README.md)를 참고해요.

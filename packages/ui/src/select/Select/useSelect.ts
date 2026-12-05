@@ -13,6 +13,8 @@ interface UseSelectOptions {
   value: SelectProps['value'];
 }
 
+type InitialFocus = 'first' | 'last' | 'selected';
+
 /* 선택 상태와 키보드·포커스 상호작용을 관리해요. */
 export function useSelect({
   defaultValue,
@@ -27,7 +29,6 @@ export function useSelect({
   const [internalValue, setInternalValue] = useState(defaultValue);
   const [internalOpen, setIsOpen] = useState(false);
   const isOpen = !disabled && internalOpen;
-  useEffect(() => { if (disabled) setIsOpen(false); }, [disabled]);
   const selectedValue = value ?? internalValue;
   const selectedOption = options.find(option => option.value === selectedValue);
 
@@ -40,15 +41,25 @@ export function useSelect({
   /* 옵션 목록과 선택 버튼의 포커스를 관리하는 참조 */
   const menuRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const pendingFocus = useRef<{ frame: number; position: InitialFocus } | null>(null);
 
-  /* 선택 버튼으로 목록을 열고 닫아요. */
-  const handleTriggerClick: MouseEventHandler<HTMLButtonElement> = () => {
-    if (!disabled) setIsOpen(current => !current);
+  /* 늦게 실행된 초기 포커스가 다음 키 입력이나 닫기 동작을 덮어쓰지 않게 해요. */
+  const cancelPendingFocus = () => {
+    if (pendingFocus.current) cancelAnimationFrame(pendingFocus.current.frame);
+    pendingFocus.current = null;
   };
+  useEffect(() => {
+    if (disabled) {
+      cancelPendingFocus();
+      setIsOpen(false);
+    }
+  }, [disabled]);
+  useEffect(() => () => cancelPendingFocus(), []);
 
   /* 값을 반영한 뒤 목록을 닫고 선택 버튼으로 포커스를 돌려요. */
   const handleOptionClick = (nextValue: string) => {
     if (disabled || !options.some(option => option.value === nextValue && !option.disabled)) return;
+    cancelPendingFocus();
     if (value === undefined) setInternalValue(nextValue);
     onValueChange?.(nextValue);
     setIsOpen(false);
@@ -56,27 +67,37 @@ export function useSelect({
   };
 
   /* 현재 Select 안에서 이동할 옵션을 찾아 포커스해요. */
-  const focusOption = (position: 'first' | 'last' | 'next' | 'previous') => {
+  const focusOption = (position: InitialFocus | 'next' | 'previous') => {
     const optionElements = Array.from(
       menuRef.current?.querySelectorAll<HTMLButtonElement>('[role="option"]:not(:disabled)') ?? [],
     );
+    const initialIndex = (initial: InitialFocus) => {
+      if (initial === 'last') return optionElements.length - 1;
+      if (initial === 'selected') return Math.max(0, optionElements.findIndex(option => option.getAttribute('aria-selected') === 'true'));
+      return 0;
+    };
+    const active = menuRef.current?.ownerDocument.activeElement;
+    let focusedIndex = optionElements.findIndex(option => option === active);
+    // 초기 포커스가 아직 예약 중이면 그 위치를 기준으로 연속 방향키를 처리해요.
+    if (focusedIndex === -1 && pendingFocus.current) {
+      focusedIndex = initialIndex(pendingFocus.current.position);
+    }
+    cancelPendingFocus();
     if (optionElements.length === 0) return;
-
-    const focusedIndex = optionElements.indexOf(document.activeElement as HTMLButtonElement);
     const nextIndex =
-      position === 'first'
-        ? 0
-        : position === 'last'
-          ? optionElements.length - 1
-          : position === 'next'
-            ? Math.min(focusedIndex + 1, optionElements.length - 1)
-            : Math.max(focusedIndex - 1, 0);
+      position === 'next'
+        ? Math.min(focusedIndex + 1, optionElements.length - 1)
+        : position === 'previous'
+          ? Math.max(focusedIndex - 1, 0)
+          : initialIndex(position);
 
-    optionElements[nextIndex]?.focus();
+    const nextOption = optionElements[nextIndex];
+    nextOption?.focus();
+    return nextOption;
   };
 
-  /* 목록을 연 다음 렌더링된 첫 번째 또는 마지막 옵션으로 이동해요. */
-  const openAndFocus = (position: 'first' | 'last') => {
+  /* 목록이 렌더링된 뒤 키에 맞는 옵션으로 이동해요. */
+  const openAndFocus = (position: InitialFocus) => {
     if (disabled) return;
     if (isOpen) {
       focusOption(position);
@@ -84,16 +105,41 @@ export function useSelect({
     }
 
     setIsOpen(true);
-    requestAnimationFrame(() => focusOption(position));
+    cancelPendingFocus();
+    const frame = requestAnimationFrame(() => {
+      if (pendingFocus.current?.frame !== frame) return;
+      pendingFocus.current = null;
+      focusOption(position);
+    });
+    pendingFocus.current = { frame, position };
+  };
+
+  /* 키보드나 보조 기술로 열면 현재 선택을 바로 탐색할 수 있게 해요. */
+  const handleTriggerClick: MouseEventHandler<HTMLButtonElement> = event => {
+    if (disabled) return;
+    if (!isOpen && event.detail === 0) {
+      openAndFocus('selected');
+      return;
+    }
+    cancelPendingFocus();
+    setIsOpen(!isOpen);
   };
 
   /* Select의 방향키 이동과 닫기 동작을 처리해요. */
   const handleKeyDown: KeyboardEventHandler<HTMLDivElement> = event => {
     onKeyDown?.(event);
-    if (event.defaultPrevented || disabled) return;
+    if (event.defaultPrevented || event.nativeEvent.isComposing || disabled) return;
+
+    // 열기 직후 아직 트리거에 포커스가 있어도 연속 입력은 예정된 옵션에 적용해요.
+    if (isOpen && event.target === triggerRef.current && pendingFocus.current && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      focusOption(pendingFocus.current.position)?.click();
+      return;
+    }
 
     if (event.key === 'Escape' && isOpen) {
       event.preventDefault();
+      cancelPendingFocus();
       setIsOpen(false);
       triggerRef.current?.focus();
       return;
@@ -125,7 +171,10 @@ export function useSelect({
   /* Select 바깥으로 포커스가 이동하면 목록을 닫아요. */
   const handleBlur: FocusEventHandler<HTMLDivElement> = event => {
     onBlur?.(event);
-    if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
+    if (!event.currentTarget.contains(event.relatedTarget)) {
+      cancelPendingFocus();
+      setIsOpen(false);
+    }
   };
 
   return {

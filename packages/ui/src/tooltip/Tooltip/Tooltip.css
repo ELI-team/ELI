@@ -1,6 +1,6 @@
 @import '../../tokens/index.css';
 
-@layer components {
+@layer components.eli {
 /* 툴팁 영역 */
 .eli-tooltip {
   box-sizing: border-box;

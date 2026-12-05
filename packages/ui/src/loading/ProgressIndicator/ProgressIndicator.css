@@ -29,7 +29,7 @@
   }
 }
 
-@layer components {
+@layer components.eli {
   /* 공통 Track */
   .eli-progress-indicator {
     position: relative;
@@ -68,7 +68,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  @layer components {
+  @layer components.eli {
     .eli-progress-indicator[data-state='indeterminate'] .eli-progress-indicator__active {
       width: 40%;
       translate: 0 0;

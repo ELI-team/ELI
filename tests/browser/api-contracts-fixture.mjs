@@ -1,5 +1,8 @@
+import { popupKeyboardFixture } from './popup-keyboard.mjs';
+
 /** 입력·선택·진행률의 공개 계약을 패키지와 소스 설치 양쪽에서 확인해요. */
 export const apiContractsFixture = `
+${popupKeyboardFixture}
 function SnackBarFixture() {
   const [open, setOpen] = useState(false);
   const [duration, setDuration] = useState(5000);
@@ -93,6 +96,7 @@ function ApiContractsFixture() {
     <NavigationBarGlass aria-label="글래스 이동" items={stableItems} onValueChange={setChanges} />
     <section aria-label="FAB 검증" style={{ position: 'relative', height: 240, flexShrink: 0 }}><FabMenu style={{ position: 'absolute', right: 0, bottom: 0 }} label="비활성 메뉴" defaultExpanded items={[{ id: 'disabled', label: '차단 액션', disabled: true, onClick: () => setChanges('차단 실패') }, { id: 'enabled', label: '허용 액션', onClick: () => setChanges('허용') }]} /></section>
     <output data-testid="api-changes">{changes}</output>
+    <PopupKeyboardFixture />
     <section aria-label="진행률 검증">
       {[37, -5, 130, NaN, Infinity, undefined].map((progress, index) => <div key={index} style={{ width: 200 }}><ProgressIndicator aria-label={'막대 ' + index} progress={progress} /><LoadingIndicator aria-label={'원형 ' + index} progress={progress} /></div>)}
     </section>

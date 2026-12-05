@@ -51,7 +51,7 @@ execFileSync(process.execPath, [join(root, 'node_modules/typescript/bin/tsc'), '
 await build({ root: vite, configFile: false, logLevel: 'error', build: { minify: true } });
 const cssDirectory = join(vite, 'dist/assets');
 const css = (await Promise.all((await readdir(cssDirectory)).filter(file => file.endsWith('.css')).map(file => readFile(join(cssDirectory, file), 'utf8')))).join('\n');
-for (const selector of ['.eli-button', '.eli-modal', '.eli-select', '.eli-fab-menu', '.eli-text-field', '--eli-color-blue-500:', '@layer components']) assert.ok(css.includes(selector), selector);
+for (const selector of ['.eli-button', '.eli-modal', '.eli-select', '.eli-fab-menu', '.eli-text-field', '--eli-color-blue-500:', '@layer components.eli']) assert.ok(css.includes(selector), selector);
 console.log(`선택 설치 소스 ${index.items.filter(item => item.kind === 'component').length}개 전체의 타입·Vite·CSS 연결 검증을 통과했어요.`);
 
 const next = join(work, 'next');
