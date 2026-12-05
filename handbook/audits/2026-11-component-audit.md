@@ -88,9 +88,15 @@ Chip·FilterChip·RemovableChip·FabMenuSegment·Tooltip은 디자인에서 정�
 
 2026년 11월 2일에 Playwright 1.64.1의 Chromium과 axe-core 4.14.0으로 실제 tarball 소비 화면을 검사했어요. 색상 대비를 제외한 자동 검사 규칙은 모두 통과해야 해요.
 
-색상 대비는 현재 디자인 토큰을 사용하는 14개 요소에서 개선이 필요해요. Button 1개, Chip 계열 3개, FAB 1개, MenuItem 단축키 1개, NavigationBar 2개, NavigationDrawer 2개, SegmentControl 1개, Slider 3개예요. 디자인 값을 임의로 바꾸지 않고 디자이너와 토큰·상태별 대비를 합의할 때까지 이 수를 임시 기준선으로 고정해요.
+2026년 11월 최초 검사에서 대비 개선 대상 14개를 기록했어요. Button 1개, Chip 계열 3개, FAB 1개, MenuItem 단축키 1개, NavigationBar 2개, NavigationDrawer 2개, SegmentControl 1개, Slider 3개예요.
 
-자동 검사는 색상 대비 위반이 14개보다 늘거나 줄어도 실패해요. 변경이 의도된 경우 대상과 이유를 확인한 뒤 이 보고서와 검증 코드를 함께 갱신해요. 이 기준선은 접근성 검사를 통과했다는 뜻이 아니며, 배포 전 해결하거나 지원 범위와 남은 위험을 명확히 합의해야 해요.
+2026년 12월 3일 같은 Chromium 소비 화면에서 14개를 다시 확인하고, 개수 비교를 검수 예시·구성 요소·내용 비교로 강화했어요. 개수가 같아도 대상이 바뀌면 자동 검사가 실패해요. 대비를 개선할 때 해결된 대상과 근거를 검증 코드 및 감사 기록에 함께 남겨요.
+
+### macOS Safari 전체 소스 소비 검수
+
+2026년 12월 4일 macOS Safari 27.0.1에서 CLI로 설치한 UI 후보 0.4.0의 공개 항목 32개를 검수했어요. 실제 Safari 앱에서 기본 렌더링·CSS·Pretendard 로딩과 항목별 동작을 검사했어요. Drawer가 접히는 중 axe의 `aria-hidden-focus`에 걸린 하위 목록 3곳을 확인해, 닫힘 상태에 `inert`를 적용하고 접기 모션을 유지했어요.
+
+새 CLI 설치 빌드에서 32개가 모두 통과했어요. 색상 대비를 제외한 axe 위반, 브라우저 실행 오류 및 데스크톱 가로 넘침은 0건이었어요. 항목별 결과는 로컬 `.artifacts/safari-desktop/report.json`에 남겼어요. iOS Safari 실기기와 화면 낭독기는 별도 범위예요.
 
 ## 상호작용 성능 기준선
 
