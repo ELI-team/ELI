@@ -113,6 +113,16 @@ Chrome·Edge의 Chromium, Safari 계열의 WebKit과 Firefox에서 같은 공개
 
 모바일에서는 좁은 화면, 터치 입력, 가상 키보드와 화면 확대를 고려해요. `hover`가 없거나 포인터가 정밀하지 않은 환경에서도 선택·열기·닫기·입력이 가능해야 해요. 브라우저별 자동 검사와 실제 Android·iOS 확인 범위는 [검증 기준](testing.md#브라우저와-모바일-환경을-구분해-확인해요)을 따라요.
 
+## 모바일 Glass는 주요 조작 영역에 사용해요
+
+모바일 웹에서 콘텐츠 위에 떠 있는 내비게이션과 주요 조작 영역에 Glass를 제한적으로 사용해요. 일반 카드·본문·입력 폼에는 기존 표면 토큰을 사용해요. 배경의 밝기가 자주 바뀌거나 텍스트가 많으면 가독성을 우선하는 표면을 선택해요. 투명도가 높은 표면은 사진이나 영상이 중요한 곳에서 대비를 확보할 수 있을 때 검토해요. Apple의 `regular`와 `clear`는 이 선택에 참고하고, 공개 variant 이름과 블러·색·투명도·모션 값은 합의한 시안을 기준으로 정해요. [Apple HIG Materials](https://developer.apple.com/design/human-interface-guidelines/materials) · [Apple Liquid Glass 적용 안내](https://developer.apple.com/documentation/TechnologyOverviews/adopting-liquid-glass)
+
+ELI 토큰으로 불투명 표면과 전경색을 먼저 지정해요. `@supports`에서 표준 또는 접두사 속성의 지원을 확인한 뒤 반투명 배경과 `backdrop-filter`를 함께 적용해요. Safari 호환이 필요하면 `-webkit-backdrop-filter`를 표준 선언 앞에 두어요. 굴절과 하이라이트는 장식 레이어에 두고 포인터 조작이나 선택·포커스 표시를 가리지 않게 해요. [WebKit의 backdrop-filter 지원 안내](https://webkit.org/blog/15865/webkit-features-in-safari-18-0/#backdrop-filter)
+
+브라우저가 `prefers-reduced-transparency: reduce` 또는 `prefers-contrast: more`를 전달하면 불투명 표면을 적용하고 장식 효과를 줄여요. `prefers-reduced-motion: reduce`에서는 장식용 확대·늘어남을 줄이면서 상태 변경은 즉시 표시해요. 해당 설정을 읽을 수 있는지와 관계없이 실제 배경과 합성된 표면에서 일반 텍스트는 4.5:1, 큰 텍스트와 컨트롤을 식별하는 데 필요한 아이콘·상태 표시는 3:1 이상의 대비를 확보해요. 블러는 필요한 면적에만 적용하고 스크롤 중 블러값을 연속으로 바꾸지 않아요. [WCAG 2.2](https://www.w3.org/TR/WCAG22/#contrast-minimum) · [비텍스트 대비](https://www.w3.org/TR/WCAG22/#non-text-contrast) · [Chrome의 투명도 감소 지원 안내](https://developer.chrome.com/blog/new-in-chrome-118#prefers-reduced-transparency)
+
+시안은 [디자이너 협업 가이드](../handbook/designer-guide.md#glass-시안의-사용-조건을-합의해요)에 따라 합의하고, 후속 구현은 [모바일 Glass 검수](testing.md#모바일-glass를-실기기에서-확인해요)에 따라 확인해요.
+
 ## 빠른 동작을 기본값으로 제공해요
 
 컴포넌트는 작은 예시뿐 아니라 합의한 현실적인 사용 범위에서도 빠르게 반응해야 해요. 긴 목록, 반복 렌더링, 잦은 DOM 탐색과 다수 요소의 동시 애니메이션이 메인 스레드에 주는 비용을 고려해요. 패키지 다운로드 용량이 작다는 사실을 상호작용 성능이 빠르다는 근거로 사용하지 않아요.
