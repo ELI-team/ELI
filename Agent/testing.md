@@ -240,3 +240,9 @@ Cloudflare 대시보드에서 **Workers & Pages → eli-lds-storybook → Settin
 [연동 기준](tailwind.md)을 바꾸면 `pnpm test:tailwind`로 정적 설정 분석·중복 방지·사용자 수정 보존·업그레이드·실패 복구를 확인해요. `pnpm test:tailwind:consumer`는 실제 UI JSON과 연동 tarball을 사용하는 Vite·Next.js의 빌드·타입·SSR·hydration과 Chromium·WebKit 계산 스타일을 확인해요. `pnpm test:tailwind:package-managers`는 같은 tarball의 npm·pnpm·Yarn Classic·Yarn Modern node-modules/PnP·Bun 설치·버전 감지를 확인해요.
 
 최소·최신 검사 버전, 기본·상태·반응형 클래스, 투명도·타이포그래피·사용자 prefix·theme·플러그인, Preflight와 CSS 로딩 순서, 일반 CSS·CSS Modules를 구분해 검사해요. 파서·설정 도구가 브라우저 번들에 없고 기본 CLI가 달라지지 않았는지도 확인해요. tarball·설정 실행 파일·생성 CSS의 크기를 각각 기록하며 실제 모바일 기기 검수를 자동 검사로 대신하지 않아요.
+
+## React Native 설치와 실기기를 확인해요
+
+[네이티브 구조 기준](native.md)에 따라 `pnpm test:native`로 공개 항목의 타입과 조립 설치, 웹·네이티브 경로 분리와 충돌을 검증해요. 앱 루트별 기본 경로와 두 플랫폼의 동일 앱 설치를 포함해요. 웹 CLI 계약 변경도 함께 검사해요.
+
+실제 설치 소스로 Expo와 bare React Native의 iOS·Android 앱을 빌드해요. Glass 선택 모듈을 연결한 빌드와 기본 불투명 표면을 각각 검수해요. 실기기에서 iOS 26 미만과 Android 12 이상의 블러, 밝은·어두운·사진 배경의 대비, 화면 회전, 스크롤, safe area와 보조 설정을 확인해요. 탭과 드래그, 입력 지우기, Slider 터치, Drawer·FAB·Modal 닫기와 포커스 복귀, Android 뒤로 가기, VoiceOver·TalkBack, 글자 확대와 키보드를 검사해요. 빌드·가상 기기·실기기 결과를 구분하고 기기와 OS 버전을 기록해요.

@@ -76,6 +76,10 @@ props는 get_props에서 필요한 이름만 조회해요. 이 도구는 직접 
 - 자동화는 종료 코드와 JSON의 ok를 함께 확인해요. 실패했는데 설치 완료로 기록하지 않아요.
 - 소스 추가 뒤 소비 앱의 타입·빌드·브라우저에서 이벤트와 CSS 연결을 확인해요. 원본 소스·문서 버전·실제 설치 경로가 맞아야 해요.
 
+## React Native는 미게시 후보예요
+
+네이티브를 지원하는 개발 CLI에서는 `list --platform native`, `add button --platform native`, `status --platform native --json`을 사용해요. 대상 앱 루트에 웹과 같은 기본 설치 폴더를 사용해요. 한 앱에 두 플랫폼을 함께 설치하면 두 번째 플랫폼의 최초 추가에서 별도 `--dir`을 지정해요. 설치 결과의 로컬 경로와 네이티브 타입을 확인해 import와 props를 결정해요. 일반 동작은 `onPress`, 입력은 `onChangeText`를 사용하며, 내비게이션의 실제 화면 이동은 앱에서 연결해요. 게시 여부와 실기기 지원 범위 확인 후 공개 명령을 안내해요.
+
 ## 하네스는 따로 선택해요
 
 원하는 에이전트를 정한 뒤 `harness --agent claude`, `harness --agent codex` 또는 `harness --agent all`로 설치해요. 위 표에서 선택한 실행 도구 명령에 harness 인자를 사용해요. 하네스만 설치할 때 UI init이나 React가 필요하지 않아요.

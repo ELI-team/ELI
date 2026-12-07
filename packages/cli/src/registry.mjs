@@ -74,13 +74,13 @@ export async function readResource(url, downloads) {
 }
 
 /** 콘텐츠 버전을 명시하면 이동하는 latest 대신 같은 Release의 파일만 사용해요. */
-export function releaseRegistry(version) {
+export function releaseRegistry(version, platform = 'web') {
   ensure(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(version), 'INVALID_ARGUMENT', '콘텐츠 버전을 숫자로 지정해요.');
-  return `https://github.com/ELI-team/ELI/releases/download/v${version}/registry.json`;
+  return `https://github.com/ELI-team/ELI/releases/download/${platform === 'native' ? 'native-' : ''}v${version}/registry.json`;
 }
 
-export async function latestRegistry(downloads) {
-  return latestRelease(downloads, 'v', 'registry.json');
+export async function latestRegistry(downloads, platform = 'web') {
+  return latestRelease(downloads, platform === 'native' ? 'native-v' : 'v', 'registry.json');
 }
 
 /** UI·하네스·도구의 Release를 태그와 asset 이름으로 구분해 잘못된 콘텐츠를 선택하지 않아요. */
@@ -100,9 +100,10 @@ export async function loadRegistry(url, expected = {}) {
   const indexHash = hash(bytes);
   const index = parseJson(bytes.toString('utf8'), '레지스트리');
   ensure(matches(index, schema.$defs.index, schema) && semver.valid(index.version), 'INVALID_DATA', '지원하는 레지스트리 v1/v2 목록이 아니에요.');
+  ensure((index.platform ?? 'web') === (expected.platform ?? 'web'), 'PLATFORM_MISMATCH', '선택한 플랫폼과 레지스트리가 일치하지 않아요.');
   const location = new URL(url);
   // 이전 저장소 주소가 남은 설치 기록도 태그와 콘텐츠 버전의 대조를 유지해요.
-  const tag = location.hostname === 'github.com' && location.pathname.match(/^\/(?:ELI-team|ELI-LDS)\/ELI\/releases\/download\/v([^/]+)\/registry\.json$/)?.[1];
+  const tag = location.hostname === 'github.com' && location.pathname.match(/^\/(?:ELI-team|ELI-LDS)\/ELI\/releases\/download\/(?:native-)?v([^/]+)\/registry\.json$/)?.[1];
   ensure(!tag || tag === index.version, 'VERSION_MISMATCH', 'GitHub Release 태그와 콘텐츠 버전이 달라요.');
   ensure(!expected.version || index.version === expected.version, 'VERSION_MISMATCH', '설치된 UI와 콘텐츠 버전이 달라요.');
   ensure(!expected.sha256 || indexHash === expected.sha256, 'INTEGRITY_MISMATCH', '고정한 레지스트리 목록이 변경됐어요.');

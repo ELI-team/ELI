@@ -8,13 +8,17 @@ on:
       - 'pnpm-lock.yaml'
       - 'tsconfig.base.json'
       - 'packages/ui/**'
+      - 'packages/ui-native/**'
+      - 'packages/native-glass/**'
       - 'packages/registry/**'
       - 'packages/cli/**'
       - 'packages/harness/**'
       - 'scripts/build-registry.mjs'
+      - 'scripts/build-native-registry.mjs'
       - 'scripts/build-cli.mjs'
       - 'scripts/build-harness.mjs'
       - 'tests/registry/**'
+      - 'tests/native/**'
       - 'tests/browser/**'
       - 'tests/cli/**'
       - 'tests/harness/**'
@@ -39,6 +43,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium firefox webkit
       - run: pnpm test:registry
+      - run: pnpm test:native
       - run: pnpm test:harness
       - run: pnpm test:cli
       - run: pnpm test:cli:consumer

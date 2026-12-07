@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "module": "preserve", "lib": ["ES2022"], "types": ["react"], "noEmit": true },
+  "include": ["src"]
+}
