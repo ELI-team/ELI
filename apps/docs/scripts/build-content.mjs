@@ -238,12 +238,20 @@ export function generateContent({ guidesDirectory = join(docs, 'content/source/g
 
   const registered = [...items.values()].filter(item => item.kind === 'component');
   const componentGuides = loadGuides(componentsDirectory, registered, repository);
+  const installedUi = JSON.parse(readFileSync(join(docs, '.eli/config.json'), 'utf8'));
   // 가이드가 없거나 검토 전인 공개 컴포넌트도 목록·props에는 나와요. 없는 사용 기준을 만들어 채우지 않아요.
   const components = registered
     .map(item => {
       const guide = componentGuides.get(item.id);
       const approved = approvedGuide(guide);
-      return { name: item.name, id: item.id, description: approved?.summary ?? item.description, status: guide?.status ?? null, entry: item.entry, sections: approved ? renderSections(approved) : {}, ...parseProps(item.name, filesOf(item.id)) };
+      // Badge의 호환성 변경은 독스 설치본과 승인 가이드를 올릴 때 함께 공개해요.
+      const files = item.id === 'badge' && installedUi.version === '0.3.0'
+        ? [item.entry.path, 'badge/Badge.types.ts'].map(path => ({
+          path,
+          content: readFileSync(join(docs, installedUi.directory, path), 'utf8'),
+        }))
+        : filesOf(item.id);
+      return { name: item.name, id: item.id, description: approved?.summary ?? item.description, status: guide?.status ?? null, entry: item.entry, sections: approved ? renderSections(approved) : {}, ...parseProps(item.name, files) };
     })
     .sort((a, b) => a.name.localeCompare(b.name, 'en'));
 
