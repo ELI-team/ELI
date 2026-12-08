@@ -11,7 +11,7 @@ const typographyClassNames = {
  * 짧은 상태나 분류를 작은 라벨로 표시해요.
  *
  * @example 빠른 사용
- * `<Badge size="medium" type="success">완료</Badge>`
+ * `<Badge label="완료" size="medium" type="success" />`
  *
  * ### 주요 설정
  * - `size`: `medium`(기본값), `large`
@@ -22,7 +22,7 @@ const typographyClassNames = {
  * - `error`, `success`, `caution`: 오류·성공·주의 결과
  *
  * ### 내용과 동작
- * - `children`: 배지에 표시할 내용
+ * - `label`: 배지에 표시할 짧은 문구
  *
  * ### 스타일 변경
  * - `className`: 루트 `span`에 외부 클래스를 전달해요.
@@ -30,7 +30,7 @@ const typographyClassNames = {
  */
 export function Badge(props: BadgeProps) {
   const {
-    children,
+    label,
     size = 'medium',
     type = 'neutral',
     className,
@@ -43,7 +43,7 @@ export function Badge(props: BadgeProps) {
 
   return (
     <span {...badgeProps} className={badgeClassName} data-size={size} data-type={type}>
-      {children}
+      {label}
     </span>
   );
 }

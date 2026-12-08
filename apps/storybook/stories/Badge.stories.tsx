@@ -14,15 +14,15 @@ const meta = {
   title: '컴포넌트/Badge',
   component: Badge,
   args: {
-    children: 'ELI 라이브러리',
+    label: 'ELI 라이브러리',
     size: 'medium',
     type: 'neutral',
   },
   argTypes: {
-    children: {
+    label: {
       name: '텍스트',
       control: 'text',
-      description: '배지에 표시할 내용이에요.',
+      description: '배지에 표시할 짧은 상태나 분류 문구예요.',
     },
     size: {
       name: '크기',
@@ -54,9 +54,7 @@ export const Overview: Story = {
             {sizes.map(size => (
               <div key={size} style={{ display: 'grid', gap: 4 }}>
                 <span style={{ color: '#8b98aa', fontSize: 11 }}>{sizeNames[size]}</span>
-                <Badge size={size} type={type}>
-                  ELI 라이브러리
-                </Badge>
+                <Badge label="ELI 라이브러리" size={size} type={type} />
               </div>
             ))}
           </div>
