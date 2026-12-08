@@ -148,5 +148,13 @@ type PublicProps = ${names.map(name => `import('react').ComponentProps<typeof ${
 type HasRawHTML<T> = T extends unknown ? ('dangerouslySetInnerHTML' extends keyof T ? true : false) : never;
 const publicHtmlContract: HasRawHTML<PublicProps> extends false ? true : never = true;
 void publicHtmlContract;
+${names.includes('Badge') ? `
+// @ts-expect-error 배지 문구는 필수예요.
+<Badge />;
+// @ts-expect-error label은 문자열로만 전달해요.
+<Badge label={42} />;
+// @ts-expect-error 기존 children 사용법을 새 소스에서 허용하지 않아요.
+<Badge label="완료">다른 문구</Badge>;
+` : ''}
 `;
 }
