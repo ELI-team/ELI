@@ -145,6 +145,14 @@ try {
         }
         const basic = page.locator('section[aria-labelledby="usage"]');
         await expect(page.locator('.doc-example__preview')).toHaveCount(document.examples.length);
+        const previewCases = page.locator('.doc-example__preview .doc-preview-case');
+        if (id === 'text-field') {
+          await expect(previewCases.locator(':scope > code')).toHaveText(['error', 'success', 'disabled']);
+        }
+        assert.ok(await previewCases.evaluateAll(cases => cases.every(previewCase => {
+          const [label, preview] = previewCase.children;
+          return label?.tagName === 'CODE' && preview && label.getBoundingClientRect().bottom <= preview.getBoundingClientRect().top;
+        })), `${id}: 비교 이름은 각 미리보기 위에 표시해요.`);
         await expect(basic.getByRole('button', { name: '코드 보기', exact: true })).toHaveCount(`${document.importCode}\n\n${document.examples[0].code}`.split('\n').length > 6 ? 1 : 0);
         await basic.getByRole('button', { name: '기본 사용 핵심 코드 복사', exact: true }).click();
         assert.equal(await page.evaluate(() => window.__copies.at(-1)), `${document.importCode}\n\n${document.examples[0].code}`);
