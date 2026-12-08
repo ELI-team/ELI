@@ -37,7 +37,9 @@ async function generateTokens() {
   const tokens = Object.fromEntries([...raw.keys()].filter(name =>
     /^(?:foreground-|background-|border-|effect-|layout-scale-|font-size-(?:body|label)-)/.test(name),
   ).map(name => [name, get(name)]));
-  await writeFile(resolve(sourceRoot, 'tokens/generated.ts'), `// 기존 ELI CSS 토큰에서 생성해요.\nexport const tokens = ${JSON.stringify(tokens, null, 2)} as const;\n`);
+  const tokenDirectory = resolve(sourceRoot, 'tokens');
+  await mkdir(tokenDirectory, { recursive: true });
+  await writeFile(resolve(tokenDirectory, 'generated.ts'), `// 기존 ELI CSS 토큰에서 생성해요.\nexport const tokens = ${JSON.stringify(tokens, null, 2)} as const;\n`);
 }
 
 export async function buildNativeRegistry() {
