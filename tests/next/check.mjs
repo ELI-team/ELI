@@ -170,7 +170,7 @@ export default function Page() {
     <main>
       <h1>ELI Next.js 검증</h1>
       <Alert status="success" title="서버 컴포넌트 알림" />
-      <Badge>서버 배지</Badge>
+      <Badge label="서버 배지" />
       <Tooltip>서버 도움말</Tooltip>
       <Button label="서버에서 렌더링한 버튼" />
       <IconButton aria-label="서버 아이콘 버튼" />

@@ -19,7 +19,7 @@
 - `DocExample`: 설명·실제 미리보기·핵심 코드·필요한 전체 실행 예시
 - `InstallationSection`: 패키지 매니저 탭과 컴포넌트 추가 명령
 - `PropsReference`: 조회한 속성·타입·기본값·설명
-- `DocPreviewCase`: 비교 UI마다 해당 허용 값을 함께 표시
+- `DocPreviewCase`: 상태·속성값을 각 비교 미리보기 위에 표시
 - `DocToc`: 같은 섹션 정의로 만든 목차
 - `DocGuidance`: 권장·피할 상황과 상황별 속성 조합
 - `DocComposition`: 조립 부품과 직접 배치·자동 구성 관계를 보여주는 시각적 구성도

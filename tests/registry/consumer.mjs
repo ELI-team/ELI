@@ -109,7 +109,7 @@ import { TextField } from '../ui/text-field';
 import { TextArea } from '../ui/textarea';
 import { Slider } from '../ui/slider';
 import { Radio } from '../ui/radio';
-export default function Page() { return <main><h1>ELI 소스 설치 검증</h1><Badge>서버 배지</Badge><Modal open={false} title="소스 모달" style={{ display: 'none' }} /><LoadingIndicator aria-label="소스 진행" /><TextField /><TextArea /><Slider aria-label="소스 값" /><Radio aria-label="소스 라디오" value="first" /><Client /></main>; }`);
+export default function Page() { return <main><h1>ELI 소스 설치 검증</h1><Badge label="서버 배지" /><Modal open={false} title="소스 모달" style={{ display: 'none' }} /><LoadingIndicator aria-label="소스 진행" /><TextField /><TextArea /><Slider aria-label="소스 값" /><Radio aria-label="소스 라디오" value="first" /><Client /></main>; }`);
 const nextBin = join(root, 'node_modules/next/dist/bin/next');
 await mkdir(join(next, 'app/existing-font'), { recursive: true });
 await writeFile(join(next, 'app/existing-font/layout.tsx'), `import localFont from 'next/font/local';
