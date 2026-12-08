@@ -7,7 +7,7 @@ export const galleryCss = `body{margin:0;font:16px/1.5 Arial,sans-serif;backgrou
 export function gallerySource(items, { utilities = true } = {}) {
   const samples = {
     alert: '<Alert status="success" title="알림" message="완료했어요" />',
-    badge: '<Badge>완료</Badge>',
+    badge: '<Badge label="완료" />',
     button: '<><Button onClick={()=>setAction("button")}>실행</Button><Button disabled>비활성</Button></>',
     checkbox: '<Checkbox aria-label="Gallery checkbox" />',
     chip: '<><Chip selected={selected} onSelectedChange={setSelected}>선택</Chip><Chip variant="filter" label="분야" options={[{value:"a",label:"개발"}]} onClick={()=>setAction("filter")} />{!removed&&<Chip variant="removable" onRemove={()=>setRemoved(true)}>삭제</Chip>}</>',

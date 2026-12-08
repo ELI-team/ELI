@@ -145,6 +145,14 @@ try {
         }
         const basic = page.locator('section[aria-labelledby="usage"]');
         await expect(page.locator('.doc-example__preview')).toHaveCount(document.examples.length);
+        const previewCases = page.locator('.doc-example__preview .doc-preview-case');
+        if (id === 'text-field') {
+          await expect(previewCases.locator(':scope > code')).toHaveText(['error', 'success', 'disabled']);
+        }
+        assert.ok(await previewCases.evaluateAll(cases => cases.every(previewCase => {
+          const [label, preview] = previewCase.children;
+          return label?.tagName === 'CODE' && preview && label.getBoundingClientRect().bottom <= preview.getBoundingClientRect().top;
+        })), `${id}: 비교 이름은 각 미리보기 위에 표시해요.`);
         await expect(basic.getByRole('button', { name: '코드 보기', exact: true })).toHaveCount(`${document.importCode}\n\n${document.examples[0].code}`.split('\n').length > 6 ? 1 : 0);
         await basic.getByRole('button', { name: '기본 사용 핵심 코드 복사', exact: true }).click();
         assert.equal(await page.evaluate(() => window.__copies.at(-1)), `${document.importCode}\n\n${document.examples[0].code}`);
@@ -246,6 +254,21 @@ try {
       const sidebarElement = await sidebar.elementHandle();
       const sidebarScroll = await sidebar.evaluate(element => element.scrollTop);
       assert.ok(sidebarScroll > 0);
+      // 클릭 전에 본문을 받아오고, 미리 읽는 동안에는 현재 문서를 유지해요.
+      const waitForPrefetch = id => page.waitForResponse(response =>
+        new URL(response.url()).pathname === `/components/${id}`
+        && response.request().headers()['next-router-prefetch'] === '1'
+        && response.ok(),
+      );
+      const dividerPrefetch = waitForPrefetch('divider');
+      await sidebar.getByRole('button', { name: 'Divider', exact: true }).focus();
+      await dividerPrefetch;
+      const tooltipPrefetch = waitForPrefetch('tooltip');
+      await nextDoc.hover();
+      await tooltipPrefetch;
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Button');
+      // 포커스 이동이 바꾼 목록 위치를 돌려놓고 기존 스크롤 검사를 이어가요.
+      await sidebar.evaluate((element, scroll) => { element.scrollTop = scroll; }, sidebarScroll);
       await page.evaluate(() => {
         window.scrollTo({ top: 2000, behavior: 'instant' });
         window.__documentFrames = [];

@@ -8,9 +8,15 @@ export function AlertBasicPreview() {
 }
 
 export function AlertStatusesPreview() {
-  const labels = { info: "안내", success: "완료", caution: "주의", error: "오류" } as const;
+  const labels = { info: '안내', success: '완료', caution: '주의', error: '오류' } as const;
   return (
-    <div className="docs-demo__stack">{(["info", "success", "caution", "error"] as const).map(status => <DocPreviewCase fullWidth key={status} value={status}><Alert status={status} title={labels[status]} message="안내 내용을 확인해주세요." /></DocPreviewCase>)}</div>
+    <div className="docs-demo__stack">
+      {(['info', 'success', 'caution', 'error'] as const).map(status => (
+        <DocPreviewCase fullWidth key={status} value={status}>
+          <Alert status={status} title={labels[status]} message="안내 내용을 확인해주세요." />
+        </DocPreviewCase>
+      ))}
+    </div>
   );
 }
 

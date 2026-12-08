@@ -101,13 +101,13 @@ export const customButton = style({
 
 내부 영역까지 바꾸려면 해당 영역의 공개 prop을 먼저 확인하고, 필요한 경우 설치한 소스를 직접 수정해요. 문서에 없는 자식 순서나 내부 선택자가 이후 버전에서도 유지된다고 가정하지 않아요. 여러 화면에서 같은 변경을 쓴다면 앱의 공통 컴포넌트나 설치한 소스에서 관리해요. 소스 수정은 허용되며 `status`의 수정 감지는 디자인 위반 판정이 아니에요.
 
-Badge는 짧은 상태나 분류를 표시해요. `type`으로 의미 색상을, `size`로 크기를 정해요.
+Badge는 필수 `label`로 짧은 상태나 분류 문구를 받아요. `type`으로 의미 색상을, `size`로 크기를 정해요. 이전 설치본에서는 기존 `children` API를 사용해요.
 
 ```tsx
 import { Badge } from './components/ui/badge';
 
 export function Label() {
-  return <Badge size="medium" type="success">완료</Badge>;
+  return <Badge label="완료" size="medium" type="success" />;
 }
 ```
 
