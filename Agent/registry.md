@@ -120,6 +120,8 @@ UI 목록에는 `reservedKinds: ["harness"]`만 두고 하네스 항목이나 �
 
 저장소 주소 변경은 [공개 주소 기준](architecture.md#저장소와-공개-주소를-구분해요)을 따라 CLI의 목록 API·고정 버전 asset·하네스 조회를 함께 확인해요. 이전 GitHub API의 이동 응답에 기대어 새 설치가 계속 된다고 가정하지 않아요.
 
+React Native의 플랫폼 선택, 기본 경로, 별도 릴리스 태그는 [네이티브 설치 지침](native.md#앱-루트를-기준으로-설치해요)을 따라요.
+
 ## 검증하고 배포해요
 
 `pnpm test:registry`는 규격·해시·의존성·개별 선택 범위를 검사하고 생성 JSON만 복원한 소비 앱에서 모든 공개 컴포넌트의 타입·Vite CSS 연결과 대표 Next.js SSR·hydration·상호작용을 확인해요. 수행 범위는 [검증 기준](testing.md#선택-설치-데이터를-확인해요)을 따라요.

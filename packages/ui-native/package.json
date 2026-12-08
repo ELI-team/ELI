@@ -1,0 +1,10 @@
+{
+  "name": "@eli/ui-native",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "exports": { ".": { "import": "./dist/index.js" } },
+  "peerDependencies": { "react": "^19.3.0", "react-native": "~0.88.0" },
+  "devDependencies": { "react": "19.3.0", "react-native": "0.88.1", "@types/react": "19.3.0" }
+}

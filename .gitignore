@@ -16,3 +16,6 @@ packages/ui/harness/
 apps/docs/content/generated/
 .open-next/
 .wrangler/
+
+/packages/ui-native/src/tokens/generated.ts
+/packages/ui-native/src/shared/sliderScale.generated.ts

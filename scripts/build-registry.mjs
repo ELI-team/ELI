@@ -80,7 +80,7 @@ function readReferences(path, content, rewrite) {
 }
 
 /** 공개 진입점에서 선택 항목을 찾고, 실제 참조 파일만 항목별로 소유하게 해요. */
-export function generateRegistry({ sourceRoot = defaultSource, manifest = defaultManifest, catalog = defaultCatalog } = {}) {
+export function generateRegistry({ sourceRoot = defaultSource, manifest = defaultManifest, catalog = defaultCatalog, platform = 'web' } = {}) {
   assert.equal(catalog.schemaVersion, 2);
   assert.deepEqual(catalog.reservedKinds, ['harness']);
   assert.match(manifest.version, /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/);
@@ -220,7 +220,7 @@ export function generateRegistry({ sourceRoot = defaultSource, manifest = defaul
   tokens.files.set('LICENSE', { path: 'LICENSE', content: license, sha256: sha256(license) });
 
   const artifacts = new Map();
-  const index = { schemaVersion: catalog.schemaVersion, version: manifest.version, license: manifest.license, reservedKinds: catalog.reservedKinds, items: [] };
+  const index = { schemaVersion: catalog.schemaVersion, version: manifest.version, license: manifest.license, reservedKinds: catalog.reservedKinds, ...(platform === 'native' ? { platform } : {}), items: [] };
   for (const item of [...items.values()].sort((a, b) => a.id.localeCompare(b.id, 'en'))) {
     assert.ok(item.files.size, `파일이 없는 항목: ${item.id}`);
     const data = { ...item, entry: item.entry ? { ...item.entry, path: installPath(item.entry.path) } : null, dependencies: [...item.dependencies].sort(), files: [...item.files.values()].sort((a, b) => a.path.localeCompare(b.path, 'en')) };

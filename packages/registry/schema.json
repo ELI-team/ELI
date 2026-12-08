@@ -25,6 +25,7 @@
       "additionalProperties": false,
       "required": ["schemaVersion", "version", "license", "reservedKinds", "items"],
       "properties": {
+        "platform": {"const": "native"},
         "schemaVersion": {"enum": [1, 2]},
         "version": {"$ref": "#/$defs/version"},
         "license": {"const": "MIT"},

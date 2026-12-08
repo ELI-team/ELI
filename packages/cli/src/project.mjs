@@ -8,15 +8,18 @@ import { hash, json, parseJson, safePath } from './registry.mjs';
 
 export const CONFIG = '.eli/config.json';
 export const RECORD = '.eli/lock.json';
+const nativePaths = { config: '.eli/native.config.json', record: '.eli/native.lock.json' };
+const webPaths = { config: CONFIG, record: RECORD };
+export const installationPaths = platform => platform === 'native' ? nativePaths : webPaths;
 const LOCK = '.eli-install.lock';
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
-export function projectAt(cwd) {
+export function projectAt(cwd, platform = 'web') {
   const root = realpathSync(resolve(cwd));
   ensure(lstatSync(root).isDirectory(), 'INVALID_PROJECT', '프로젝트 폴더를 지정해요.');
   const manifest = readJson(root, 'package.json');
   ensure(isObject(manifest), 'INVALID_PROJECT', '현재 폴더에 package.json이 필요해요. --cwd로 프로젝트를 지정해요.');
-  return { root, manifest };
+  return { root, manifest, platform };
 }
 
 /** 상위·하위 심볼릭 링크를 따라 프로젝트 밖에 쓰지 않도록 매번 확인해요. */
@@ -49,19 +52,21 @@ function readJson(root, path) {
 }
 
 export function loadConfig(project) {
-  const bytes = bytesAt(project.root, CONFIG);
+  const { config: path } = installationPaths(project.platform);
+  const bytes = bytesAt(project.root, path);
   ensure(bytes !== null, 'NOT_INITIALIZED', '먼저 eli-design add 또는 init을 실행해요.');
-  const config = parseJson(bytes.toString('utf8'), CONFIG);
-  ensure(isObject(config) && Object.keys(config).sort().join(',') === 'directory,registry,registrySha256,schemaVersion,version' && config.schemaVersion === 1 && semver.valid(config.version) && typeof config.registry === 'string' && /^[a-f0-9]{64}$/.test(config.registrySha256), 'INVALID_CONFIG', '.eli/config.json의 형식을 확인해요.');
+  const config = parseJson(bytes.toString('utf8'), path);
+  ensure(isObject(config) && Object.keys(config).sort().join(',') === 'directory,registry,registrySha256,schemaVersion,version' && config.schemaVersion === 1 && semver.valid(config.version) && typeof config.registry === 'string' && /^[a-f0-9]{64}$/.test(config.registrySha256), 'INVALID_CONFIG', `${path}의 형식을 확인해요.`);
   safePath(config.directory);
   targetPath(project.root, config.directory);
   return config;
 }
 
 export function loadRecord(project, config) {
-  const bytes = bytesAt(project.root, RECORD);
+  const { record: path } = installationPaths(project.platform);
+  const bytes = bytesAt(project.root, path);
   if (bytes === null) return { bytes: null, record: null };
-  const record = parseJson(bytes.toString('utf8'), RECORD);
+  const record = parseJson(bytes.toString('utf8'), path);
   ensure(isObject(record) && record.schemaVersion === 1 && record.mode === 'source' && record.version === config.version && record.directory === config.directory && record.registry === config.registry && record.registrySha256 === config.registrySha256, 'INVALID_RECORD', '설치 기록과 설정의 버전·경로가 달라요.');
   for (const name of ['requested', 'resolved', 'files', 'entries']) ensure(Array.isArray(record[name]), 'INVALID_RECORD', '설치 기록의 형식이 잘못됐어요.');
   ensure([...record.requested, ...record.resolved].every(id => typeof id === 'string' && /^[_a-z0-9-]+$/.test(id)), 'INVALID_RECORD', '설치 기록의 항목 ID가 잘못됐어요.');
@@ -198,6 +203,7 @@ function writeExclusive(root, path, content, directories, agentPaths, mode = und
 
 /** 실패하면 이번 파일과 병합한 설정을 함께 되돌려 기록과 실제 설치가 어긋나지 않게 해요. */
 export function writeProject(project, changes, recordBefore = undefined, verify = () => {}, { replacements = new Map(), agentPaths = false } = {}) {
+  const { record: recordPath } = installationPaths(project.platform);
   const lock = join(project.root, LOCK);
   try { mkdirSync(lock); }
   catch { throw new CliError('PROJECT_BUSY', '다른 설치가 진행 중이에요. .eli-install.lock을 확인해요.'); }
@@ -205,7 +211,7 @@ export function writeProject(project, changes, recordBefore = undefined, verify 
   const directories = [];
   const replaced = [];
   const mutable = new Map(replacements);
-  if (recordBefore !== undefined) mutable.set(RECORD, recordBefore);
+  if (recordBefore !== undefined) mutable.set(recordPath, recordBefore);
   try {
     verify();
     for (const [path, content] of changes) {
@@ -259,6 +265,20 @@ export function defaultDirectory(project) {
   return existsSync(source) && lstatSync(source).isDirectory() ? 'src/components/ui' : 'components/ui';
 }
 
+/** 같은 앱에 두 플랫폼을 추가할 때 경로 경계를 공유하지 않아요. */
+export function verifyPlatformDirectory(project, directory) {
+  const other = { ...project, platform: project.platform === 'native' ? 'web' : 'native' };
+  const paths = installationPaths(other.platform);
+  if (bytesAt(other.root, paths.config) === null) {
+    ensure(bytesAt(other.root, paths.record) === null, 'INVALID_RECORD', '다른 플랫폼의 설정 없이 설치 기록이 남아 있어요.');
+    return;
+  }
+  const otherDirectory = loadConfig(other).directory;
+  const [first, second] = [directory, otherDirectory].map(value => value.toLowerCase());
+  ensure(first !== second && !first.startsWith(`${second}/`) && !second.startsWith(`${first}/`), 'FILE_CONFLICT',
+    '웹과 네이티브의 설치 위치가 겹쳐요. 두 번째 플랫폼에는 --dir로 별도 폴더를 지정해요.', { directory, otherDirectory });
+}
+
 /** 명시적 init과 최초 add가 같은 설치 위치·버전 고정 규칙을 사용해요. */
 export function createConfig(project, registry, url, directory) {
   directory = safePath(directory ?? defaultDirectory(project));
@@ -269,12 +289,14 @@ export function createConfig(project, registry, url, directory) {
 
 export function applyPlan(project, config, selection, plan, previous, { initialize = false } = {}) {
   const changes = new Map();
+  const paths = installationPaths(project.platform);
   // 초기 설정도 소스·설치 기록과 같은 트랜잭션에 넣어 쓰기 실패 시 함께 되돌려요.
-  if (initialize) changes.set(CONFIG, json(config));
+  if (initialize) changes.set(paths.config, json(config));
   for (const file of plan.files.filter(file => file.action === 'add')) changes.set(file.path, selection.files.get(file.path.slice(config.directory.length + 1)).content);
-  changes.set(RECORD, json(plan.record));
+  changes.set(paths.record, json(plan.record));
   writeProject(project, changes, previous.bytes, () => {
-    if (initialize) ensure(bytesAt(project.root, CONFIG) === null && bytesAt(project.root, RECORD) === null, 'PROJECT_BUSY', '설치 중 설정이나 기록이 추가됐어요. 기존 파일을 보존해요.');
+    verifyPlatformDirectory(project, config.directory);
+    if (initialize) ensure(bytesAt(project.root, paths.config) === null && bytesAt(project.root, paths.record) === null, 'PROJECT_BUSY', '설치 중 설정이나 기록이 추가됐어요. 기존 파일을 보존해요.');
     else ensure(json(loadConfig(project)) === json(config), 'PROJECT_BUSY', '설치 중 설정이 변경됐어요.');
     for (const file of plan.files) {
       const bytes = bytesAt(project.root, file.path);

@@ -103,6 +103,10 @@ npx eli-design@latest add modal --dry-run
 
 `@latest`는 실행 도구의 최신 버전을 사용한다는 뜻이에요. 이미 추가한 컴포넌트 소스를 자동으로 업데이트하지는 않아요.
 
+## React Native 소스 설치 후보
+
+`list --platform native`, `add button --platform native`, `status --platform native --json`은 로컬 개발 CLI와 네이티브 레지스트리에서 검증하는 명령이에요. 플랫폼을 생략하면 웹 레지스트리를 사용해요. 앱 루트와 기본 폴더를 그대로 쓰며 한 앱에서 양쪽을 쓰면 두 번째 플랫폼의 최초 설치에 별도 `--dir`을 지정해요. 지원하는 props와 로컬 검수 방법은 [네이티브 UI 안내](../ui-native/README.md)를 확인해요.
+
 ## AI 에이전트용 하네스 설치하기
 
 Claude Code·Codex에서 사용할 스킬과 훅은 따로 선택해요. 하네스만 설치할 때는 React나 UI 초기 설정이 필요하지 않아요.

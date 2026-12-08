@@ -1,0 +1,29 @@
+buildscript {
+  repositories { google(); mavenCentral() }
+}
+
+apply plugin: 'com.android.library'
+apply plugin: 'com.facebook.react'
+
+def sdkValue(String name, int fallback) {
+  return rootProject.ext.has(name) ? rootProject.ext.get(name) : fallback
+}
+
+android {
+  namespace 'dev.elidesign.glass'
+  compileSdk sdkValue('compileSdkVersion', 36)
+  defaultConfig {
+    minSdk sdkValue('minSdkVersion', 24)
+    targetSdk sdkValue('targetSdkVersion', 36)
+  }
+}
+
+react {
+  jsRootDir = file('../src')
+  libraryName = 'EliNativeGlassSpec'
+  codegenJavaPackageName = 'dev.elidesign.glass'
+}
+
+dependencies {
+  implementation 'com.facebook.react:react-android'
+}

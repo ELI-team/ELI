@@ -56,6 +56,8 @@ CLI는 파일을 쓰기 전에 변경 대상과 충돌을 보여주고, 사용�
 
 SEED의 ActionButton 스니펫은 `@seed-design/react`를 참조해요. ELI는 이 기반 패키지 의존 구조를 채택하지 않고, 선택한 소스가 전체 ELI UI 패키지를 다시 요구하지 않게 해요. shadcn을 참고한다는 이유로 Tailwind나 shadcn CLI를 필수로 도입하지 않아요. 두 시스템 중 하나가 항상 더 작다고 단정하지 않고 [실제 다운로드량](testing.md#소스-설치의-전체-다운로드량을-확인해요)으로 확인해요.
 
+React Native 소스와 선택형 Fabric 모듈은 [네이티브 구조 지침](native.md)에서 관리해요.
+
 ## 코드와 스타일을 함께 연결해요
 
 TypeScript는 ESM과 타입 선언을 만들고 `scripts/build-ui.mjs`는 CSS를 같은 상대 경로로 복사해요. 컴포넌트는 자신의 CSS를 import하고, 그 CSS는 필요한 공통 토큰을 연결해요. `sideEffects`에는 CSS를 등록해요.
@@ -64,7 +66,7 @@ TypeScript는 ESM과 타입 선언을 만들고 `scripts/build-ui.mjs`는 CSS를
 
 ## 폰트 로딩을 분리해요
 
-새 소스 설치 콘텐츠는 Pretendard Variable 원본 WOFF2·OFL 라이선스와 CSS 로딩을 기본 제공해요. 원본은 `packages/ui/src/font`에서 관리하며 CLI 실행 패키지에 넣거나 `pretendard` npm 패키지를 소비 앱에 강제로 설치하지 않아요. 여러 UI를 추가해도 공통 폰트 파일은 한 번만 복사해요. 파일 전달·해시·규격은 [레지스트리 계약](registry.md#폰트-바이너리는-v2로-전달해요)에서 관리해요.
+새 웹 소스 설치 콘텐츠는 Pretendard Variable 원본 WOFF2·OFL 라이선스와 CSS 로딩을 기본 제공해요. 원본은 `packages/ui/src/font`에서 관리하며 CLI 실행 패키지에 넣거나 `pretendard` npm 패키지를 소비 앱에 강제로 설치하지 않아요. 여러 UI를 추가해도 공통 폰트 파일은 한 번만 복사해요. 파일 전달·해시·규격은 [레지스트리 계약](registry.md#폰트-바이너리는-v2로-전달해요)에서 관리해요.
 
 기존 `Pretendard Variable`·`Pretendard`를 우선하고, 없으면 동봉한 동일한 원본을 사용해요. 기존 웹폰트의 등록을 덮어쓰지 않도록 동봉 파일의 CSS 내부 별칭만 구분하며 새로운 글꼴을 만들거나 원본 바이너리를 변경하지 않아요. `font-display: swap`과 시스템 글꼴 대체를 유지해요. 폰트 파일은 항상 포함하지만 브라우저는 해당 글자를 그리는 데 필요한 글꼴만 요청해요. 기존 CSS·폰트 파일·전역 진입점·package.json은 자동으로 변경하지 않아요.
 
