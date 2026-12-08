@@ -254,6 +254,21 @@ try {
       const sidebarElement = await sidebar.elementHandle();
       const sidebarScroll = await sidebar.evaluate(element => element.scrollTop);
       assert.ok(sidebarScroll > 0);
+      // 클릭 전에 본문을 받아오고, 미리 읽는 동안에는 현재 문서를 유지해요.
+      const waitForPrefetch = id => page.waitForResponse(response =>
+        new URL(response.url()).pathname === `/components/${id}`
+        && response.request().headers()['next-router-prefetch'] === '1'
+        && response.ok(),
+      );
+      const dividerPrefetch = waitForPrefetch('divider');
+      await sidebar.getByRole('button', { name: 'Divider', exact: true }).focus();
+      await dividerPrefetch;
+      const tooltipPrefetch = waitForPrefetch('tooltip');
+      await nextDoc.hover();
+      await tooltipPrefetch;
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Button');
+      // 포커스 이동이 바꾼 목록 위치를 돌려놓고 기존 스크롤 검사를 이어가요.
+      await sidebar.evaluate((element, scroll) => { element.scrollTop = scroll; }, sidebarScroll);
       await page.evaluate(() => {
         window.scrollTo({ top: 2000, behavior: 'instant' });
         window.__documentFrames = [];
