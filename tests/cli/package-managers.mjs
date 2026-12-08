@@ -110,12 +110,12 @@ async function verify(manager, candidate) {
 import { Button } from './src/components/ui/button';
 import { Select } from './src/components/ui/select';
 import { Modal } from './src/components/ui/modal';
-createRoot(document.getElementById('root')!).render(<main><Button>CLI 버튼</Button><Select label="CLI 선택" options={[{ label: '옵션', value: 'first' }]} /><Modal title="CLI 모달" style={{ display: 'none' }} /></main>);
+createRoot(document.getElementById('root')!).render(<main><Button label="CLI 버튼" /><Select label="CLI 선택" options={[{ label: '옵션', value: 'first' }]} /><Modal title="CLI 모달" style={{ display: 'none' }} /></main>);
 `);
     await writeFile(join(work, 'ssr.tsx'), `import { renderToString } from 'react-dom/server';
 import { Button } from './src/components/ui/button';
 import { Select } from './src/components/ui/select';
-const html = renderToString(<main><Button>CLI 서버 버튼</Button><Select label="CLI 서버 선택" options={[]} /></main>);
+const html = renderToString(<main><Button label="CLI 서버 버튼" /><Select label="CLI 서버 선택" options={[]} /></main>);
 if (!html.includes('CLI 서버 버튼') || !html.includes('CLI 서버 선택')) throw new Error('SSR HTML이 없어요.');
 console.log('CLI 소스의 SSR을 통과했어요.');
 `);

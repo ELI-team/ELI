@@ -54,12 +54,11 @@ function ButtonGallery({ description, disabled = false, title }: ButtonGalleryPr
                     <Button
                       color={color}
                       disabled={disabled}
+                      label="버튼"
                       size={size}
                       style={{ justifySelf: 'start' }}
                       variant={variant}
-                    >
-                      버튼
-                    </Button>
+                    />
                   </div>
                 ))}
               </div>
@@ -76,7 +75,7 @@ const meta = {
   title: '컴포넌트/Button',
   component: Button,
   args: {
-    children: '버튼',
+    label: '버튼',
     color: 'brand',
     disabled: false,
     icon: true,
@@ -85,10 +84,10 @@ const meta = {
     variant: 'solid',
   },
   argTypes: {
-    children: {
+    label: {
       name: '텍스트',
       control: 'text',
-      description: '버튼에 표시할 내용이에요.',
+      description: '버튼에 표시할 문구예요.',
     },
     icon: {
       name: '아이콘 표시',

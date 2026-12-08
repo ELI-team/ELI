@@ -34,9 +34,7 @@ npx @eli-design/tailwind@latest status --json
 사용자의 기존 Tailwind 클래스도 그대로 사용할 수 있어요. ELI 토큰은 `eli-`가 들어간 이름으로 구분해요.
 
 ```tsx
-<Button className="w-full rounded-xl bg-violet-600 hover:enabled:bg-violet-700">
-  저장
-</Button>
+<Button label="저장" className="w-full rounded-xl bg-violet-600 hover:enabled:bg-violet-700" />
 
 <div className="bg-eli-background-default text-eli-foreground-strong p-eli-4 rounded-eli-2 eli-label-large">
   ELI 토큰 사용

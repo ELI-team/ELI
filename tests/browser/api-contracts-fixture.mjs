@@ -137,6 +137,15 @@ function checkPublicInputTypes() {
   <Divider>자식</Divider>;
   // @ts-expect-error 내부 슬롯과 직접 HTML 주입을 동시에 지원하지 않아요.
   <Button dangerouslySetInnerHTML={{ __html: '내용' }} />;
+  <Button />;
+  <Button label="저장" />;
+  // @ts-expect-error 버튼 문구는 label로 전달해요.
+  <Button>저장</Button>;
+  // @ts-expect-error 버튼 문구는 문자열이에요.
+  <Button label={<strong>저장</strong>} />;
+  <Modal positiveAction="저장" secondaryAction="취소" />;
+  // @ts-expect-error 내부 버튼에 표시하는 문구는 문자열이에요.
+  <Modal positiveAction={<strong>저장</strong>} />;
 }
 void checkPublicInputTypes;
 `;

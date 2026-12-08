@@ -76,6 +76,7 @@ try {
   page.on('pageerror', error => browserErrors.push(`pageerror: ${error.message}`));
   await page.goto(url, { waitUntil: 'networkidle' });
 
+  await expect(page.getByRole('button', { name: '버튼', exact: true })).toBeVisible();
   const customButton = page.getByRole('button', { name: '커스텀 버튼', exact: true });
   assert.equal(await customButton.evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(124, 58, 237)');
   if (target.desktop) {

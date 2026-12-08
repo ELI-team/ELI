@@ -25,7 +25,7 @@ import type { ModalProps } from './Modal.types.js';
  * ### 내용과 동작
  * - Dim·Secondary·Positive·Esc로 닫아요. 두 액션의 콜백에서 preventDefault()로 자동 닫기를 취소할 수 있어요.
  * - 키보드 포커스는 내부에서 순환하고 닫으면 이전 요소로 돌아가요. 중첩 Modal은 지원하지 않아요.
- * - `positiveAction`, `secondaryAction`: 버튼 내용, 기본값은 각각 `버튼`
+ * - `positiveAction`, `secondaryAction`: 버튼 문구, 기본값은 각각 `버튼`
  * - `onPositiveAction`, `onSecondaryAction`: 각 버튼을 눌렀을 때 실행할 함수
  *
  * ### 스타일 변경
@@ -95,18 +95,15 @@ export function Modal(props: ModalProps) {
           </div>
         </div>
         <div className="eli-modal__actions">
-          <Button color="neutral" icon={null} onClick={handleSecondaryAction} variant="solid" width="100%">
-            {secondaryAction}
-          </Button>
+          <Button color="neutral" icon={null} label={secondaryAction} onClick={handleSecondaryAction} variant="solid" width="100%" />
           <Button
             color="brand"
             icon={null}
+            label={positiveAction}
             onClick={handlePositiveAction}
             variant="solid"
             width="100%"
-          >
-            {positiveAction}
-          </Button>
+          />
         </div>
       </div>
     </div>

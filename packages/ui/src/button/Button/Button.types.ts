@@ -20,8 +20,8 @@ export interface ButtonProps
    */
   className?: string;
 
-  /** 버튼에 표시할 내용이에요. 생략하면 `버튼`을 표시해요. */
-  children?: ReactNode;
+  /** 버튼에 표시할 문구예요. 생략하면 `버튼`을 표시해요. */
+  label?: string;
 
   /** 버튼 왼쪽에 표시할 아이콘이에요. 생략하면 Plus 아이콘을 표시하고, `null`이면 숨겨요. */
   icon?: ReactNode;

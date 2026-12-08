@@ -30,7 +30,8 @@
     "text": [
       "title은 사용자가 결정할 핵심 내용을 간결하게 설명해요.",
       "message와 subMessage에 안내를 각각 전달하고 사용하지 않는 슬롯은 null로 숨겨요. 생략하면 기본 문구가 표시돼요.",
-      "positiveAction은 주요 행동을, secondaryAction은 취소 등 보조 행동을 명확하게 표현해요."
+      "positiveAction은 주요 행동을, secondaryAction은 취소 등 보조 행동을 명확하게 표현해요.",
+      "positiveAction과 secondaryAction에는 내부 버튼에 표시할 문구를 문자열로 전달해요."
     ],
     "icon": [
       "내부 액션 버튼은 텍스트 중심이며 아이콘을 표시하지 않아요."
@@ -91,7 +92,7 @@
   "examples": [
     {
       "title": "외부에서 열고 확인 후 자동으로 닫기",
-      "code": "'use client';\n\nimport { useState } from 'react';\nimport { Button } from './components/ui/button';\nimport { Modal } from './components/ui/modal';\n\nexport default function Example() {\n  const [open, setOpen] = useState(false);\n  const [result, setResult] = useState('');\n\n  return (\n    <>\n      <Button icon={null} onClick={() => setOpen(true)}>변경 확인</Button>\n      <Modal\n        open={open}\n        onOpenChange={setOpen}\n        title=\"변경할까요?\"\n        message=\"변경할 내용을 확인해 주세요.\"\n        subMessage={null}\n        secondaryAction=\"취소\"\n        positiveAction=\"확인\"\n        onPositiveAction={() => {\n          setResult('확인했어요.');\n        }}\n      />\n      <output>{result}</output>\n    </>\n  );\n}"
+      "code": "'use client';\n\nimport { useState } from 'react';\nimport { Button } from './components/ui/button';\nimport { Modal } from './components/ui/modal';\n\nexport default function Example() {\n  const [open, setOpen] = useState(false);\n  const [result, setResult] = useState('');\n\n  return (\n    <>\n      <Button label=\"변경 확인\" icon={null} onClick={() => setOpen(true)} />\n      <Modal\n        open={open}\n        onOpenChange={setOpen}\n        title=\"변경할까요?\"\n        message=\"변경할 내용을 확인해 주세요.\"\n        subMessage={null}\n        secondaryAction=\"취소\"\n        positiveAction=\"확인\"\n        onPositiveAction={() => {\n          setResult('확인했어요.');\n        }}\n      />\n      <output>{result}</output>\n    </>\n  );\n}"
     }
   ],
   "related": [

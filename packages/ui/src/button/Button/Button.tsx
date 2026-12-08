@@ -10,7 +10,7 @@ import type { ButtonProps } from './Button.types.js';
  *
  * @example 빠른 사용
  * ```tsx
- * <Button onClick={handleSave}>저장하기</Button>
+ * <Button label="저장하기" onClick={handleSave} />
  * ```
  *
  * ### 주요 설정
@@ -25,7 +25,7 @@ import type { ButtonProps } from './Button.types.js';
  * - `color`, `variant`, `size`의 구체적인 사용 기준은 디자이너와 합의 중이에요. 승인된 화면의 조합을 따르고 모양만 보고 임의로 선택하지 않아요.
  *
  * ### 내용과 동작
- * - `children`: 버튼 텍스트나 내용 — 기본값 `버튼`
+ * - `label`: 버튼에 표시할 문구 — 기본값 `버튼`
  * - `onClick`: 버튼을 눌렀을 때 실행할 함수
  * - `type`: HTML 버튼 타입 — `button`(기본), `submit`, `reset`
  *
@@ -41,7 +41,7 @@ import type { ButtonProps } from './Button.types.js';
  */
 export function Button(props: ButtonProps) {
   const {
-    children = '버튼',
+    label = '버튼',
     icon = <PlusIcon />,
     backgroundColor,
     color = 'brand',
@@ -76,7 +76,7 @@ export function Button(props: ButtonProps) {
       type={type}
     >
       {icon ? <span className="eli-button__icon">{icon}</span> : null}
-      <span className="eli-button__text eli-typo-label-large">{children}</span>
+      <span className="eli-button__text eli-typo-label-large">{label}</span>
     </button>
   );
 }

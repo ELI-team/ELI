@@ -29,8 +29,8 @@ export function ConsumerForm() {
       </fieldset>
       <label><Checkbox name="consent" value="yes" required /> 약관 동의</label>
       <div className="form-actions">
-        <Button icon={null} type="submit">저장</Button>
-        <Button icon={null} type="reset" color="neutral">초기화</Button>
+        <Button label="저장" icon={null} type="submit" />
+        <Button label="초기화" icon={null} type="reset" color="neutral" />
       </div>
       <p>제출 횟수 <output aria-label="제출 횟수">{submissions}</output></p>
       <output aria-label="저장 결과" className="form-result">{result}</output>

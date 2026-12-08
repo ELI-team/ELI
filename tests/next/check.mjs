@@ -111,7 +111,7 @@ export function ClientExample() {
   return (
     <section>
       <h2>클라이언트 상호작용</h2>
-      <Button onClick={() => setCount(current => current + 1)}>클릭 {count}</Button>
+      <Button label={"클릭 " + count} onClick={() => setCount(current => current + 1)} />
       <Chip variant="removable" onRemove={() => setCount(current => current + 1)}>삭제 칩</Chip>
       <FabMenu
         items={[{ id: 'create', label: '클라이언트 FAB 액션', onClick: () => setCount(current => current + 1) }]}
@@ -172,7 +172,7 @@ export default function Page() {
       <Alert status="success" title="서버 컴포넌트 알림" />
       <Badge>서버 배지</Badge>
       <Tooltip>서버 도움말</Tooltip>
-      <Button>서버에서 렌더링한 버튼</Button>
+      <Button label="서버에서 렌더링한 버튼" />
       <IconButton aria-label="서버 아이콘 버튼" />
       <Checkbox aria-label="서버 체크박스" defaultChecked />
       <Chip selected>서버 선택 칩</Chip>

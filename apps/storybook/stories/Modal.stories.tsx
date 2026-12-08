@@ -20,9 +20,7 @@ const meta = {
     const [, updateArgs] = useArgs();
     return (
       <>
-        <Button icon={null} onClick={() => updateArgs({ open: true })}>
-          모달 열기
-        </Button>
+        <Button label="모달 열기" icon={null} onClick={() => updateArgs({ open: true })} />
         <Modal
           {...args}
           onOpenChange={open => {

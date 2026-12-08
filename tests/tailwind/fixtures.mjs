@@ -87,11 +87,11 @@ import {Modal} from './components/ui/modal';
 export function Example() {
   const [count,setCount]=useState(0); const [open,setOpen]=useState(false);
   return <main>
-    <Button id="default" icon={null}>기본</Button>
-    <Button id="custom" icon={null} onClick={()=>setCount(count+1)} className="w-[240px] h-[60px] px-[24px] rounded-[12px] bg-[#7c3aed] text-white hover:enabled:bg-[#6d28d9] active:enabled:bg-[#5b21b6] focus:outline-2 focus:outline-[#ff0000] focus-visible:outline-2 focus-visible:outline-[#ff0000] disabled:bg-[#c4b5fd]">커스텀</Button>
+    <Button label="기본" id="default" icon={null} />
+    <Button label="커스텀" id="custom" icon={null} onClick={()=>setCount(count+1)} className="w-[240px] h-[60px] px-[24px] rounded-[12px] bg-[#7c3aed] text-white hover:enabled:bg-[#6d28d9] active:enabled:bg-[#5b21b6] focus:outline-2 focus:outline-[#ff0000] focus-visible:outline-2 focus-visible:outline-[#ff0000] disabled:bg-[#c4b5fd]" />
     <output id="count">{count}</output>
-    <Button id="disabled" disabled icon={null} className="disabled:bg-[#c4b5fd]">비활성</Button>
-    <Button id="inline" icon={null} backgroundColor="#112233" className="bg-[#7c3aed]">인라인</Button>
+    <Button label="비활성" id="disabled" disabled icon={null} className="disabled:bg-[#c4b5fd]" />
+    <Button label="인라인" id="inline" icon={null} backgroundColor="#112233" className="bg-[#7c3aed]" />
     <div id="tokens" className="bg-eli-background-default text-eli-foreground-strong p-eli-4 rounded-eli-2 eli-label-large">토큰</div>
     <div id="alpha" className="bg-eli-blue-500/50">투명도</div>
     <div id="responsive" className="w-[80px] md:w-[160px]">반응형</div>
@@ -100,7 +100,7 @@ export function Example() {
     <TextField label="입력" className="w-[240px]" />
     <Select label="선택" className="w-[240px]" options={[{value:'one',label:'하나'},{value:'two',label:'둘'}]} />
     <Checkbox aria-label="체크" />
-    <Button icon={null} onClick={()=>setOpen(true)}>모달 열기</Button>
+    <Button label="모달 열기" icon={null} onClick={()=>setOpen(true)} />
     <Modal open={open} onOpenChange={setOpen} title="연동 모달" positiveAction="확인" secondaryAction="취소" />
   </main>;
 }`;

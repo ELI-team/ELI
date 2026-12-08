@@ -40,6 +40,15 @@ test('컴포넌트는 요청한 섹션만 줘요', () => {
 test('웹 문서는 같은 승인본과 실제 API를 읽고 묶음의 하위 Props도 포함해요', () => {
   const button = getDocPage('button');
   assert.equal(button.api.props.find(prop => prop.name === 'variant').default, "'solid'");
+  const label = button.api.props.find(prop => prop.name === 'label');
+  assert.equal(label.type, 'string');
+  assert.equal(label.default, "'버튼'");
+  assert.equal(label.required, false);
+  assert.ok(!button.api.props.some(prop => prop.name === 'children'));
+  const modal = getDocPage('modal');
+  for (const name of ['positiveAction', 'secondaryAction']) {
+    assert.equal(modal.api.props.find(prop => prop.name === name).type, 'string');
+  }
   assert.ok(button.guidance.includes('선택 기준'));
   const chip = getDocPage('chip');
   assert.deepEqual(chip.related, []);

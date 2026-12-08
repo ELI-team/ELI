@@ -85,13 +85,13 @@
     }
   ],
   "structure": {
-    "description": "실제 HTML button인 Root 안에 아이콘을 감싸는 선택 영역과 children을 표시하는 텍스트 영역이 있어요. 아이콘은 텍스트 앞에 배치돼요.",
+    "description": "실제 HTML button인 Root 안에 선택적으로 표시하는 아이콘 영역과 label을 표시하는 텍스트 영역이 있어요. 아이콘은 텍스트 앞에 배치돼요.",
     "note": "현재 구현의 구조를 설명해요. 내부 Wrapper·자식 순서·선택자를 장기 커스터마이징 계약으로 약속하지 않아요. 실제 구성과 치수는 Button.tsx·Button.css에서 확인해요."
   },
   "content": {
     "text": [
       "버튼 텍스트는 사용자가 실행할 행동을 명확하게 전달해요.",
-      "children에 텍스트나 ReactNode를 전달해요. 생략한 경우의 기본 문구는 구현에서 확인해요."
+      "label에 문구를 문자열로 전달해요. 생략하면 버튼이라는 기본 문구를 표시해요."
     ],
     "icon": [
       "아이콘은 텍스트의 의미를 보조해요.",
@@ -143,7 +143,7 @@
     "className과 style은 실제 루트 button에 적용해요. 내부 텍스트의 글자 크기는 별도 타이포그래피이므로 루트의 글자 크기 클래스만으로 바뀌지 않아요.",
     "같은 속성을 지정하면 backgroundColor·width·height 전용 props가 style보다 우선하고, 인라인 지정은 일반 외부 클래스보다 우선해요.",
     "backgroundColor는 Hover·Pressed·Disabled를 포함한 일반 CSS 배경색보다 우선해요. 상태별 배경을 클래스로 바꾸려면 backgroundColor·style.backgroundColor를 함께 지정하지 않아요.",
-    "네이티브 버튼 속성을 상속하지만 children·color는 ELI가 정의하며 dangerouslySetInnerHTML은 지원하지 않아요. 정확한 허용 타입은 Button.types.ts를 기준으로 확인해요."
+    "네이티브 버튼 속성을 상속해요. children과 dangerouslySetInnerHTML을 제외하고, color는 ELI 색상 조합으로 정의해요."
   ],
   "accessibility": [
     "Button은 네이티브 button의 키보드 포커스와 활성화 동작을 사용해요. 전용 Focus 디자인이 없는 것과 포커스 지원은 구분해요.",
@@ -152,7 +152,7 @@
   "examples": [
     {
       "title": "주요 행동 실행",
-      "code": "'use client';\n\nimport { Button } from './components/ui/button';\nimport { useState } from 'react';\nexport default function Example() {\n  const [saved, setSaved] = useState(false);\n  return <><Button color=\"brand\" variant=\"solid\" icon={null} onClick={() => setSaved(true)}>저장</Button><output>{saved ? '저장 버튼을 눌렀어요.' : ''}</output></>;\n}"
+      "code": "'use client';\n\nimport { Button } from './components/ui/button';\nimport { useState } from 'react';\nexport default function Example() {\n  const [saved, setSaved] = useState(false);\n  return <Button label={saved ? \"저장됨\" : \"저장\"} icon={null} onClick={() => setSaved(true)} />;\n}"
     }
   ],
   "related": [
