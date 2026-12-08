@@ -22,13 +22,13 @@ npx eli-design@latest add button
 
 기본 경로는 `src` 폴더가 있으면 `src/components/ui`, 없으면 `components/ui`예요. 설치가 끝나면 출력되는 파일 경로에서 import해요.
 
-아래는 `src/App.tsx`에서 Button을 사용하는 예시예요.
+아래는 UI 콘텐츠 0.4.0 후보를 설치한 `src/App.tsx`에서 Button을 사용하는 예시예요. 공개 UI 콘텐츠 0.3.0에서는 `<Button>저장하기</Button>`처럼 문구를 태그 사이에 넣어요.
 
 ```tsx
 import { Button } from './components/ui/button';
 
 export default function App() {
-  return <Button onClick={() => console.log('저장하기')}>저장하기</Button>;
+  return <Button label="저장하기" onClick={() => console.log('저장하기')} />;
 }
 ```
 
@@ -41,7 +41,7 @@ export default function App() {
 크기·형태는 기본 props로 고르고, 다른 스타일이 필요하면 `className`이나 설치한 소스를 수정해요. ELI 토큰을 반드시 사용할 필요는 없어요. 아래는 Tailwind CSS가 설정된 앱에서 기본 크기에 너비를 추가한 예시예요.
 
 ```tsx
-<Button size="medium" className="w-full">버튼</Button>
+<Button label="버튼" size="medium" className="w-full" />
 ```
 
 클래스의 적용 위치는 컴포넌트마다 달라요. Button은 버튼 자체, TextField는 바깥 래퍼에 적용돼요. 인라인 스타일과 전용 색상·크기 props는 일반 클래스보다 우선할 수 있어요. 색상을 바꾼 뒤에는 Hover·Pressed·Disabled와 키보드 포커스도 확인해요. [적용 위치·우선순위와 상태별 스타일 예시](https://github.com/ELI-team/ELI/blob/main/packages/ui/README.md#컴포넌트-스타일을-바꿔요)를 참고해요.

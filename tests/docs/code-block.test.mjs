@@ -6,7 +6,7 @@ import { parseDocument } from '../../apps/docs/frontend/pages/components/data/pa
 const sourceOf = lines => lines.map(line => line.map(token => token.text).join('')).join('\n');
 
 test('여러 줄 주석과 TSX 속성·문자열을 구분하면서 원문을 보존해요', () => {
-  const code = '/* 첫 번째 줄\n두 번째 줄 */\nexport const Example = () => <Button className="save" disabled={false}>저장</Button>;\n';
+  const code = '/* 첫 번째 줄\n두 번째 줄 */\nexport const Example = () => <Button label="저장" className="save" disabled={false} />;\n';
   const lines = highlightCode(code, 'tsx');
   assert.equal(sourceOf(lines), code);
   assert.ok(lines[1].some(token => token.className.includes('comment')));
@@ -22,7 +22,7 @@ test('코드 안의 HTML·빈 줄·공백은 실행용 HTML로 바꾸지 않아�
 });
 
 test('Fragment 안의 연속된 JSX 태그·속성과 TypeScript 제네릭을 구분해요', () => {
-  const code = 'function example<T>(value: T) { return <><Button className="save" icon={null}>Save</Button><output>{value}</output></>; }';
+  const code = 'function example<T>(value: T) { return <><Button label="Save" className="save" icon={null} /><output>{value}</output></>; }';
   const lines = highlightCode(code, 'tsx');
   const tokens = lines.flat();
   assert.equal(sourceOf(lines), code);

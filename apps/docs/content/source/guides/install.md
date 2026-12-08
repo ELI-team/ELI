@@ -36,13 +36,15 @@ CLI 0.7.0 후보는 최초 `add`에서 초기화도 처리해요. 아직 미게�
 
 기본 폴더는 src가 있으면 `src/components/ui`, 없으면 `components/ui`예요. 새 초기화 때만 `init --dir src/shared/ui`처럼 원하는 상대 경로를 지정할 수 있어요. 이미 설치한 폴더와 기록을 자동으로 이동하지 않아요.
 
+아래 `label` 예시는 UI 콘텐츠 0.4.0 후보 기준이에요. 공개 UI 콘텐츠 0.3.0에서는 `<Button>저장</Button>`처럼 문구를 태그 사이에 넣어요.
+
 아래 예시는 기본 폴더에 Button을 추가하고 `src/App.tsx`에서 사용하는 경우예요.
 
 ```tsx
 import { Button } from './components/ui/button';
 
 export default function App() {
-  return <Button icon={null} onClick={() => console.log('저장')}>저장</Button>;
+  return <Button label="저장" icon={null} onClick={() => console.log('저장')} />;
 }
 ```
 

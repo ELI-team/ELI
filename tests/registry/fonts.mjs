@@ -30,7 +30,7 @@ if (mode !== 'default') {
     document.fonts.add(await existing.load());
   }
 }
-createRoot(document.getElementById('root')!).render(<Button icon={null}>한글과 ELI 123</Button>);
+createRoot(document.getElementById('root')!).render(<Button label="한글과 ELI 123" icon={null} />);
 `);
 await build({ root: work, configFile: false, logLevel: 'error', build: { minify: true } });
 const assets = await readdir(join(work, 'dist/assets'));

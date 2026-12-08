@@ -134,7 +134,7 @@ import { TextField } from '@eli-design/ui/text';
 
 createRoot(document.getElementById('root')!).render(
   <main>
-    <Button>소비자 버튼</Button>
+    <Button label="소비자 버튼" />
     <Radio aria-label="소비자 Radio" name="consumer-radio" value="radio" />
     <Select label="소비자 선택" options={[{ label: '옵션', value: 'option' }]} />
     <TextField label="소비자 입력" />

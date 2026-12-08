@@ -8,7 +8,7 @@ export function gallerySource(items, { utilities = true } = {}) {
   const samples = {
     alert: '<Alert status="success" title="알림" message="완료했어요" />',
     badge: '<Badge label="완료" />',
-    button: '<><Button onClick={()=>setAction("button")}>실행</Button><Button disabled>비활성</Button></>',
+    button: '<><Button label="실행" onClick={()=>setAction("button")} /><Button label="비활성" disabled /></>',
     checkbox: '<Checkbox aria-label="Gallery checkbox" />',
     chip: '<><Chip selected={selected} onSelectedChange={setSelected}>선택</Chip><Chip variant="filter" label="분야" options={[{value:"a",label:"개발"}]} onClick={()=>setAction("filter")} />{!removed&&<Chip variant="removable" onRemove={()=>setRemoved(true)}>삭제</Chip>}</>',
     divider: '<Divider />',
@@ -19,7 +19,7 @@ export function gallerySource(items, { utilities = true } = {}) {
     'icon-button': '<IconButton aria-label="Gallery icon" onClick={()=>setAction("icon-button")} />',
     indicator: '<ProgressIndicator aria-label="Gallery progress" progress={50}/>',
     'menu-item': '<MenuItem shortcut="⌘K" onClick={()=>setAction("menu-item")}>메뉴</MenuItem>',
-    modal: '<><Button icon={null} onClick={()=>setOpen(true)}>Gallery modal</Button><Modal open={open} onOpenChange={setOpen} title="Gallery dialog" positiveAction="완료" secondaryAction="취소" /></>',
+    modal: '<><Button label="Gallery modal" icon={null} onClick={()=>setOpen(true)} /><Modal open={open} onOpenChange={setOpen} title="Gallery dialog" positiveAction="완료" secondaryAction="취소" /></>',
     'navigation-bar': '<NavigationBar aria-label="Gallery bar" items={items}/>',
     'navigation-bar-glass': '<NavigationBarGlass aria-label="Gallery glass" items={items}/>',
     'navigation-bar-glass-item': '<NavigationBarGlassItem label="Gallery glass item" outlinedIcon="○" filledIcon="●" onClick={()=>setAction("navigation-bar-glass-item")}/>',

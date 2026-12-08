@@ -99,7 +99,7 @@ try {
       await writeFile(join(directory,'postcss.config.cjs'),'module.exports={plugins:{"@tailwindcss/postcss":{}}};\n');
       await writeFile(join(directory,'tsconfig.json'),json({compilerOptions:{jsx:'react-jsx',module:'ESNext',moduleResolution:'Bundler'}}));
       await writeFile(join(directory,'index.html'),'<div id="root"></div><script type="module" src="/src/main.tsx"></script>');
-      await writeFile(join(directory,'src/main.tsx'),'import "./global.css"; import {createRoot} from "react-dom/client"; import {Button} from "./components/ui/button"; createRoot(document.getElementById("root")!).render(<Button className="bg-eli-background-default">PnP</Button>);\n');
+      await writeFile(join(directory,'src/main.tsx'),'import "./global.css"; import {createRoot} from "react-dom/client"; import {Button} from "./components/ui/button"; createRoot(document.getElementById("root")!).render(<Button label="PnP" className="bg-eli-background-default" />);\n');
       assert.equal((await run(['setup'])).upgraded,true);
       await invoke(row.command,['vite','build']);
       const assets=await readdir(join(directory,'dist/assets'));

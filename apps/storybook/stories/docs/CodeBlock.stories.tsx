@@ -13,9 +13,7 @@ export function SaveButton() {
   };
 
   return (
-    <Button icon={null} onClick={handleSave}>
-      저장하기
-    </Button>
+    <Button label="저장하기" icon={null} onClick={handleSave} />
   );
 }`;
 type CodeStoryProps = CodeBlockProps & { previewWidth: number };

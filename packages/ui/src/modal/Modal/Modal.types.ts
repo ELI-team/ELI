@@ -25,11 +25,11 @@ export interface ModalProps extends Omit<HTMLAttributes<HTMLDivElement>, 'danger
   /** 내부 대화상자의 세로 크기예요. 숫자(px)나 CSS 값을 사용하고 일반 CSS 기본 높이보다 우선해요. 화면 전체 루트의 style.height와는 적용 대상이 달라요. */
   height?: CSSProperties['height'];
 
-  /** 오른쪽 Positive 버튼에 표시할 내용이에요. 생략하면 `버튼`을 표시해요. */
-  positiveAction?: ReactNode;
+  /** 오른쪽 Positive 버튼에 표시할 문구예요. 생략하면 `버튼`을 표시해요. */
+  positiveAction?: string;
 
-  /** 왼쪽 Secondary 버튼에 표시할 내용이에요. 생략하면 `버튼`을 표시해요. */
-  secondaryAction?: ReactNode;
+  /** 왼쪽 Secondary 버튼에 표시할 문구예요. 생략하면 `버튼`을 표시해요. */
+  secondaryAction?: string;
 
   /** Positive 버튼을 누르면 실행한 뒤 닫아요. event.preventDefault()로 자동 닫기를 취소해요. 비동기 작업의 성공 후 닫으려면 await 전에 취소하고 성공 시 open을 갱신해요. */
   onPositiveAction?: MouseEventHandler<HTMLButtonElement>;

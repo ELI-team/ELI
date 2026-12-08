@@ -98,7 +98,7 @@ export function Client() {
   if (apiTest) return <ApiContractsFixture />;
   if (modalTest) return <ModalFixture />;
   if (textTest) return <TextFieldFixture />;
-  return <><Button onClick={() => setCount(count + 1)}>소스 버튼 {count}</Button><Select label="소스 선택" options={[{ label: '소스 옵션', value: 'first' }]} /><NavigationDrawer aria-label="소스 Drawer"><NavigationDrawerCategory label="문서" /><NavigationDrawerMenu label="소스 메뉴" value="main" subItems={[{ label: "소스 하위", value: "sub" }]} /></NavigationDrawer><FabMenu label="소스 추가" items={[{ id: 'first', label: '소스 액션' }]} /></>;
+  return <><Button label={"소스 버튼 " + count} onClick={() => setCount(count + 1)} /><Select label="소스 선택" options={[{ label: '소스 옵션', value: 'first' }]} /><NavigationDrawer aria-label="소스 Drawer"><NavigationDrawerCategory label="문서" /><NavigationDrawerMenu label="소스 메뉴" value="main" subItems={[{ label: "소스 하위", value: "sub" }]} /></NavigationDrawer><FabMenu label="소스 추가" items={[{ id: 'first', label: '소스 액션' }]} /></>;
 }`);
 await writeFile(join(next, 'app/page.tsx'), `import { Client } from './client';
 import { Badge } from '../ui/badge';
@@ -118,7 +118,7 @@ const font = localFont({ src: '../../ui/font/PretendardVariable.woff2', variable
 export default function Layout({ children }: { children: React.ReactNode }) { return <section className={font.variable} data-existing-font>{children}</section>; }`);
 await writeFile(join(next, 'app/existing-font/font.css'), '[data-existing-font] { --eli-font-family-sans: var(--app-pretendard); }');
 await writeFile(join(next, 'app/existing-font/page.tsx'), `import { Button } from '../../ui/button';
-export default function Page() { return <Button icon={null}>기존 Next 폰트</Button>; }`);
+export default function Page() { return <Button label="기존 Next 폰트" icon={null} />; }`);
 const env = { ...process.env, NEXT_TELEMETRY_DISABLED: '1' };
 execFileSync(process.execPath, [nextBin, 'build'], { cwd: next, env, stdio: 'inherit' });
 async function collectCss(directory) {

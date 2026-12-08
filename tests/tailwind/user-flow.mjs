@@ -70,9 +70,9 @@ export function Example() {
       <Select label="플랜" placeholder="플랜을 선택하세요" value={plan} onValueChange={setPlan} options={[{value:'free',label:'무료'},{value:'pro',label:'프로'}]} />
       <output data-testid="plan">{plan}</output>
       <Checkbox aria-label="알림 받기" />
-      <Button id="custom" icon={null} className="w-full bg-violet-600 hover:enabled:bg-violet-700 active:enabled:bg-violet-800 focus-visible:outline-2 focus-visible:outline-violet-900" onClick={()=>setOpen(true)}>설정 저장</Button>
-      <Button id="disabled" icon={null} disabled className="w-full disabled:bg-slate-200">사용 불가</Button>
-      <Button id="default" icon={null}>기본 버튼</Button>
+      <Button label="설정 저장" id="custom" icon={null} className="w-full bg-violet-600 hover:enabled:bg-violet-700 active:enabled:bg-violet-800 focus-visible:outline-2 focus-visible:outline-violet-900" onClick={()=>setOpen(true)} />
+      <Button label="사용 불가" id="disabled" icon={null} disabled className="w-full disabled:bg-slate-200" />
+      <Button label="기본 버튼" id="default" icon={null} />
       <output data-testid="saved">{saved}</output>
     </section>
     <Modal open={open} onOpenChange={setOpen} title="설정을 저장할까요?" message="입력한 내용을 확인해 주세요." subMessage={null} positiveAction="확인" secondaryAction="취소" onPositiveAction={()=>setSaved(saved+1)} />

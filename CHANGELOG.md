@@ -13,6 +13,10 @@
 - CLI 0.7.0은 최초 `add`에서 초기 설정·선택 소스·설치 기록을 함께 생성해요. 사용자 지정 경로와 고정 콘텐츠를 최초 추가에서 선택할 수 있고, 기존 설정은 유지해요. `--dry-run`·검증 실패·쓰기 실패는 설정만 남기지 않아요. JSON의 선택적 `initialization`으로 함께 생성할 설정을 알려줘요.
 - UI 0.4.0은 누적된 미배포 변경과 Pretendard Variable·조립 부품 설치를 포함하는 다음 MINOR 후보예요. 공개 CLI 0.6.0·UI 0.3.0·하네스 0.6.0과 기존 태그·파일은 유지해요. 최종 main 고정·게시·공개 설치 확인은 별도 단계예요.
 
+### Button 문구와 Modal 액션
+
+- **BREAKING CHANGE** — Button의 문구를 `<Button>저장</Button>`에서 `<Button label="저장" />`로 옮겨요. `label`을 생략하면 기존 기본 문구인 `버튼`을 표시해요. Modal의 `positiveAction`·`secondaryAction`에는 문자열을 전달해요. 서식이 있는 React 요소를 전달했다면 표시할 문구로 바꿔요. UI 콘텐츠의 다음 MINOR에 포함해요.
+
 ### 독스 파비콘
 
 - Figma의 배경·여백이 포함된 로고에 둥근 모서리를 적용해 독스 전체 경로의 SVG 파비콘으로 사용하고, 같은 디자인의 호환용 ICO를 함께 제공해요. UI·CLI·MCP API와 버전은 변경하지 않아요.

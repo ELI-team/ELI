@@ -18,7 +18,7 @@ npx @eli-design/tailwind@latest setup
 이미 Tailwind가 설정된 React Vite·Next.js App Router 앱에서 실제 설치 버전을 감지해 v3 플러그인·v4 테마와 레이어를 자동 연결해요. 기존 Tailwind를 업그레이드하거나 프로젝트의 색상·폰트·breakpoint를 교체하지 않아요. 선택 패키지는 개발 의존성이며 기본 eli-design에 자동 포함되지 않아요.
 
 ```tsx
-<Button className="w-full bg-violet-600 hover:enabled:bg-violet-700">저장</Button>
+<Button label="저장" className="w-full bg-violet-600 hover:enabled:bg-violet-700" />
 <div className="bg-eli-background-default text-eli-foreground-strong p-eli-4 rounded-eli-2 eli-label-large">ELI 토큰</div>
 ```
 
