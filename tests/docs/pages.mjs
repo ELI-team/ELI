@@ -92,6 +92,11 @@ async function checkDocumentTransition(browser) {
   try {
     await page.goto(`${url}/components/tooltip`, { waitUntil: 'networkidle' });
     await expect(page).toHaveTitle('Tooltip | ELI');
+    const mainLayout = () => page.locator('#docs-main').evaluate(element => {
+      const { x, width } = element.getBoundingClientRect();
+      return { x, width };
+    });
+    const initialLayout = await mainLayout();
     await page.evaluate(() => {
       const original = document.querySelector('head > title');
       window.__titleReplaced = false;
@@ -104,12 +109,15 @@ async function checkDocumentTransition(browser) {
     await sidebar.getByRole('button', { name: 'Toggle', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Toggle', level: 1 })).toBeVisible();
     await expect(page).toHaveTitle('Toggle | ELI');
+    assert.deepEqual(await mainLayout(), initialLayout);
     await sidebar.getByRole('button', { name: 'Typography', exact: true }).click();
     await expect(page).toHaveTitle('Typography | ELI');
     await expect(page.getByRole('heading', { name: 'Typography', level: 1 })).toBeVisible();
+    assert.deepEqual(await mainLayout(), initialLayout);
     await page.goBack();
     await expect(page).toHaveTitle('Toggle | ELI');
     await expect(page.getByRole('heading', { name: 'Toggle', level: 1 })).toBeVisible();
+    assert.deepEqual(await mainLayout(), initialLayout);
     assert.equal(await page.evaluate(() => window.__titleReplaced), false, '전환 중 기존 문서 제목 요소를 유지해요.');
     await expect(page.locator('head > title')).toHaveCount(1);
   } finally {
@@ -195,6 +203,7 @@ try {
       });
       const page = await context.newPage();
       const errors = [];
+      let initialMainX;
       page.on('pageerror', error => errors.push(error.message));
       for (const { id, label } of componentPages) {
         const document = getDocPage(id);
@@ -215,8 +224,10 @@ try {
         assert.deepEqual(initial, { documentTitles: [`${label} | ELI`], title: document.name, summary: document.summary, headings: ['기본 사용', '설치', document.referenceHeading.title], selected: label }, id);
         await page.evaluate(() => document.fonts.ready);
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(document.name);
-        const bodyWidth = (await page.locator('.doc-page').boundingBox()).width;
-        assert.ok(bodyWidth > 0 && bodyWidth <= 720, '본문은 목차에 남은 폭 안에서 최대 720px로 표시해요.');
+        const { x, width } = await page.locator('#docs-main').boundingBox();
+        initialMainX ??= x;
+        assert.equal(x, initialMainX, `${id}: 목차 항목 길이에 관계없이 본문의 시작점을 유지해요.`);
+        assert.equal(width, 720, `${id}: 같은 화면에서 문서 본문을 같은 너비로 표시해요.`);
         assert.equal(Math.round((await page.locator('.docs-shell').boundingBox()).width), 1280);
         assert.equal(await page.getByRole('link', { name: /storybook/i }).count(), 0);
         const rail = page.locator('.docs-shell__sidebar-scroll');
@@ -277,6 +288,7 @@ try {
         assert.equal(await page.evaluate(() => window.__copies.at(-1)), `bunx eli-design@latest add ${installIds}`);
         if (document.hasToc) {
           await checkToc(page, id);
+          assert.ok(await page.locator('.docs-shell__toc').evaluate(element => element.scrollWidth <= element.clientWidth), `${id}: 목차에 가로 넘침이 없어요.`);
           const link = page.locator('.doc-toc--sidebar a[href="#api"]');
           await expect(link).toBeVisible();
           await link.click();
