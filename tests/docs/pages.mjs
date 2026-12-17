@@ -7,6 +7,7 @@ import { chromium, webkit, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { componentPages, componentRouteAliases } from '../../apps/docs/frontend/features/docs-catalog/catalog.ts';
 import { getDocPage } from '../../apps/docs/frontend/pages/components/data/getDocPage.ts';
+import { navigationTabs } from '../../apps/docs/frontend/pages/components/examples/navigation-tabs/navigation-tab-icons.ts';
 
 const root = resolve('.');
 const work = join(root, '.artifacts/docs-pages');
@@ -52,7 +53,21 @@ async function checkExamples(page, id) {
       await expect(example('remove').getByRole('button', { name: '다시 표시', exact: true })).toBeVisible();
     },
     fab: async () => { const menu = example('menu'); await menu.getByRole('button', { name: '추가', exact: true }).click(); await menu.getByRole('button', { name: '사진 추가', exact: true }).click(); await expect(menu.getByRole('button', { name: '추가', exact: true })).toHaveAttribute('aria-expanded', 'false'); },
-    'navigation-bar': async () => { const item = controlled().getByRole('button', { name: '검색', exact: true }); await item.click(); await expect(item).toHaveAttribute('aria-current', 'page'); },
+    'navigation-bar': async () => {
+      for (const preview of [page.locator('section[aria-labelledby="usage"]'), controlled()]) {
+        const bar = preview.getByRole('navigation', { name: '주요 화면' });
+        const icon = name => bar.getByRole('button', { name, exact: true }).locator('svg[aria-hidden="true"] path');
+        const [home, search, profile] = navigationTabs;
+        await expect(icon(home.label)).toHaveAttribute('d', home.filled);
+        await expect(icon(search.label)).toHaveAttribute('d', search.outlined);
+        await expect(icon(profile.label)).toHaveAttribute('d', profile.outlined);
+        const searchTab = bar.getByRole('button', { name: search.label, exact: true });
+        await searchTab.click();
+        await expect(searchTab).toHaveAttribute('aria-current', 'page');
+        await expect(icon(search.label)).toHaveAttribute('d', search.filled);
+        await expect(icon(home.label)).toHaveAttribute('d', home.outlined);
+      }
+    },
     'drawer': async () => { const drawer = page.locator('section[aria-labelledby="usage"]'); const main = drawer.getByRole('button', { name: '학습', exact: true }); await main.click(); await expect(main).toHaveAttribute('aria-expanded', 'true'); const sub = drawer.getByRole('button', { name: '내 강의', exact: true }); await sub.click(); await expect(sub).toHaveAttribute('aria-current', 'page'); },
     radio: async () => { const input = controlled().getByRole('radio', { name: '개발', exact: true }); await input.check(); await expect(input).toBeChecked(); },
     'segment-control': async () => { const option = controlled().getByRole('radio', { name: '격자', exact: true }); await option.click(); await expect(option).toBeChecked(); },

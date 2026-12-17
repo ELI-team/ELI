@@ -1,4 +1,5 @@
 import type { DocExampleDefinition } from '../../data/docPage.types.ts';
+import { navigationItemsCode } from '../navigation-tabs/navigation-items-code.ts';
 
 export const navigationBarDocExamples = [
   {
@@ -8,12 +9,9 @@ export const navigationBarDocExamples = [
     code: `<NavigationBar aria-label="주요 화면" items={items} />`,
     fullCode: `import { NavigationBar } from './components/ui/navigation-bar';
 
+${navigationItemsCode}
+
 export default function Example() {
-  const items = ['홈', '검색', '내 정보'].map((label, index) => ({
-    value: String(index), label,
-    outlinedIcon: <span aria-hidden="true">○</span>,
-    filledIcon: <span aria-hidden="true">●</span>,
-  }));
   return (
     <NavigationBar aria-label="주요 화면" items={items} />
   );
@@ -27,13 +25,10 @@ export default function Example() {
     fullCode: `import { useState } from 'react';
 import { NavigationBar } from './components/ui/navigation-bar';
 
+${navigationItemsCode}
+
 export default function Example() {
-  const [page, setPage] = useState("0");
-  const items = ['홈', '검색', '내 정보'].map((label, index) => ({
-    value: String(index), label,
-    outlinedIcon: <span aria-hidden="true">○</span>,
-    filledIcon: <span aria-hidden="true">●</span>,
-  }));
+  const [page, setPage] = useState('home');
   return (
     <NavigationBar aria-label="주요 화면" items={items} value={page} onValueChange={setPage} />
   );
