@@ -49,6 +49,7 @@
 }
 @media (min-width: 1280px) {
   .docs-shell { max-width: 1280px; }
-  .docs-shell__content { display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: start; gap: var(--eli-layout-scale-8); }
-  .docs-shell__toc { display: block; min-width: 176px; position: sticky; top: 96px; max-height: calc(100vh - 128px); overflow-y: auto; }
+  /* 목차가 비어 있어도 같은 열을 확보해 문서마다 본문의 시작점과 너비를 맞춰요. */
+  .docs-shell__content { display: grid; grid-template-columns: minmax(0, 1fr) 240px; align-items: start; gap: var(--eli-layout-scale-4); }
+  .docs-shell__toc { display: block; min-width: 0; position: sticky; top: 96px; max-height: calc(100vh - 128px); overflow-y: auto; }
 }

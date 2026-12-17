@@ -22,6 +22,49 @@ const url = `http://127.0.0.1:${port}`;
 const targets = process.env.DOCS_BROWSERS?.split(',') ?? ['chromium', 'webkit'];
 const contrastReview = [];
 
+const isTypographyPrefetch = request => new URL(request.url()).pathname === '/foundation/typography'
+  && request.headers()['next-router-prefetch'] === '1';
+
+async function checkTypographyNavigation(browser) {
+  for (const scenario of ['desktop', 'mobile', 'save-data', '2g']) {
+    const mobile = scenario === 'mobile';
+    const page = await browser.newPage({ viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 } });
+    try {
+      const constrained = scenario === 'save-data' || scenario === '2g';
+      if (constrained) await page.addInitScript(connection => {
+        Object.defineProperty(navigator, 'connection', { value: connection });
+      }, { saveData: scenario === 'save-data', effectiveType: scenario === '2g' ? '2g' : '4g' });
+      const requests = [];
+      page.on('request', request => { if (isTypographyPrefetch(request)) requests.push(request); });
+      const prefetched = constrained || mobile ? null : page.waitForResponse(response => isTypographyPrefetch(response.request()) && response.ok());
+      await page.goto(`${url}/components/button`, { waitUntil: 'networkidle' });
+      const sidebar = mobile ? page.getByRole('dialog', { name: '모바일 문서 메뉴' }) : page.getByRole('complementary', { name: '문서 탐색' });
+      if (mobile) {
+        assert.equal(requests.length, 0);
+        const mobilePrefetch = page.waitForResponse(response => isTypographyPrefetch(response.request()) && response.ok());
+        await page.getByRole('button', { name: '메뉴 열기' }).click();
+        await mobilePrefetch;
+        await sidebar.getByRole('button', { name: 'Foundation', exact: true }).click();
+      } else if (prefetched) await prefetched;
+      await page.waitForLoadState('networkidle');
+      const initialRequests = requests.length;
+      if (constrained) assert.equal(initialRequests, 0, scenario);
+      else assert.ok(initialRequests > 0, scenario);
+      await expect(page.getByRole('heading', { name: 'Button', level: 1, exact: true })).toBeVisible();
+      await sidebar.getByRole('button', { name: 'Typography', exact: true }).click();
+      await expect(page.getByRole('heading', { name: 'Typography', level: 1, exact: true })).toBeVisible();
+      if (mobile) await expect(sidebar).toBeHidden();
+      await page.goBack();
+      await expect(page.getByRole('heading', { name: 'Button', level: 1, exact: true })).toBeVisible();
+      if (mobile) await page.getByRole('button', { name: '메뉴 열기' }).click();
+      await page.waitForLoadState('networkidle');
+      assert.equal(requests.length, initialRequests, scenario);
+    } finally {
+      await page.close();
+    }
+  }
+}
+
 try {
   for (let attempt = 0; attempt < 100; attempt++) {
     try { if ((await fetch(`${url}/foundation/layout`)).ok) break; } catch { /* 서버 준비를 기다려요. */ }
@@ -39,6 +82,7 @@ try {
     assert.ok(['chromium', 'webkit', 'chrome', 'edge'].includes(name));
     const browser = await (name === 'webkit' ? webkit : chromium).launch(name === 'chrome' ? { channel: 'chrome' } : name === 'edge' ? { channel: 'msedge' } : {});
     try {
+      await checkTypographyNavigation(browser);
       // JavaScript 없이도 제목·표·선택된 패널이 실제 첫 화면에 있는지 확인해요.
       const staticContext = await browser.newContext({ javaScriptEnabled: false });
       const staticPage = await staticContext.newPage();

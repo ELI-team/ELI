@@ -9,7 +9,7 @@ export function generateStaticParams() { return componentPages.map(page => ({ co
 export async function generateMetadata({ params }: { params: Promise<{ component: string }> }): Promise<Metadata> {
   const { component } = await params;
   const page = componentPages.find(item => item.id === component);
-  return { title: page ? `${page.label} | ELI` : 'ELI', description: page ? `${page.label}의 용도와 사용 예시·속성을 확인해요.` : '' };
+  return page ? { title: null, description: `${page.label}의 용도와 사용 예시·속성을 확인해요.` } : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ component: string }> }) {

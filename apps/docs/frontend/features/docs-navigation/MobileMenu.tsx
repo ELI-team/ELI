@@ -21,7 +21,7 @@ export function MobileMenu({ label, navigation }: { label?: string; navigation?:
           <a aria-label="ELI 홈" href="/"><img alt="" height={20} src="/assets/eli-wordmark.svg" width={61} /></a>
           <button aria-label="메뉴 닫기" className="docs-overlay__close" data-autofocus onClick={close} type="button"><img alt="" height={24} src="/assets/close.svg" width={24} /></button>
         </div>
-        {navigation ? navigation(close) : <DocsNavigation onNavigate={close} variant="mobile" />}
+        {navigation ? navigation(close) : <DocsNavigation active={open} onNavigate={close} variant="mobile" />}
       </>}
     </Overlay>
   </>;
