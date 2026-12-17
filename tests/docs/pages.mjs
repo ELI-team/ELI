@@ -216,7 +216,9 @@ try {
         if (id === 'modal') {
           const opener = basic.getByRole('button', { name: '모달 열기', exact: true });
           await opener.click();
-          const dialog = page.getByRole('dialog', { name: '제목', exact: true });
+          const dialog = page.getByRole('dialog', { name: '알림을 켤까요?', exact: true });
+          await expect(dialog.getByText('새로운 소식과 활동 알림을 받을 수 있어요.', { exact: true })).toBeVisible();
+          await expect(dialog.getByText('알림은 설정에서 언제든 끌 수 있어요.', { exact: true })).toBeVisible();
           await expect(dialog.getByRole('button', { name: '취소', exact: true })).toBeFocused();
           await page.keyboard.press('Shift+Tab');
           await expect(dialog.getByRole('button', { name: '확인', exact: true })).toBeFocused();
@@ -228,7 +230,7 @@ try {
           await dialog.getByRole('button', { name: '확인', exact: true }).click();
           await expect(dialog).toBeHidden();await expect(opener).toBeFocused();
           await opener.click();
-          await dialog.getByText('제목', { exact: true }).click();
+          await dialog.getByText('알림을 켤까요?', { exact: true }).click();
           await expect(dialog).toBeVisible();
           await page.locator('.eli-modal .eli-dim').click({ position: { x: 4, y: 4 } });
           await expect(dialog).toBeHidden();await expect(opener).toBeFocused();

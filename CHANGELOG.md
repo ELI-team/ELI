@@ -22,6 +22,7 @@
 ### Button 문구와 Modal 액션
 
 - **BREAKING CHANGE** — Button의 문구를 `<Button>저장</Button>`에서 `<Button label="저장" />`로 옮겨요. `label`을 생략하면 기존 기본 문구인 `버튼`을 표시해요. Modal의 `positiveAction`·`secondaryAction`에는 문자열을 전달해요. 서식이 있는 React 요소를 전달했다면 표시할 문구로 바꿔요. UI 콘텐츠의 다음 MINOR에 포함해요.
+- Modal 독스의 기본 사용 예시에 알림을 켜는 상황의 제목과 두 줄 안내를 표시해요.
 
 ### 독스 파비콘
 
