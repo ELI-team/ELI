@@ -1,29 +1,5 @@
 import type { DocExampleDefinition } from '../../data/docPage.types.ts';
-import { navigationBarGlassTabs } from './navigation-bar-glass.icons.ts';
-
-const itemsCode = `function TabIcon({ path }: { path: string }) {
-  return (
-    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor">
-      <path d={path} fillRule="evenodd" />
-    </svg>
-  );
-}
-
-const tabs = [
-${navigationBarGlassTabs.map(({ value, label, outlined, filled }) => `  {
-    value: ${JSON.stringify(value)},
-    label: ${JSON.stringify(label)},
-    outlined: ${JSON.stringify(outlined)},
-    filled: ${JSON.stringify(filled)},
-  },`).join('\n')}
-];
-
-const items = tabs.map(({ value, label, outlined, filled }) => ({
-  value,
-  label,
-  outlinedIcon: <TabIcon path={outlined} />,
-  filledIcon: <TabIcon path={filled} />,
-}));`;
+import { navigationItemsCode } from '../navigation-tabs/navigation-items-code.ts';
 
 export const navigationBarGlassDocExamples = [
   {
@@ -33,7 +9,7 @@ export const navigationBarGlassDocExamples = [
     code: `<NavigationBarGlass aria-label="주요 화면" items={items} />`,
     fullCode: `import { NavigationBarGlass } from './components/ui/navigation-bar-glass';
 
-${itemsCode}
+${navigationItemsCode}
 
 export default function Example() {
   return <NavigationBarGlass aria-label="주요 화면" items={items} />;
@@ -47,7 +23,7 @@ export default function Example() {
     fullCode: `import { useState } from 'react';
 import { NavigationBarGlass } from './components/ui/navigation-bar-glass';
 
-${itemsCode}
+${navigationItemsCode}
 
 export default function Example() {
   const [page, setPage] = useState('home');

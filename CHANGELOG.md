@@ -22,14 +22,15 @@
 ### Button 문구와 Modal 액션
 
 - **BREAKING CHANGE** — Button의 문구를 `<Button>저장</Button>`에서 `<Button label="저장" />`로 옮겨요. `label`을 생략하면 기존 기본 문구인 `버튼`을 표시해요. Modal의 `positiveAction`·`secondaryAction`에는 문자열을 전달해요. 서식이 있는 React 요소를 전달했다면 표시할 문구로 바꿔요. UI 콘텐츠의 다음 MINOR에 포함해요.
+- Modal 독스의 기본 사용 예시에 알림을 켜는 상황의 제목과 두 줄 안내를 표시해요.
 
 ### 독스 파비콘
 
 - Figma의 배경·여백이 포함된 로고에 둥근 모서리를 적용해 독스 전체 경로의 SVG 파비콘으로 사용하고, 같은 디자인의 호환용 ICO를 함께 제공해요. UI·CLI·MCP API와 버전은 변경하지 않아요.
 
-### Navigation Bar Glass 독스
+### Navigation Bar 독스
 
-- 기본 사용과 선택값 연결 예시에 홈·검색·내 정보 아이콘을 추가해요. 탭을 누르면 선택된 아이콘의 채움이 바뀌어요.
+- Navigation Bar와 Navigation Bar Glass의 기본 사용·선택값 연결 예시에 홈·검색·내 정보 아이콘을 표시해요. 탭을 누르면 선택된 아이콘의 채움이 바뀌어요.
 
 ### 모바일 독스 표시 보완
 

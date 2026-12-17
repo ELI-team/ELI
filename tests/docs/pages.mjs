@@ -7,6 +7,7 @@ import { chromium, webkit, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { componentPages, componentRouteAliases } from '../../apps/docs/frontend/features/docs-catalog/catalog.ts';
 import { getDocPage } from '../../apps/docs/frontend/pages/components/data/getDocPage.ts';
+import { navigationTabs } from '../../apps/docs/frontend/pages/components/examples/navigation-tabs/navigation-tab-icons.ts';
 
 const root = resolve('.');
 const work = join(root, '.artifacts/docs-pages');
@@ -52,7 +53,21 @@ async function checkExamples(page, id) {
       await expect(example('remove').getByRole('button', { name: '다시 표시', exact: true })).toBeVisible();
     },
     fab: async () => { const menu = example('menu'); await menu.getByRole('button', { name: '추가', exact: true }).click(); await menu.getByRole('button', { name: '사진 추가', exact: true }).click(); await expect(menu.getByRole('button', { name: '추가', exact: true })).toHaveAttribute('aria-expanded', 'false'); },
-    'navigation-bar': async () => { const item = controlled().getByRole('button', { name: '검색', exact: true }); await item.click(); await expect(item).toHaveAttribute('aria-current', 'page'); },
+    'navigation-bar': async () => {
+      for (const preview of [page.locator('section[aria-labelledby="usage"]'), controlled()]) {
+        const bar = preview.getByRole('navigation', { name: '주요 화면' });
+        const icon = name => bar.getByRole('button', { name, exact: true }).locator('svg[aria-hidden="true"] path');
+        const [home, search, profile] = navigationTabs;
+        await expect(icon(home.label)).toHaveAttribute('d', home.filled);
+        await expect(icon(search.label)).toHaveAttribute('d', search.outlined);
+        await expect(icon(profile.label)).toHaveAttribute('d', profile.outlined);
+        const searchTab = bar.getByRole('button', { name: search.label, exact: true });
+        await searchTab.click();
+        await expect(searchTab).toHaveAttribute('aria-current', 'page');
+        await expect(icon(search.label)).toHaveAttribute('d', search.filled);
+        await expect(icon(home.label)).toHaveAttribute('d', home.outlined);
+      }
+    },
     'drawer': async () => { const drawer = page.locator('section[aria-labelledby="usage"]'); const main = drawer.getByRole('button', { name: '학습', exact: true }); await main.click(); await expect(main).toHaveAttribute('aria-expanded', 'true'); const sub = drawer.getByRole('button', { name: '내 강의', exact: true }); await sub.click(); await expect(sub).toHaveAttribute('aria-current', 'page'); },
     radio: async () => { const input = controlled().getByRole('radio', { name: '개발', exact: true }); await input.check(); await expect(input).toBeChecked(); },
     'segment-control': async () => { const option = controlled().getByRole('radio', { name: '격자', exact: true }); await option.click(); await expect(option).toBeChecked(); },
@@ -201,7 +216,9 @@ try {
         if (id === 'modal') {
           const opener = basic.getByRole('button', { name: '모달 열기', exact: true });
           await opener.click();
-          const dialog = page.getByRole('dialog', { name: '제목', exact: true });
+          const dialog = page.getByRole('dialog', { name: '알림을 켤까요?', exact: true });
+          await expect(dialog.getByText('새로운 소식과 활동 알림을 받을 수 있어요.', { exact: true })).toBeVisible();
+          await expect(dialog.getByText('알림은 설정에서 언제든 끌 수 있어요.', { exact: true })).toBeVisible();
           await expect(dialog.getByRole('button', { name: '취소', exact: true })).toBeFocused();
           await page.keyboard.press('Shift+Tab');
           await expect(dialog.getByRole('button', { name: '확인', exact: true })).toBeFocused();
@@ -213,7 +230,7 @@ try {
           await dialog.getByRole('button', { name: '확인', exact: true }).click();
           await expect(dialog).toBeHidden();await expect(opener).toBeFocused();
           await opener.click();
-          await dialog.getByText('제목', { exact: true }).click();
+          await dialog.getByText('알림을 켤까요?', { exact: true }).click();
           await expect(dialog).toBeVisible();
           await page.locator('.eli-modal .eli-dim').click({ position: { x: 4, y: 4 } });
           await expect(dialog).toBeHidden();await expect(opener).toBeFocused();

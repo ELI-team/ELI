@@ -1,4 +1,4 @@
-export const navigationBarGlassTabs = [
+export const navigationTabs = [
   {
     value: 'home',
     label: '홈',
