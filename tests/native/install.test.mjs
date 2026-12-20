@@ -36,7 +36,8 @@ test('네이티브 목록·진입 파일·조립 관계를 실제 CLI로 확인�
   const project = fixture(context);
   const listing = invoke(project, ['list', '--platform', 'native', '--registry', nativeRegistry]);
   assert.equal(listing.platform, 'native');
-  assert.equal(listing.items.length, 22);
+  const webListing = invoke(project, ['list', '--platform', 'web', '--registry', webRegistry]);
+  assert.deepEqual(listing.items.map(item => item.id).sort(), webListing.items.map(item => item.id).sort());
   assert.ok(!existsSync(join(project, '.eli')));
   const installed = invoke(project, ['add', 'drawer', 'fab', 'navigation-bar-glass', '--platform', 'native', '--registry', nativeRegistry]);
   assert.equal(installed.ok, true);
@@ -52,6 +53,13 @@ test('네이티브 목록·진입 파일·조립 관계를 실제 CLI로 확인�
   assert.equal(status.ok, true);
   assert.ok(status.files.every(file => file.state === 'unchanged'));
   assert.ok(!existsSync(join(project, '.eli/config.json')));
+
+  const select = invoke(project, ['add', 'select', '--platform', 'native']);
+  assert.ok(select.ok, JSON.stringify(select.error));
+  assert.deepEqual(select.entries.map(entry => entry.id).sort(), ['menu-item', 'select']);
+  const spinner = invoke(project, ['add', 'spinner', '--platform', 'native']);
+  assert.ok(spinner.ok, JSON.stringify(spinner.error));
+  assert.deepEqual(spinner.entries.map(entry => entry.id), ['spinner']);
 });
 
 for (const order of [['web', 'native'], ['native', 'web']]) {
@@ -103,7 +111,9 @@ test('네이티브 전체는 기존 소비 프로젝트의 React Native 타입�
   const project = fixture(context);
   const result = invoke(project, ['add', '--all', '--platform', 'native', '--registry', nativeRegistry]);
   assert.equal(result.ok, true);
-  assert.equal(result.entries.length, 22);
+  const listing = invoke(project, ['list', '--platform', 'native', '--registry', nativeRegistry]);
+  assert.deepEqual(result.entries.map(item => item.id).sort(), listing.items.map(item => item.id).sort());
+  assert.deepEqual(result.requirements.map(requirement => requirement.name).sort(), ['react', 'react-native']);
   assert.ok(result.files.every(file => file.path.endsWith('.ts') || file.path.endsWith('.tsx') || file.path.endsWith('/LICENSE')));
   writeFileSync(join(project, 'tsconfig.json'), JSON.stringify({
     compilerOptions: { strict: true, skipLibCheck: true, target: 'ES2022', module: 'preserve', jsx: 'react-jsx',

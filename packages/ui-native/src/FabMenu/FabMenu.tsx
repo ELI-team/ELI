@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import type { ComponentRef, ReactNode } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import type { PressableProps, ViewProps } from 'react-native';
 import { Fab } from '../Fab/Fab';
 import { FabMenuSegment } from '../FabMenuSegment/FabMenuSegment';
@@ -8,6 +8,7 @@ import { useControllableValue } from '../shared/useControllableValue';
 import { useDialogFocus } from '../shared/useDialogFocus';
 import { useEffectsPreferences } from '../shared/useEffectsPreferences';
 import { tokens as t } from '../tokens/generated';
+import { useFabMenuPosition } from './useFabMenuPosition';
 
 export type FabMenuItem = {
   id: string;
@@ -36,36 +37,31 @@ export function FabMenu({ items, label = '버튼', icon, expandedIcon, showLabel
   const [open, setOpen] = useControllableValue(expanded, defaultExpanded, onExpandedChange);
   const { reduceMotion } = useEffectsPreferences();
   const trigger = useRef<ComponentRef<typeof Pressable>>(null);
-  const anchor = useRef<ComponentRef<typeof View>>(null);
-  const dimensions = useWindowDimensions();
-  const [position, setPosition] = useState({ right: 16, bottom: 16, maxHeight: dimensions.height / 2 });
+  const { anchor, overlay, position, measure } = useFabMenuPosition(open);
   const { heading, focusHeading, restoreFocus } = useDialogFocus(open, trigger);
+  const positioned = position !== null;
   useEffect(() => {
-    if (!open) return;
-    anchor.current?.measure((_x, _y, width, height, pageX, pageY) => {
-      setPosition({
-        right: Math.max(0, dimensions.width - pageX - width),
-        bottom: Math.max(0, dimensions.height - pageY - height),
-        maxHeight: Math.max(56, pageY - 16),
-      });
-    });
-  }, [open, dimensions.width, dimensions.height]);
+    if (open && positioned) focusHeading();
+  }, [open, positioned, focusHeading]);
   const close = () => setOpen(false);
   return (
     <View {...view} style={[styles.root, style]}>
-      <View ref={anchor} collapsable={false} accessible={false}>
+      {/* 닫기 버튼이 별도 Modal에 표시될 때 기존 버튼은 위치 측정용으로만 유지해요. */}
+      <View ref={anchor} collapsable={false} accessible={false} onLayout={measure}
+        pointerEvents={open ? 'none' : 'auto'} accessibilityElementsHidden={open}
+        importantForAccessibility={open ? 'no-hide-descendants' : 'auto'} style={open && styles.hidden}>
         <Fab ref={trigger} label={label} icon={icon} showLabel={showLabel} accessibilityState={{ expanded: open }} onPress={() => setOpen(true)} />
       </View>
-      <Modal transparent visible={open} onShow={focusHeading} onDismiss={restoreFocus} onRequestClose={close} animationType={reduceMotion ? 'none' : 'fade'}>
-        <View style={styles.overlay} accessibilityViewIsModal onAccessibilityEscape={close}>
+      <Modal transparent visible={open} onShow={() => { measure(); focusHeading(); }} onDismiss={restoreFocus} onRequestClose={close} animationType={reduceMotion ? 'none' : 'fade'}>
+        <View ref={overlay} collapsable={false} onLayout={measure} style={styles.overlay} accessibilityViewIsModal onAccessibilityEscape={close}>
           <Pressable accessible={false} importantForAccessibility="no" style={StyleSheet.absoluteFill} onPress={close} />
-          <View style={[styles.menu, { right: position.right, bottom: position.bottom }]}>
+          {position && <View style={[styles.menu, { right: position.right, bottom: position.bottom }]}>
             <Fab ref={heading} label={label} expandedIcon={expandedIcon} expanded accessibilityLabel="메뉴 닫기" onPress={close} />
             <ScrollView style={{ maxHeight: position.maxHeight }} contentContainerStyle={styles.items}>
               {items.map(item => <FabMenuSegment key={item.id} label={item.label} icon={item.icon} disabled={item.disabled}
                 onPress={event => { item.onPress?.(event); if (!event.defaultPrevented) close(); }} />)}
             </ScrollView>
-          </View>
+          </View>}
         </View>
       </Modal>
     </View>
@@ -74,6 +70,7 @@ export function FabMenu({ items, label = '버튼', icon, expandedIcon, showLabel
 
 const styles = StyleSheet.create({
   root: { alignSelf: 'flex-end' },
+  hidden: { opacity: 0 },
   overlay: { flex: 1, backgroundColor: t['effect-dim'] },
   menu: { position: 'absolute', flexDirection: 'column-reverse', alignItems: 'flex-end', gap: t['layout-scale-2'] },
   items: { alignItems: 'flex-end', gap: t['layout-scale-2'] },

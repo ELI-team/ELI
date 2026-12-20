@@ -243,6 +243,6 @@ Cloudflare 대시보드에서 **Workers & Pages → eli-lds-storybook → Settin
 
 ## React Native 설치와 실기기를 확인해요
 
-[네이티브 구조 기준](native.md)에 따라 `pnpm test:native`로 공개 항목의 타입과 조립 설치, 웹·네이티브 경로 분리와 충돌을 검증해요. 앱 루트별 기본 경로와 두 플랫폼의 동일 앱 설치를 포함해요. 웹 CLI 계약 변경도 함께 검사해요.
+[네이티브 구조 기준](native.md)에 따라 `pnpm test:native`로 공개 항목의 타입과 조립 설치, 웹·네이티브 경로 분리와 충돌을 검증해요. 앱 루트별 기본 경로와 두 플랫폼의 동일 앱 설치를 포함해요. 웹 CLI 계약 변경도 함께 검사해요. 모바일 사용이 합의된 웹 항목과 네이티브 설치 ID를 대조하고 웹 전용 예외는 합의 근거와 함께 기록해요.
 
-실제 설치 소스로 Expo와 bare React Native의 iOS·Android 앱을 빌드해요. Glass 선택 모듈을 연결한 빌드와 기본 불투명 표면을 각각 검수해요. 실기기에서 iOS 26 미만과 Android 12 이상의 블러, 밝은·어두운·사진 배경의 대비, 화면 회전, 스크롤, safe area와 보조 설정을 확인해요. 탭과 드래그, 입력 지우기, Slider 터치, Drawer·FAB·Modal 닫기와 포커스 복귀, Android 뒤로 가기, VoiceOver·TalkBack, 글자 확대와 키보드를 검사해요. 빌드·가상 기기·실기기 결과를 구분하고 기기와 OS 버전을 기록해요.
+실제 설치 소스로 Expo와 bare React Native의 iOS·Android 앱을 빌드해요. Glass 선택 모듈을 연결한 빌드와 기본 불투명 표면을 각각 검수해요. 실기기에서 iOS 26 미만과 Android 12 이상의 블러, 밝은·어두운·사진 배경의 대비, 화면 회전, 스크롤, safe area와 보조 설정을 확인해요. 탭과 드래그, 입력 지우기, Slider 터치, Drawer·FAB·Modal 닫기와 포커스 복귀, Android 뒤로 가기, VoiceOver·TalkBack, 글자 확대와 키보드를 검사해요. 빌드·가상 기기·실기기 결과를 구분하고 기기와 OS 버전을 기록해요. Modal 위에 기준 버튼을 다시 표시하는 상호작용은 열기 전후의 화면 좌표와 기존 버튼의 중첩 여부도 확인해요. 진행 표시의 확정값·범위 제한·반복과 모션 감소를 각각 검증해요.
