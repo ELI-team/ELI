@@ -22,11 +22,9 @@ export function useDialogFocus(open: boolean, returnFocus?: RefObject<ComponentR
     return () => cancelAnimationFrame(frame);
   }, [open, restoreFocus]);
 
-  return {
-    heading,
-    restoreFocus,
-    focusHeading: () => {
-      if (heading.current) AccessibilityInfo.sendAccessibilityEvent(heading.current, 'focus');
-    },
-  };
+  const focusHeading = useCallback(() => {
+    if (heading.current) AccessibilityInfo.sendAccessibilityEvent(heading.current, 'focus');
+  }, []);
+
+  return { heading, restoreFocus, focusHeading };
 }
