@@ -27,8 +27,12 @@ import { Button } from './components/ui/button';
 | 탭 탐색 | `navigation-bar`, `navigation-bar-item`, `navigation-bar-glass`, `navigation-bar-glass-item` |
 | 드로어 | `drawer`, `navigation-drawer-category`, `navigation-drawer-menu`, `navigation-drawer-item` |
 | 플로팅 액션 | `fab`, `fab-menu`, `fab-menu-segment` |
-| 폼·선택 | `button`, `icon-button`, `checkbox`, `radio`, `toggle`, `text-field`, `textarea`, `select`, `slider` |
-| 피드백 | `modal`, `snackbar` |
+| 폼·선택 | `button`, `icon-button`, `checkbox`, `radio`, `toggle`, `text-field`, `textarea`, `select`, `slider`, `chip`, `segment-control` |
+| 콘텐츠 탐색 | `tab`, `menu-item` |
+| 피드백·진행 | `modal`, `snackbar`, `alert`, `badge`, `indicator`, `spinner` |
+| 구역·설명 | `divider`, `tooltip` |
+
+현재 웹과 같은 32개 설치 ID를 제공해요. Select를 설치하면 MenuItem도 함께 추가돼요. Tooltip은 앱에서 터치·접근성 환경에 맞춰 표시 여부와 위치를 연결해요. 같은 화면의 Tab 전환 역시 앱에서 관리해요.
 
 네이티브의 스타일 재정의에는 `style`을 사용해요. 입력은 `value`와 `onChangeText`로 연결하고, Navigation Bar는 `value`와 `onValueChange`로 선택을 연결해요. CSS 글꼴 파일은 복사하지 않으며 기본 글꼴은 OS가 제공해요. 네이티브 Pretendard 적용과 세부 시각 차이는 검수 항목이에요.
 
@@ -38,4 +42,6 @@ Glass 바에 문자열 아이콘을 전달하면 ELI의 `foreground-strong` 전�
 
 검수 앱은 `SafeAreaProvider`의 inset으로 Glass 바와 FAB를 배치해요. 예시를 복사하려면 앱에 `react-native-safe-area-context`를 연결해요. Expo에서는 `npx expo install react-native-safe-area-context`를 사용해요. [Expo safe area 안내](https://docs.expo.dev/versions/latest/sdk/safe-area-context/)
 
-첫 검수 결과와 남은 기기별 시험은 [React Native 검수 기록](../../handbook/audits/2026-12-06-react-native.md)을 참고해요.
+순수 Expo Go에서 추가 항목과 FAB·Select를 확인하려면 [검수 앱](../../tests/native/consumer/ExpoGoApp.tsx)을 독립 Expo SDK 58 프로젝트의 `App.tsx`로 복사하고 로컬 후보에서 `add --all --platform native`를 실행해요. 프로젝트 루트의 `components/ui` 경로를 사용해요.
+
+검수 결과와 남은 기기별 시험은 [첫 검수 기록](../../handbook/audits/2026-12-06-react-native.md)과 [Expo 지원 범위 확대 검수](../../handbook/audits/2026-12-20-native-component-coverage.md)를 참고해요.

@@ -2,6 +2,7 @@ import { useId } from 'react';
 import type { ReactNode } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import type { ViewProps } from 'react-native';
+import { MenuItem } from '../MenuItem/MenuItem';
 import { Glyph } from '../shared/Glyph';
 import { Label } from '../shared/Label';
 import { useControllableValue } from '../shared/useControllableValue';
@@ -56,12 +57,11 @@ export function Select({ label = '라벨', placeholder = '선택해주세요.', 
             <Pressable accessible={false} importantForAccessibility="no" style={StyleSheet.absoluteFill} onPress={close} />
             <ScrollView nestedScrollEnabled keyboardShouldPersistTaps="handled" style={[styles.options, position]}>
               {options.map(item => (
-                <Pressable key={item.value} ref={item === firstActive ? heading : undefined}
-                  accessibilityRole="radio" accessibilityState={{ checked: selected === item.value, disabled: item.disabled }}
-                  disabled={item.disabled} style={({ pressed }) => [styles.option, pressed && styles.pressed]}
-                  onPress={() => { select(item.value); close(); }}>
-                  <Label kind="body" numberOfLines={1} style={item.disabled && styles.disabled}>{item.label}</Label>
-                </Pressable>
+                <MenuItem key={item.value} ref={item === firstActive ? heading : undefined}
+                  accessibilityRole="radio" accessibilityState={{ checked: selected === item.value }}
+                  disabled={item.disabled} onPress={() => { select(item.value); close(); }}>
+                  {item.label}
+                </MenuItem>
               ))}
             </ScrollView>
           </View>
@@ -80,7 +80,4 @@ const styles = StyleSheet.create({
   options: { position: 'absolute',
     borderRadius: t['layout-scale-2'], backgroundColor: t['background-default'],
     boxShadow: [{ offsetX: 0, offsetY: 2, blurRadius: 8, color: t['effect-shadow'] }] },
-  option: { minHeight: 54, justifyContent: 'center', paddingHorizontal: t['layout-scale-5'] },
-  pressed: { backgroundColor: t['background-interaction-neutral-pressed'] },
-  disabled: { color: t['foreground-disabled'] },
 });

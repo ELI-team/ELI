@@ -45,11 +45,13 @@ async function generateTokens() {
 export async function buildNativeRegistry() {
   await generateTokens();
   await copyFile(resolve(root, 'packages/ui/src/slider/Slider/sliderScale.ts'), resolve(sourceRoot, 'shared/sliderScale.generated.ts'));
+  await copyFile(resolve(root, 'packages/ui/src/loading/normalizeProgress.ts'), resolve(sourceRoot, 'shared/normalizeProgress.generated.ts'));
+  await copyFile(resolve(root, 'packages/ui/src/shared/useSelection.ts'), resolve(sourceRoot, 'shared/useSelection.generated.ts'));
   const webCatalog = await readJson('packages/registry/catalog.json');
   const manifest = await readJson('packages/ui-native/package.json');
   const catalog = {
     ...webCatalog,
-    componentIds: { TextArea: webCatalog.componentIds.TextArea, SnackBar: webCatalog.componentIds.SnackBar, NavigationDrawer: webCatalog.componentIds.NavigationDrawer },
+    componentIds: webCatalog.componentIds,
     shared: [{ id: 'tokens', directory: 'tokens' }],
   };
   const result = generateRegistry({ sourceRoot, manifest, catalog, platform: 'native' });
